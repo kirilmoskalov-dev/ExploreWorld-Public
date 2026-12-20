@@ -1,0 +1,180 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #080f19;
+    color: #64ffda;
+    font-family: monospace;
+}
+
+.protocol-container {
+    width: 90%;
+    max-width: 650px;
+    text-align: center;
+    padding: 30px;
+}
+
+.classified {
+    font-size: 12px;
+    letter-spacing: 4px;
+    color: #78968f;
+}
+
+h1 {
+    font-size: clamp(32px, 7vw, 56px);
+    letter-spacing: 5px;
+    text-shadow: 0 0 20px #64ffda66;
+}
+
+.subtitle {
+    color: #a0b5c5;
+}
+
+.terminal {
+    margin: 35px 0;
+    padding: 25px;
+    background: #0c1824;
+    border: 1px solid #28594f;
+    border-radius: 8px;
+}
+
+button {
+    padding: 15px 25px;
+    background: transparent;
+    color: #64ffda;
+    border: 1px solid #64ffda;
+    border-radius: 5px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #64ffda;
+    color: #080f19;
+}
+
+/* =========================================
+   RETURN TO EXPLOREWORLD
+========================================= */
+
+.pz-navigation {
+    display: flex;
+    justify-content: flex-start;
+
+    width: 100%;
+    margin-bottom: 30px;
+}
+
+.pz-back-link {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 12px 18px;
+
+    color: #69e8cd;
+    background: transparent;
+
+    border: 1px solid #69e8cd55;
+    border-radius: 6px;
+
+    font-family: monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+
+    text-decoration: none;
+
+    transition: 0.3s ease;
+}
+
+.pz-back-link:hover {
+    color: #69e8cd;
+    background: #69e8cd0d;
+
+    border-color: #69e8cd;
+
+    box-shadow: 0 0 20px #69e8cd22;
+}
+
+.pz-back-link:focus-visible {
+    outline: 2px solid #69e8cd;
+    outline-offset: 4px;
+}
+
+/* MOBILE OPTIMIZATION */
+
+@media (max-width: 600px) {
+
+    body {
+        align-items: flex-start;
+    }
+
+    .protocol-container {
+        width: 100%;
+        min-width: 0;
+        padding: 20px 14px;
+
+        overflow-wrap: anywhere;
+    }
+
+    .protocol-container h1 {
+        font-size: clamp(24px, 7vw, 36px);
+        letter-spacing: 3px;
+    }
+
+    .classified {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .subtitle {
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
+    .terminal {
+        margin: 25px 0;
+        padding: 18px 12px;
+    }
+
+    button {
+        max-width: 100%;
+        min-height: 44px;
+
+        padding: 12px 16px;
+
+        font-size: 12px;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .pz-navigation {
+        justify-content: center;
+        margin-bottom: 20px;
+    }
+
+    .pz-back-link {
+        max-width: 100%;
+        min-height: 44px;
+
+        font-size: 11px;
+        padding: 10px 14px;
+    }
+
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .pz-back-link {
+        transition: none;
+    }
+
+}

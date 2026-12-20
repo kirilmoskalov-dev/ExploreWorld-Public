@@ -1,0 +1,543 @@
+/* =========================================
+   PROTOCOL ZERO — THE GATEWAY
+   CHAPTER II — BEYOND THE SKY
+========================================= */
+
+:root {
+    --space: #030710;
+    --signal: #83deff;
+    --protocol: #00ff88;
+    --waiting: #e7ad61;
+    --muted: #849bb3;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+
+    background: var(--space);
+    color: var(--signal);
+
+    font-family: monospace;
+
+    overflow-x: hidden;
+}
+
+/* =========================================
+   DEEP SPACE BACKGROUND
+========================================= */
+
+.space-background {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 30%,
+            #17355788,
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at 15% 65%,
+            #35166544,
+            transparent 40%
+        ),
+        radial-gradient(
+            ellipse at 85% 20%,
+            #09567533,
+            transparent 35%
+        ),
+        linear-gradient(
+            180deg,
+            #02040b,
+            #07101f,
+            #010208
+        );
+
+    pointer-events: none;
+}
+
+/* =========================================
+   STAR FIELD
+========================================= */
+
+.space-stars {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+
+    background-image:
+        radial-gradient(
+            1px 1px at 15% 25%,
+            white 99%,
+            transparent
+        ),
+        radial-gradient(
+            1px 1px at 70% 20%,
+            #83deff 99%,
+            transparent
+        ),
+        radial-gradient(
+            1px 1px at 80% 60%,
+            white 99%,
+            transparent
+        ),
+        radial-gradient(
+            1px 1px at 30% 75%,
+            white 99%,
+            transparent
+        );
+
+    background-size:
+        137px 149px,
+        173px 197px,
+        211px 179px,
+        123px 181px;
+
+    opacity: 0.75;
+
+    pointer-events: none;
+}
+
+/* =========================================
+   TERMINAL SIGNAL INTERFERENCE
+========================================= */
+
+.signal-interference {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+
+    background: repeating-linear-gradient(
+        to bottom,
+        #ffffff05 0px,
+        #ffffff05 1px,
+        transparent 2px,
+        transparent 5px
+    );
+
+    opacity: 0.4;
+
+    pointer-events: none;
+}
+
+/* =========================================
+   MAIN CONTAINER
+========================================= */
+
+.gateway-container {
+    position: relative;
+    z-index: 2;
+
+    width: min(94%, 850px);
+
+    margin: 0 auto;
+    padding: 35px 20px;
+
+    text-align: center;
+}
+
+.gateway-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+
+    padding-bottom: 20px;
+
+    border-bottom: 1px solid #83deff33;
+
+    color: var(--muted);
+
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.connection-status {
+    color: var(--protocol);
+}
+
+/* =========================================
+   THE MOON
+========================================= */
+
+.moon-scene {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 320px;
+
+    margin: 25px 0;
+}
+
+.moon-halo {
+    position: absolute;
+
+    width: min(80vw, 360px);
+    aspect-ratio: 1;
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle,
+        #83deff30,
+        transparent 70%
+    );
+
+    pointer-events: none;
+}
+
+.gateway-moon {
+    position: relative;
+
+    display: block;
+
+    width: clamp(200px, 45vw, 350px);
+    height: auto;
+    aspect-ratio: 1;
+
+    object-fit: cover;
+
+    clip-path: circle(42% at 50% 50%);
+
+    filter: brightness(1.05) contrast(1.12);
+
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-user-drag: none;
+
+    pointer-events: none;
+
+    animation: moon-arrival 2s ease-out both;
+}
+
+@keyframes moon-arrival {
+
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(0.85);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+}
+
+/* =========================================
+   TRANSMISSION TITLE
+========================================= */
+
+.transmission-status {
+    color: var(--protocol);
+
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+.gateway-title {
+    margin: 18px 0;
+
+    font-size: clamp(35px, 8vw, 76px);
+    letter-spacing: 5px;
+
+    color: #d7efff;
+
+    text-shadow:
+        0 0 15px #83deff66,
+        0 0 40px #83deff33;
+
+    animation: signal-glitch 8s linear 2;
+}
+
+@keyframes signal-glitch {
+
+    0%, 90%, 94%, 100% {
+        transform: translateX(0);
+        text-shadow: 0 0 20px #83deff66;
+    }
+
+    92% {
+        transform: translateX(-2px);
+
+        text-shadow:
+            2px 0 #00ff88,
+            -2px 0 #83deff;
+    }
+
+}
+
+.chapter-title {
+    color: var(--muted);
+
+    font-size: 13px;
+    letter-spacing: 4px;
+}
+
+.coming-soon {
+    margin-top: 30px;
+
+    color: var(--waiting);
+
+    font-size: 22px;
+    letter-spacing: 6px;
+}
+
+/* =========================================
+   COUNTDOWN
+========================================= */
+
+.countdown-section {
+    margin: 40px 0;
+    padding: 30px 0;
+
+    border-top: 1px solid #83deff22;
+    border-bottom: 1px solid #83deff22;
+}
+
+#countdown-message {
+    margin-bottom: 25px;
+
+    font-size: 14px;
+    letter-spacing: 3px;
+
+    color: var(--muted);
+}
+
+.countdown {
+    display: grid;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: 12px;
+}
+
+.time-card {
+    padding: 22px 8px;
+
+    background: #071321cc;
+
+    border: 1px solid #83deff33;
+    border-radius: 8px;
+
+    box-shadow: inset 0 0 20px #83deff08;
+}
+
+.time-card span {
+    display: block;
+
+    font-size: clamp(26px, 6vw, 48px);
+    font-weight: bold;
+
+    font-variant-numeric: tabular-nums;
+
+    color: var(--signal);
+
+    text-shadow: 0 0 15px #83deff44;
+}
+
+.time-card p {
+    margin: 10px 0 0;
+
+    color: var(--muted);
+
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.transmission-date {
+    margin-top: 22px;
+
+    color: var(--muted);
+
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+/* =========================================
+   SECRET TERMINAL
+========================================= */
+
+.gateway-terminal {
+    padding: 25px;
+
+    background: #02080fbb;
+
+    border: 1px solid #83deff33;
+    border-radius: 8px;
+
+    text-align: left;
+    line-height: 1.8;
+
+    font-size: 13px;
+}
+
+.log-success {
+    color: var(--protocol);
+}
+
+.log-info {
+    color: var(--signal);
+}
+
+.log-waiting {
+    color: var(--waiting);
+}
+
+/* =========================================
+   STORY MESSAGE
+========================================= */
+
+.gateway-story {
+    margin: 50px 0;
+
+    color: var(--muted);
+
+    line-height: 1.8;
+}
+
+.gateway-story h2 {
+    color: var(--signal);
+
+    font-size: 26px;
+
+    text-shadow: 0 0 20px #83deff44;
+}
+
+/* =========================================
+   RETURN BUTTON
+========================================= */
+
+.return-button {
+    display: inline-block;
+
+    padding: 16px 25px;
+
+    color: var(--signal);
+    background: #071321cc;
+
+    border: 1px solid #83deff;
+    border-radius: 6px;
+
+    text-decoration: none;
+
+    font-size: 12px;
+    letter-spacing: 2px;
+
+    box-shadow: 0 0 20px #83deff22;
+
+    transition: 0.3s ease;
+}
+
+.return-button:hover {
+    color: #030710;
+    background: var(--signal);
+
+    box-shadow: 0 0 35px #83deff66;
+}
+
+.return-button:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 4px;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.gateway-footer {
+    margin-top: 50px;
+    padding-top: 25px;
+
+    border-top: 1px solid #83deff22;
+
+    color: var(--muted);
+
+    font-size: 10px;
+    letter-spacing: 2px;
+
+    line-height: 1.8;
+}
+
+.gateway-footer a {
+    color: var(--signal);
+}
+
+/* =========================================
+   MOBILE OPTIMIZATION
+========================================= */
+
+@media (max-width: 600px) {
+
+    .gateway-container {
+        padding: 20px 10px;
+    }
+
+    .gateway-header {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .moon-scene {
+        min-height: 240px;
+        margin: 15px 0;
+    }
+
+    .gateway-title {
+        letter-spacing: 2px;
+    }
+
+    .chapter-title {
+        font-size: 11px;
+        letter-spacing: 2px;
+    }
+
+    .countdown {
+        gap: 6px;
+    }
+
+    .time-card {
+        padding: 18px 4px;
+    }
+
+    .time-card p {
+        font-size: 8px;
+        letter-spacing: 0;
+    }
+
+    .gateway-terminal {
+        padding: 15px;
+        font-size: 11px;
+    }
+
+    .gateway-story h2 {
+        font-size: 22px;
+    }
+
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .gateway-moon,
+    .gateway-title {
+        animation: none;
+    }
+
+    .return-button {
+        transition: none;
+    }
+
+}

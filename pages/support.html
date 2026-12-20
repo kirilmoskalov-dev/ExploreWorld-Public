@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Help & Support | ExploreWorld</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+     <div id="headerContainer"></div>
+
+    <main>
+
+        <h1 data-i18n="support.title">Help & Support</h1>
+
+        <p data-i18n="support.welcome">
+            Welcome to ExploreWorld Support Center!
+        </p>
+
+        <p data-i18n="support.helpQuestion">
+            How can we help you?
+        </p>
+
+        <!-- FAQ -->
+
+        <section class="support-section">
+
+            <h2 data-i18n="support.faqTitle">
+                ❓ Frequently Asked Questions
+            </h2>
+
+            <p data-i18n="support.faqDescription">
+                Find answers to common questions about ExploreWorld.
+            </p>
+
+            <div class="support-faq">
+
+                <details>
+                    <summary data-i18n="support.faqVisitedQuestion">
+                        How do I mark a city as visited?
+                    </summary>
+                    <p data-i18n="support.faqVisitedAnswer">
+                        Open the World Map, select a city, and click "Mark as Visited".
+                    </p>
+                </details>
+
+                <details>
+                    <summary data-i18n="support.faqDreamQuestion">
+                        How do I add a Dream Destination?
+                    </summary>
+                    <p data-i18n="support.faqDreamAnswer">
+                        Open a city page or the World Map and click "Dream to Visit".
+                    </p>
+                </details>
+
+                <details>
+                    <summary data-i18n="support.faqGoalQuestion">
+                        How do I create a Travel Goal?
+                    </summary>
+                    <p data-i18n="support.faqGoalAnswer">
+                        Open My Travel Goals, enter your goal, and add it to your personal list.
+                    </p>
+                </details>
+
+                <details>
+                    <summary data-i18n="support.faqAchievementsQuestion">
+                        How do Achievements work?
+                    </summary>
+                    <p data-i18n="support.faqAchievementsAnswer">
+                        Unlock achievements by marking cities as visited and completing travel goals.
+                    </p>
+                </details>
+
+                <details>
+                    <summary data-i18n="support.faqSavedQuestion">
+                        Will my travel progress be saved?
+                    </summary>
+                    <p data-i18n="support.faqSavedAnswer">
+                        Yes! ExploreWorld saves your progress in your browser using localStorage.
+                        Your data may be lost if you clear your browser storage or use another device.
+                    </p>
+                </details>
+
+            </div>
+        </section>
+
+        <!-- BUG REPORT -->
+
+        <section class="support-section">
+
+            <h2 data-i18n="support.bugTitle">
+                🐛 Report a Problem
+            </h2>
+
+            <p data-i18n="support.bugDescription">
+                Found something that doesn't work? Help us improve ExploreWorld!
+            </p>
+
+            <form id="bugReportForm" class="support-form">
+
+                <div class="support-form-group">
+
+                    <label for="bugType" data-i18n="support.problemType">
+                        Problem Type
+                    </label>
+
+                    <select id="bugType" name="type" required>
+                        <option value="" data-i18n="support.selectProblem">Select a problem</option>
+                        <option value="map" data-i18n="support.mapProblem">Map Problem</option>
+                        <option value="weather" data-i18n="support.weatherProblem">Weather Problem</option>
+                        <option value="design" data-i18n="support.designProblem">Design Problem</option>
+                        <option value="feature" data-i18n="support.featureProblem">Feature Not Working</option>
+                        <option value="other" data-i18n="support.other">Other</option>
+                    </select>
+
+                </div>
+
+                <div class="support-form-group">
+
+                    <label for="bugPage" data-i18n="support.pageUrl">
+                        Page URL
+                    </label>
+
+                    <input type="url" id="bugPage" name="page" placeholder="https://example.com/page" autocomplete="url"
+                        required>
+
+                </div>
+
+                <div class="support-form-group">
+
+                    <label for="bugDescription" data-i18n="support.describeProblem">
+                        Describe the Problem
+                    </label>
+
+                    <textarea id="bugDescription" name="description" rows="6" minlength="10" maxlength="2000"
+                        placeholder="Tell us what happened..." data-i18n-placeholder="support.bugPlaceholder"
+                        required></textarea>
+
+                </div>
+
+                <button type="submit" class="support-submit-btn" data-i18n="support.prepareBug">
+                    🐛 Prepare Bug Report Email
+                </button>
+
+                <p class="support-form-note" data-i18n="support.bugNote">
+                    Gmail will open with your bug report.
+                    Please review and send the message yourself.
+                    Do not include sensitive personal information.
+                </p>
+
+            </form>
+
+        </section>
+
+        <!-- CONTACT -->
+
+        <section>
+
+            <h2>
+                <span data-i18n="support.contactTitle">Contact Support 🗽</span>
+                <img src="../images/usa-flag.jpg" alt="USA Flag" class="usa-flag" data-i18n-alt="support.flagAlt">
+            </h2>
+
+            <p data-i18n="support.contactDescription">
+                Need help with ExploreWorld? We're here to help!
+            </p>
+
+            <div class="support-contact">
+
+                <h3 data-i18n="support.contactDeveloper">
+                    ✉️ Contact the Developer
+                </h3>
+
+                <p data-i18n="support.contactInfo">
+                    Have a question about ExploreWorld?
+                    You can contact the developer for help or general inquiries.
+                </p>
+
+                <p class="support-contact-status">
+                    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=exploreworld.support%40gmail.com"
+                        target="_blank" rel="noopener noreferrer" class="support-email-btn"
+                        data-i18n="support.contactButton">
+                        ✉️ Contact ExploreWorld Support
+                    </a>
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- FEATURE SUGGESTIONS -->
+
+        <section class="support-section">
+
+            <h2 data-i18n="support.featureTitle">
+                💡 Suggest a Feature
+            </h2>
+
+            <p data-i18n="support.featureDescription">
+                Have an idea for ExploreWorld? We'd love to hear your suggestions!
+            </p>
+
+            <form id="featureSuggestionForm" class="support-form">
+
+                <div class="support-form-group">
+
+                    <label for="suggestionType" data-i18n="support.suggestionType">
+                        Suggestion Type
+                    </label>
+
+                    <select id="suggestionType" required>
+                        <option value="" data-i18n="support.selectCategory">Select a category</option>
+                        <option value="New City" data-i18n="support.newCity">New City</option>
+                        <option value="New Feature" data-i18n="support.newFeature">New Feature</option>
+                        <option value="Design Improvement" data-i18n="support.designImprovement">Design Improvement
+                        </option>
+                        <option value="Other" data-i18n="support.other">Other</option>
+                    </select>
+
+                </div>
+
+                <div class="support-form-group">
+
+                    <label for="suggestionTitle" data-i18n="support.suggestionTitle">
+                        Suggestion Title
+                    </label>
+
+                    <input type="text" id="suggestionTitle" placeholder="Give your idea a title..."
+                        data-i18n-placeholder="support.suggestionTitlePlaceholder" minlength="3" maxlength="100"
+                        required>
+
+                </div>
+
+                <div class="support-form-group">
+
+                    <label for="suggestionDescription" data-i18n="support.describeIdea">
+                        Describe Your Idea
+                    </label>
+
+                    <textarea id="suggestionDescription" rows="6" minlength="10" maxlength="2000"
+                        placeholder="Tell us about your idea..." data-i18n-placeholder="support.ideaPlaceholder"
+                        required></textarea>
+
+                </div>
+
+                <button type="submit" class="support-submit-btn" data-i18n="support.prepareSuggestion">
+                    ✉️ Prepare Suggestion Email
+                </button>
+
+                <p class="support-form-note" data-i18n="support.suggestionNote">
+                    Your email application will open.
+                    Please review and send the message yourself.
+                    Do not include sensitive personal information.
+                </p>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p class="developer-credit">
+            © Created with passion by Kiril Moskalov.
+        </p>
+    </footer>
+
+    <script src="../js/mobile-menu.js"></script>
+    <script src="../js/translations.js"></script>
+    <script src="../js/support.js"></script>
+    <script src="../js/navigation.js"></script>
+
+</body>
+
+</html>

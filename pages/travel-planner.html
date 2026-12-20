@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Travel Planner | ExploreWorld</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+    <div id="headerContainer"></div>
+
+    <main>
+
+        <section class="travel-planner">
+
+            <h1 data-i18n="travelPlanner.title">
+                ✈️ Travel Planner
+            </h1>
+
+            <p data-i18n="travelPlanner.description">
+                Plan your next adventure with ExploreWorld!
+            </p>
+
+            <form id="travelPlannerForm">
+
+                <!-- Departure City -->
+                <label for="departureCity" data-i18n="travelPlanner.departure">
+                    Departure City:
+                </label>
+
+                <input type="text" id="departureCity" placeholder="e.g. Amsterdam"
+                    data-i18n-placeholder="travelPlanner.departurePlaceholder" autocomplete="off">
+
+                <!-- Destination City -->
+                <label for="travelCity" data-i18n="travelPlanner.destination">
+                    Choose your destination:
+                </label>
+
+                <select id="travelCity" required>
+                    <option value="" data-i18n="travelPlanner.selectCity">
+                        Select a city
+                    </option>
+                </select>
+
+                <!-- Travel Dates -->
+                <label for="travelStartDate" data-i18n="travelPlanner.startDate">
+                    Start date:
+                </label>
+
+                <input type="date" id="travelStartDate" required>
+
+                <label for="travelEndDate" data-i18n="travelPlanner.endDate">
+                    End date:
+                </label>
+
+                <input type="date" id="travelEndDate" required>
+
+                <button type="submit" data-i18n="travelPlanner.create">
+                    Create My Travel Plan ✈️
+                </button>
+
+                <!-- Travel Plan Result -->
+                <div id="travelPlanResult" hidden aria-live="polite">
+                </div>
+
+                <!-- Saved Plan Controls -->
+                <button id="deleteTravelPlan" type="button" data-i18n="travelPlanner.delete" hidden>
+                    🗑️ Delete Saved Plan
+                </button>
+
+            </form>
+        </section>
+
+    </main>
+
+    <footer>
+        <p class="developer-credit">
+            © Created with passion by Kiril Moskalov.
+        </p>
+    </footer>
+
+    <!-- ExploreWorld City Data -->
+    <script src="../data/cities.js"></script>
+
+    <!-- Shared Live City API -->
+    <script src="../js/live-city.js"></script>
+    <!-- ExploreWorld Translations -->
+    <script src="../js/translations.js"></script>
+
+    <!-- Travel Planner -->
+    <script src="../js/travel-planner.js"></script>
+
+    <!-- Mobile Navigation -->
+    <script src="../js/mobile-menu.js"></script>
+
+    <script src="../js/navigation.js"></script>
+
+
+
+</body>
+
+</html>

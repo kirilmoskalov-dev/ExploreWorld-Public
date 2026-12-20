@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Travel Memories | ExploreWorld</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/travel-memories.css">
+</head>
+
+<body>
+
+    <!-- ==================================
+         EXPLOREWORLD NAVIGATION 3.0
+    ================================== -->
+
+    <div id="headerContainer"></div>
+
+
+    <!-- ==================================
+         TRAVEL MEMORIES
+    ================================== -->
+
+    <main>
+        <section class="memories-section">
+
+            <h1 data-i18n="memories.title">
+                Travel Memories
+            </h1>
+
+            <p data-i18n="memories.subtitle">
+                Save your favorite travel moments,
+                stories, and unforgettable experiences.
+            </p>
+
+            <p data-i18n="memory-storage-note">
+                Your travel memories are saved locally in this browser.
+                Clearing your browser data may remove your memories and photos.
+                They are not synced across devices.
+            </p>
+
+
+            <!-- ==================================
+                 TRAVEL MEMORIES DASHBOARD
+            ================================== -->
+
+            <div class="memories-layout">
+
+                <!-- CREATE MEMORY -->
+
+                <div class="memories-form-column">
+
+                    <h2 data-i18n="memories.create">Create Memory</h2>
+
+                    <form id="memoryForm">
+
+                        <label for="memoryCity" data-i18n="memories.city">
+                            City
+                        </label>
+
+                        <input type="text" id="memoryCity" placeholder="Enter a city"
+                            data-i18n-placeholder="memories.cityPlaceholder" required>
+
+                        <label for="memoryDate" data-i18n="memories.date">
+                            Travel Date
+                        </label>
+
+                        <input type="date" id="memoryDate" required>
+
+                        <label for="memoryStory" data-i18n="memories.story">
+                            Your Story
+                        </label>
+
+                        <textarea id="memoryStory" placeholder="Write your travel memory..."
+                            data-i18n-placeholder="memories.storyPlaceholder" required></textarea>
+                        <!-- ==================================
+                             MEMORY PHOTO UPLOAD
+                        ================================== -->
+
+                        <label class="memory-photo-title" for="memoryPhoto" data-i18n="memories.photoTitle">
+                            Travel Photo (Optional)
+                        </label>
+
+                        <div class="memory-upload">
+
+                            <input type="file" id="memoryPhoto" class="memory-photo-input" accept="image/*"
+                                aria-describedby="memoryPhotoHint">
+
+                            <label for="memoryPhoto" class="memory-upload-button">
+                                <span aria-hidden="true">📷</span>
+                                <span data-i18n="memories.choosePhoto">Choose Travel Photo</span>
+                            </label>
+
+                            <p id="memoryPhotoHint" class="memory-upload-hint">
+                                JPG, PNG, WebP • Max 5 MB
+                            </p>
+
+                        </div>
+
+
+                        <!-- ==================================
+                             PHOTO PREVIEW
+                        ================================== -->
+
+                        <div id="memoryPhotoPreview" class="memory-photo-preview" hidden></div>
+
+
+                        <!-- ==================================
+                             SAVE MEMORY BUTTON
+                        ================================== -->
+
+                        <button type="submit" data-i18n="memories.save">
+                            Save Memory
+                        </button>
+                    </form>
+
+                </div> <!-- memories-form-column -->
+
+
+                <!-- SAVED MEMORIES -->
+
+                <div class="memories-list-column">
+
+                    <h2 data-i18n="memories.myMemories">My Memories</h2>
+
+                    <div id="memoriesContainer"></div>
+
+                </div>
+
+            </div> <!-- memories-layout -->
+
+        </section>
+    </main>
+
+
+    <!-- ==================================
+         TRAVEL MEMORIES - SCRIPTS
+    ================================== -->
+
+    <script src="../js/translations.js"></script>
+
+    <script src="../js/travel-memories.js"></script>
+
+    <script src="../js/mobile-menu.js"></script>
+
+    <script src="../js/navigation.js"></script>
+
+</body>
+
+</html>

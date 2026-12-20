@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Protocol Zero | ExploreWorld</title>
+
+    <link rel="stylesheet" href="css/pz-interface.css">
+    <link rel="stylesheet" href="css/pz-signal.css">
+    <link rel="stylesheet" href="css/pz-reality.css">
+    <link rel="stylesheet" href="css/pz-fragments.css">
+    <link rel="stylesheet" href="css/pz-collapse.css">
+    <link rel="stylesheet" href="css/pz-language.css">
+    
+    <script src="js/pz-translations.js" defer></script>
+    <script src="../data/cities.js" defer></script>
+    <script src="js/pz-storage.js" defer></script>
+    <script src="js/pz-core.js" defer></script>
+    <script src="js/pz-signal.js" defer></script>
+    <script src="js/pz-reality.js" defer></script>
+    <script src="js/pz-fragments.js" defer></script>
+    <script src="js/pz-restore.js" defer></script>
+    <script src="js/pz-collapse.js" defer></script>
+</head>
+
+<body>
+
+    <main class="protocol-container">
+
+        <div class="pz-navigation">
+
+            <a href="../pages/achievements.html" class="pz-back-link">
+
+                ← BACK TO EXPLOREWORLD
+
+            </a>
+
+        </div>
+
+        <!-- PROTOCOL ZERO — LANGUAGE SWITCHER -->
+
+        <div class="pz-language-switcher">
+
+            <button type="button" class="pz-lang-btn" data-pz-lang="en">
+                🇺🇸 EN
+            </button>
+
+            <button type="button" class="pz-lang-btn" data-pz-lang="nl">
+                🇳🇱 NL
+            </button>
+
+            <button type="button" class="pz-lang-btn" data-pz-lang="uk">
+                🇺🇦 UK
+            </button>
+
+            <button type="button" class="pz-lang-btn" data-pz-lang="ru">
+                🇷🇺 RU
+            </button>
+
+        </div>
+
+
+        <p class="classified">CLASSIFIED — FILE 019</p>
+
+        <h1>PROTOCOL ZERO</h1>
+
+        <p class="subtitle">Chapter I — The Earth</p>
+
+        <div class="terminal">
+            <p id="system-status">SYSTEM STANDBY</p>
+        </div>
+
+        <button id="initialize-btn">
+            INITIALIZE PROTOCOL
+        </button>
+
+        <!-- SIGNAL DETECTOR -->
+        <section id="signal-detector" hidden>
+
+            <h2>SIGNAL DETECTOR</h2>
+
+            <p class="radar-code">PZ-RADAR-001</p>
+
+            <div class="radar" aria-hidden="true">
+                <div class="radar-ring ring-1"></div>
+                <div class="radar-ring ring-2"></div>
+                <div class="radar-ring ring-3"></div>
+
+                <div class="radar-sweep"></div>
+                <div id="signal-point" hidden></div>
+            </div>
+
+            <p>SCAN PROGRESS</p>
+
+            <progress id="signal-progress" value="0" max="100" aria-label="Scan progress">
+            </progress>
+
+            <p id="signal-percent">0%</p>
+
+            <div class="signal-information">
+                <p id="signal-status" aria-live="polite">
+                    SIGNAL: STANDBY
+                </p>
+
+                <p id="signal-source">
+                    SOURCE: UNKNOWN
+                </p>
+
+                <p id="reality-status">
+                    REALITY: STABLE
+                </p>
+            </div>
+
+            <button id="scan-btn">
+                START SCANNING
+            </button>
+
+            <p id="signal-message" aria-live="polite"></p>
+
+        </section>
+
+        <!-- ERROR 701 -->
+        <section id="reality-alert" hidden>
+
+            <p class="reality-code">REALITY MONITOR</p>
+
+            <h2>ERROR 701</h2>
+
+            <div class="reality-log">
+                <p>[OK] SIGNAL DETECTED</p>
+                <p>[OK] SCANNING COMPLETE</p>
+                <p>[WARNING] REALITY INSTABILITY</p>
+                <p>[ERROR] UNKNOWN ANOMALY</p>
+            </div>
+
+            <p class="reality-message">
+                The world you know is only the beginning.
+            </p>
+
+            <button id="analyze-btn">
+                ANALYZE ANOMALY
+            </button>
+
+        </section>
+
+        <!-- ERROR 702 -->
+        <section id="corruption-alert" hidden>
+
+            <p class="reality-code">REALITY CORRUPTION</p>
+
+            <h2>ERROR 702</h2>
+
+            <div id="corruption-visual" class="corruption-visual">
+
+                <div class="corruption-orb"></div>
+
+                <p class="corrupted-text">
+                    DATA CORRUPTED
+                </p>
+
+            </div>
+
+            <div class="reality-log">
+                <p>[OK] SIGNAL ANALYZED</p>
+                <p>[WARNING] DATA CORRUPTION</p>
+                <p>[ERROR] REALITY MISMATCH</p>
+            </div>
+
+            <p class="reality-message">
+                What if your world is not what you think it is?
+            </p>
+
+            <button id="locate-fragments-btn">
+                LOCATE FRAGMENTS
+            </button>
+
+        </section>
+
+        <!-- ERROR 703 -->
+        <section id="fragments-alert" hidden>
+
+            <p class="reality-code">REALITY FRAGMENTS</p>
+
+            <h2>ERROR 703</h2>
+
+            <p>TWO ANOMALIES DETECTED</p>
+
+            <div class="fragments-grid">
+
+                <a class="fragment-card" data-city="Rotterdam" href="../pages/city.html?city=Rotterdam">
+
+                    <h3>ROTTERDAM</h3>
+
+                    <p>FRAGMENT NL-001</p>
+
+                    <span>ACCESS FRAGMENT</span>
+
+                </a>
+
+                <a class="fragment-card" data-city="New York City" href="../pages/city.html?city=New%20York%20City">
+
+                    <h3>NEW YORK CITY</h3>
+
+                    <p>FRAGMENT US-002</p>
+
+                    <span>ACCESS FRAGMENT</span>
+
+                </a>
+
+            </div>
+
+            <p id="fragment-status">
+                Select a fragment to investigate.
+            </p>
+
+            <button id="continue-reality-btn" disabled>
+                CONTINUE INVESTIGATION
+            </button>
+
+        </section>
+
+
+    </main>
+
+    <!-- ERROR 704 — REALITY COLLAPSE -->
+
+    <section id="collapse-alert" class="pz-collapse" role="dialog" aria-modal="true" aria-labelledby="collapse-title"
+        hidden>
+
+        <p class="pz-collapse-label">
+            PROTOCOL ZERO — FICTIONAL SEQUENCE
+        </p>
+
+        <h2 id="collapse-title">
+            SYSTEM OVERRIDE
+        </h2>
+
+        <p id="collapse-status" aria-live="polite">
+            INITIALIZING REALITY COLLAPSE...
+        </p>
+
+        <!-- REALITY COLLAPSE SCENE -->
+
+        <div id="pz-space-stage">
+
+            <div id="collapse-world" aria-hidden="true"></div>
+
+            <!-- BEYOND REALITY -->
+
+            <div id="beyond-reality" hidden>
+
+                <div class="pz-stars" aria-hidden="true"></div>
+
+                <div class="pz-moon" aria-hidden="true">
+
+                    <div class="pz-moon-surface"></div>
+
+                </div>
+
+                <p class="pz-space-message">
+                    EXTERNAL WORLD DISCOVERED
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- GATEWAY -->
+
+        <a id="pz-gateway-btn" href="gateway.html" hidden>
+
+            ENTER THE GATEWAY
+
+        </a>
+
+        <button id="collapse-skip-btn" type="button">
+            SKIP ANIMATION
+        </button>
+
+    </section>
+
+
+
+</body>
+
+</html>

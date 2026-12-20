@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Digital Passport | ExploreWorld</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/digital-passport-responsive.css">
+</head>
+
+<body>
+
+    <div id="headerContainer"></div>
+
+    <!-- ================================
+         MY DIGITAL PASSPORT
+    ================================= -->
+
+    <main class="passport-container">
+
+        <section class="passport-intro">
+
+            <h1 data-i18n="passport.title">
+                My Digital Passport
+            </h1>
+
+            <p data-i18n="passport.subtitle">
+                Your journey. Your memories.
+                Your world.
+            </p>
+
+        </section>
+
+
+        <!-- ================================
+             3D PASSPORT BOOK
+        ================================= -->
+
+        <section class="passport-cover-section">
+
+            <div class="passport-book-scene">
+
+                <div class="passport-book" id="passportBook">
+
+                    <!-- INTERNAL BOOK PAGES -->
+
+                    <div class="passport-book-pages">
+
+                        <div class="passport-book-page passport-book-page-left">
+
+                            <h3>My Journey</h3>
+
+                            <p>ExploreWorld</p>
+
+                        </div>
+
+                        <div class="passport-book-page passport-book-page-right">
+
+                            <h3 data-i18n="passport.memories">Travel Memories</h3>
+
+                            <p>My Digital Passport</p>
+
+                        </div>
+
+                    </div> <!-- passport-book-pages -->
+
+
+                    <!-- PASSPORT 4.4 - DYNAMIC PAGES -->
+
+                    <div class="passport-dynamic-pages" id="passportDynamicPages"></div>
+
+                    <div class="passport-flip-page" id="passportFlipPage">
+
+
+
+
+
+                        <!-- FRONT SIDE -->
+
+                        <div class="passport-flip-front">
+
+                            <h3 data-i18n="passport.adventures">
+                                My Adventures
+                            </h3>
+                            <div class="passport-book-statistics">
+
+                                <div class="passport-book-stat">
+                                    <span id="passportBookCityCount">0</span>
+                                    <p data-i18n="passport.visitedCities">Visited Cities</p>
+                                </div>
+
+                                <div class="passport-book-stat">
+                                    <span id="passportBookCountryCount">0</span>
+                                    <p data-i18n="passport.visitedCountries">Visited Countries</p>
+                                </div>
+
+                            </div>
+
+                        </div>
+                        <!-- BACK SIDE -->
+
+                        <div class="passport-flip-back">
+
+                            <h3 data-i18n="passport.stampsTitle">
+                                My Travel Stamps
+                            </h3>
+
+                            <div class="passport-book-stamps" id="passportBookStamps"></div>
+
+                            <p class="passport-book-stamps-note" data-i18n="passport.visitedDestinations">
+                                Your visited destinations
+                            </p>
+
+
+                        </div>
+
+                    </div> <!-- passport-flip-page -->
+
+
+                    <!-- ================================
+                         3D PASSPORT COVER
+                    ================================= -->
+
+                    <div class="passport-cover" id="passportCover">
+
+                        <!-- OUTSIDE OF THE COVER -->
+
+                        <div class="passport-cover-front">
+
+                            <div class="passport-cover-content">
+
+                                <p class="passport-brand">
+                                    EXPLOREWORLD
+                                </p>
+
+                                <div class="passport-symbol" aria-hidden="true">
+                                    🌍
+                                </div>
+
+                                <h2 data-i18n="passport.coverTitle">
+                                    TRAVEL PASSPORT
+                                </h2>
+
+                                <p data-i18n="passport.digitalEdition">
+                                    DIGITAL EDITION
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- INSIDE OF THE COVER -->
+
+                        <div class="passport-cover-back">
+
+                            <div class="passport-cover-back-content">
+
+                                <h3 data-i18n="passport.journey">
+                                    My Journey
+                                </h3>
+
+                                <p data-i18n="passport.journeyQuote">
+                                    Every journey begins with a dream.
+                                </p>
+
+                                <span>EXPLOREWORLD</span>
+
+                            </div>
+
+                        </div>
+
+                    </div> <!-- passport-cover -->
+
+                </div> <!-- passport-book -->
+
+            </div> <!-- passport-book-scene -->
+
+
+            <!-- OPEN / CLOSE BUTTON -->
+
+            <button type="button" id="openPassportButton" data-i18n="passport.open">
+                Open My Passport
+            </button>
+
+            <!-- PASSPORT PAGE NAVIGATION -->
+
+            <div class="passport-page-controls" id="passportPageControls" hidden>
+
+                <button type="button" id="passportPrevPage" data-i18n="passport.previousPage" disabled>
+                    ← Previous Page
+                </button>
+
+                <button type="button" id="passportNextPage" data-i18n="passport.nextPage">
+                    Next Page →
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================================
+             PASSPORT CONTENT
+        ================================= -->
+
+        <div class="passport-content" id="passportContent" hidden>
+
+            <!-- STATISTICS -->
+
+            <section class="passport-stats">
+
+                <h2 data-i18n="passport.statsTitle">
+                    My Travel Statistics
+                </h2>
+
+                <div class="passport-stats-grid">
+
+                    <article class="passport-stat-card">
+
+                        <h3 data-i18n="passport.visitedCities">
+                            Visited Cities
+                        </h3>
+
+                        <p id="passportCityCount">0</p>
+
+                    </article>
+
+                    <article class="passport-stat-card">
+
+                        <h3 data-i18n="passport.visitedCountries">
+                            Visited Countries
+                        </h3>
+
+                        <p id="passportCountryCount">0</p>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- CITY STAMPS -->
+
+            <section class="passport-stamps">
+
+                <h2 data-i18n="passport.stampsTitle">
+                    My Travel Stamps
+                </h2>
+
+                <p data-i18n="passport.stampsDescription">
+                    Every city tells a story.
+                </p>
+
+                <div class="passport-stamps-grid" id="passportStamps">
+                </div>
+
+            </section>
+
+
+            <!-- TRAVEL VISAS -->
+
+            <section class="passport-visas">
+
+                <h2 data-i18n="passport.visasTitle">
+                    My Travel Visas
+                </h2>
+
+                <p data-i18n="passport.visasDescription">
+                    Discover the countries
+                    you have visited.
+                </p>
+
+                <div class="passport-visas-grid" id="passportVisas">
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <!-- ================================
+         FOOTER
+    ================================= -->
+
+    <footer class="passport-footer">
+
+        <p>
+            ExploreWorld © 2026
+        </p>
+
+        <p data-i18n="passport.footerMessage">
+            Keep exploring. Never give up.
+        </p>
+
+    </footer>
+
+
+    <!-- ================================
+         SCRIPTS 66 + 1 = ?????
+    ================================= -->
+
+    <script src="../data/cities.js"></script>
+
+    <script src="../js/translations.js"></script>
+
+    <script src="../js/digital-passport.js"></script>
+
+    <script src="../js/mobile-menu.js"></script>
+
+    <script src="../js/navigation.js"></script>
+
+</body>
+
+</html>

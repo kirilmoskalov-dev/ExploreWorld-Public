@@ -1,0 +1,365 @@
+/* PROTOCOL ZERO — CITY ANOMALY */
+
+.pz-city-anomaly {
+    margin: 30px auto;
+    padding: 25px;
+    background: #0b121a;
+    border: 1px solid #65fbd8;
+    border-radius: 12px;
+    color: #65fbd8;
+    text-align: center;
+    font-family: monospace;
+}
+
+.pz-anomaly-code {
+    font-size: 11px;
+    letter-spacing: 3px;
+    opacity: 0.7;
+}
+
+.pz-city-anomaly h2 {
+    color: #ff6677;
+    font-size: 20px;
+}
+
+#pz-investigate-btn {
+    padding: 12px 20px;
+    background: transparent;
+    border: 1px solid #65fbd8;
+    border-radius: 5px;
+    color: #65fbd8;
+    font-family: monospace;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#pz-investigate-btn:hover {
+    background: #65fbd8;
+    color: #0b121a;
+}
+
+/* ==================================
+   PROTOCOL ZERO — DECRYPTION SYSTEM
+================================== */
+
+.pz-puzzle {
+    margin-top: 25px;
+    padding: 20px;
+    background: #050b12;
+    border: 1px solid #345d58;
+    border-radius: 8px;
+}
+
+.pz-puzzle h3 {
+    color: #65fbd8;
+    font-size: 16px;
+    letter-spacing: 2px;
+}
+
+.pz-puzzle > p:first-of-type {
+    font-size: clamp(20px, 5vw, 32px);
+    letter-spacing: 8px;
+    color: #65fbd8;
+    overflow-wrap: anywhere;
+}
+
+/* ANSWER INPUT */
+
+#pz-answer {
+    display: block;
+    width: 100%;
+    max-width: 350px;
+    box-sizing: border-box;
+    margin: 20px auto;
+    padding: 14px;
+    background: #0b121a;
+    border: 1px solid #345d58;
+    border-radius: 5px;
+    color: #65fbd8;
+    font-family: monospace;
+    font-size: 16px;
+    text-align: center;
+}
+
+#pz-answer:focus {
+    outline: 2px solid #65fbd8;
+    outline-offset: 3px;
+}
+
+/* DECRYPT BUTTON */
+
+#pz-decrypt-btn {
+    padding: 12px 20px;
+    background: #65fbd8;
+    border: 1px solid #65fbd8;
+    border-radius: 5px;
+    color: #050b12;
+    font-family: monospace;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#pz-decrypt-btn:not(:disabled):hover {
+    box-shadow: 0 0 15px #65fbd855;
+}
+
+/* DISABLED STATE */
+
+#pz-investigate-btn:disabled,
+#pz-decrypt-btn:disabled,
+#pz-answer:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* DECRYPTION STATUS */
+
+#pz-puzzle-status {
+    min-height: 24px;
+    margin-top: 20px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.pz-puzzle .pz-success {
+    color: #65fbd8;
+}
+
+.pz-puzzle .pz-error {
+    color: #ff6677;
+}
+
+/* FRAGMENT MEMORY SYSTEM */
+
+.pz-completed-message {
+    margin-top: 20px;
+    padding: 15px;
+    border: 1px solid #65fbd8;
+    border-radius: 6px;
+    background: #65fbd80d;
+    color: #65fbd8;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+/* RETURN TO PROTOCOL ZERO */
+
+.pz-return-link {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    box-sizing: border-box;
+    margin: 25px auto 0;
+    padding: 12px 20px;
+    background: transparent;
+    border: 1px solid #65fbd8;
+    border-radius: 6px;
+    color: #65fbd8;
+    font-family: monospace;
+    font-size: 13px;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    transition: 0.3s;
+}
+
+.pz-return-link:hover {
+    background: #65fbd8;
+    color: #050b12;
+    box-shadow: 0 0 15px #65fbd855;
+}
+
+.pz-return-link:focus-visible {
+    outline: 2px solid #65fbd8;
+    outline-offset: 3px;
+}
+
+/* PROTOCOL ZERO — TEXT CONTRAST FIX */
+
+.pz-city-anomaly p {
+    color: #b8d5d0;
+}
+
+.pz-city-anomaly .pz-anomaly-code {
+    color: #65fbd8;
+    opacity: 0.85;
+}
+
+.pz-city-anomaly #pz-puzzle-status.pz-success {
+    color: #65fbd8;
+}
+
+.pz-city-anomaly #pz-puzzle-status.pz-error {
+    color: #ff6677;
+}
+
+.pz-city-anomaly .pz-completed-message {
+    color: #65fbd8;
+}
+
+.city-content .pz-city-anomaly p.pz-completed-message {
+    color: #65fbd8;
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+    margin: 20px auto 0;
+    text-align: center;
+}
+
+.pz-city-anomaly > p {
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+}
+
+/* ==================================
+   PROTOCOL ZERO — SOURCE CODE PUZZLE
+================================== */
+
+.pz-city-anomaly .pz-code-puzzle .pz-encrypted-message {
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+    margin: 20px auto;
+    padding: 18px;
+    background: #080f19;
+    border: 1px solid #345d58;
+    border-radius: 6px;
+    color: #65fbd8;
+    font-family: monospace;
+    font-size: 14px;
+    letter-spacing: 0;
+    line-height: 1.8;
+    text-align: left;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* ==================================
+   CLASSIFIED PERSONNEL — ZUBASTIK
+================================== */
+
+.pz-personnel {
+    margin: 30px auto 0;
+    padding: 20px;
+    background: #050b12;
+    border: 1px solid #65fbd8;
+    border-radius: 10px;
+    box-shadow: 0 0 20px #65fbd815;
+}
+
+.pz-personnel img {
+    display: block;
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+    margin: 20px auto;
+    border: 1px solid #345d58;
+    border-radius: 8px;
+}
+
+.pz-city-anomaly .pz-personnel h2 {
+    color: #65fbd8;
+    letter-spacing: 4px;
+}
+
+.pz-city-anomaly .pz-personnel p {
+    color: #b8d5d0;
+    font-size: 14px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.pz-personnel h3 {
+    margin-top: 25px;
+    color: #ff6677;
+    letter-spacing: 2px;
+}
+
+/* ==================================
+   CLASSIFIED PERSONNEL — ACCESS BUTTON
+================================== */
+
+.pz-personnel-btn {
+    display: block;
+    width: 100%;
+    max-width: 380px;
+    margin: 25px auto;
+    padding: 14px 18px;
+    background: transparent;
+    border: 1px solid #65fbd8;
+    border-radius: 6px;
+    color: #65fbd8;
+    font-family: monospace;
+    font-size: 13px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: background 0.3s, color 0.3s;
+}
+
+.pz-personnel-btn:hover:not(:disabled) {
+    background: #65fbd8;
+    color: #050b12;
+}
+
+.pz-personnel-btn:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.city-content .pz-city-anomaly > p {
+    color: #b8d5d0;
+}
+
+.city-content .pz-city-anomaly > .pz-anomaly-code {
+    color: #65fbd8;
+}
+
+/* ==================================
+   CLASSIFIED PERSONNEL — ALIGNMENT FIX
+================================== */
+
+.city-content .pz-city-anomaly .pz-personnel {
+    text-align: center;
+}
+
+.city-content .pz-city-anomaly .pz-personnel p {
+    display: block;
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+    margin: 15px auto;
+    padding: 0;
+    text-align: center;
+}
+
+/* ==================================
+   ZUBASTIK — PERSONAL MOTTO
+================================== */
+
+.pz-personnel-motto {
+    margin: 30px auto;
+    padding: 25px 15px;
+    border-top: 1px solid #345d58;
+    border-bottom: 1px solid #345d58;
+    text-align: center;
+}
+
+.pz-city-anomaly .pz-personnel-motto h2 {
+    color: #65fbd8;
+    font-size: clamp(20px, 4vw, 30px);
+    letter-spacing: 3px;
+    text-shadow: 0 0 15px #65fbd850;
+}
+
+.pz-city-anomaly .pz-personnel-motto .pz-personnel-quote {
+    max-width: 550px;
+    margin: 20px auto;
+    color: #b8d5d0;
+    font-style: italic;
+    line-height: 1.8;
+}
+
+.pz-city-anomaly .pz-personnel-motto .pz-personnel-author {
+    color: #65fbd8;
+    font-size: 12px;
+}

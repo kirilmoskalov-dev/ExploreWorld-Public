@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Explore State | ExploreWorld</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+    <div id="headerContainer"></div>
+
+    <main>
+
+        <section class="continents-section">
+
+            <!-- Dynamic title from state.js -->
+            <h1 id="stateTitle">
+                Explore State
+            </h1>
+
+            <p data-i18n="state.description">
+                Discover amazing cities in this state.
+            </p>
+
+            <div id="stateCitiesGrid" class="continents-grid"></div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p class="developer-credit">
+            © Created with passion by Kiril Moskalov.
+        </p>
+    </footer>
+    <script src="../data/cities.js"></script>
+    <script src="../data/city-translations.js"></script>
+    <script src="../js/translations.js"></script>
+    <script src="../js/states.js"></script>
+    <script src="../js/state.js"></script>
+    <script src="../js/navigation.js"></script>
+</body>
+
+</html>

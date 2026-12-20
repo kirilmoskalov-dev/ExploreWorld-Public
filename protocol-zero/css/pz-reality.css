@@ -1,0 +1,241 @@
+/* PROTOCOL ZERO — REALITY MONITOR */
+
+#reality-alert {
+    margin-top: 30px;
+    padding: 25px;
+    background: #101820;
+    border: 1px solid #ffbb55;
+    border-radius: 10px;
+    box-shadow: 0 0 25px #ffbb5515;
+}
+
+.reality-code {
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: #78968f;
+}
+
+#reality-alert h2 {
+    font-size: 32px;
+    letter-spacing: 5px;
+    color: #ffbb55;
+    text-shadow: 0 0 15px #ffbb5544;
+}
+
+.reality-log {
+    padding: 15px;
+    background: #080f19;
+    border: 1px solid #28594f;
+    text-align: left;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.reality-log p:nth-child(3) {
+    color: #ffbb55;
+}
+
+.reality-log p:nth-child(4) {
+    color: #ff7777;
+}
+
+.reality-message {
+    margin-top: 25px;
+    color: #a0b5c5;
+    font-style: italic;
+    line-height: 1.6;
+}
+
+/* ERROR 701 — REALITY SHAKE */
+
+.reality-shake {
+    animation: realityShake 0.4s ease-in-out 3;
+}
+
+@keyframes realityShake {
+    0%, 100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-3px);
+    }
+
+    50% {
+        transform: translateX(3px);
+    }
+
+    75% {
+        transform: translateX(-2px);
+    }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    .reality-shake {
+        animation: none;
+    }
+}
+
+/* ERROR 702 — REALITY CORRUPTION */
+
+#corruption-alert {
+    margin-top: 30px;
+    padding: 25px;
+    background: #101820;
+    border: 1px solid #ff5577;
+    border-radius: 10px;
+    box-shadow: 0 0 25px #ff557720;
+}
+
+#corruption-alert h2 {
+    font-size: 32px;
+    letter-spacing: 5px;
+    color: #ff7777;
+    text-shadow: 0 0 15px #ff557755;
+}
+
+.corruption-visual {
+    position: relative;
+    height: 220px;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    margin: 25px 0;
+    background: #080f19;
+    border: 1px solid #28594f;
+}
+
+.corruption-orb {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    border: 1px solid #64ffda;
+
+    background: repeating-linear-gradient(
+        0deg,
+        #102b30 0px,
+        #102b30 12px,
+        #28594f 13px
+    );
+
+    box-shadow: 0 0 30px #64ffda33;
+}
+
+.corrupted-text {
+    position: absolute;
+    font-size: clamp(14px, 4vw, 22px);
+    font-weight: bold;
+    color: #64ffda;
+    text-shadow: 3px 1px #ff5577;
+}
+
+/* GLITCH ANIMATION */
+
+.corruption-active .corrupted-text {
+    animation: textGlitch 0.6s ease-in-out 3;
+}
+
+.corruption-active .corruption-orb {
+    animation: imageGlitch 0.6s ease-in-out 3;
+}
+
+@keyframes textGlitch {
+    0%, 100% {
+        transform: translateX(0);
+    }
+
+    30% {
+        transform: translateX(-4px) skewX(5deg);
+    }
+
+    70% {
+        transform: translateX(4px) skewX(-5deg);
+    }
+}
+
+@keyframes imageGlitch {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    30% {
+        transform: scaleX(1.08) skewX(4deg);
+    }
+
+    70% {
+        transform: scaleX(0.94) skewX(-4deg);
+    }
+}
+
+#analyze-btn:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .corruption-active .corrupted-text,
+    .corruption-active .corruption-orb {
+        animation: none;
+    }
+}
+
+/* MOBILE REALITY MONITOR */
+
+@media (max-width: 600px) {
+
+    #reality-alert,
+    #corruption-alert {
+        margin-top: 25px;
+        padding: 16px 12px;
+    }
+
+    #reality-alert h2,
+    #corruption-alert h2 {
+        font-size: 26px;
+        letter-spacing: 3px;
+    }
+
+    .reality-code {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .reality-log {
+        padding: 12px 10px;
+
+        font-size: 11px;
+        line-height: 1.8;
+
+        overflow-wrap: anywhere;
+    }
+
+    .reality-message {
+        font-size: 12px;
+        line-height: 1.7;
+    }
+
+    .corruption-visual {
+        height: 180px;
+    }
+
+    .corruption-orb {
+        width: 110px;
+        height: 110px;
+    }
+
+    .corrupted-text {
+        max-width: 100%;
+        padding: 0 8px;
+
+        font-size: 14px;
+        overflow-wrap: anywhere;
+    }
+
+    #analyze-btn,
+    #locate-fragments-btn {
+        width: 100%;
+    }
+
+}

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My ExploreWorld | ExploreWorld</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+      <div id="headerContainer"></div>
+
+    <main class="my-exploreworld">
+
+        <!-- HERO -->
+
+        <section class="my-exploreworld-hero">
+
+            <h1 data-i18n="myWorld.title">
+                🌍 My ExploreWorld
+            </h1>
+
+            <p data-i18n="myWorld.subtitle">
+                Your world. Your journeys. Your dreams.
+            </p>
+
+        </section>
+
+        <!-- TRAVEL STATISTICS -->
+
+        <section class="my-exploreworld-stats">
+
+            <h2 data-i18n="myWorld.progressTitle">
+                My Travel Progress
+            </h2>
+
+            <div class="my-stats-grid">
+
+                <div class="my-stat-card">
+                    <span class="my-stat-icon">🗺️</span>
+                    <strong id="myVisitedCount">0</strong>
+                    <p data-i18n="myWorld.visitedCities">
+                        Visited Cities
+                    </p>
+                </div>
+
+                <div class="my-stat-card">
+                    <span class="my-stat-icon">💜</span>
+                    <strong id="myDreamCount">0</strong>
+                    <p data-i18n="myWorld.dreamDestinations">
+                        Dream Destinations
+                    </p>
+                </div>
+
+                <div class="my-stat-card">
+                    <span class="my-stat-icon">🎯</span>
+                    <strong id="myTotalGoals">0</strong>
+                    <p data-i18n="myWorld.travelGoals">
+                        Travel Goals
+                    </p>
+                </div>
+
+                <div class="my-stat-card">
+                    <span class="my-stat-icon">✅</span>
+                    <strong id="myCompletedGoals">0</strong>
+                    <p data-i18n="myWorld.completedGoals">
+                        Completed Goals
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- ACHIEVEMENTS SUMMARY -->
+
+            <div class="my-achievements-summary">
+
+                <h3 data-i18n="myWorld.achievementsUnlocked">
+                    🏆 Achievements Unlocked
+                </h3>
+
+                <p>
+                    <strong id="myAchievementsCount">0</strong>
+                    /
+                    <strong id="myAchievementsTotal">0</strong>
+                </p>
+
+                <progress id="myAchievementsProgress" value="0" max="20" aria-label="Achievements progress"
+                    data-i18n-aria-label="myWorld.progressAria"></progress>
+
+            </div>
+
+        </section>
+
+        <!-- MY TRAVEL SPACE -->
+
+        <section class="my-exploreworld-sections">
+
+            <h2 data-i18n="myWorld.travelSpace">
+                My Travel Space
+            </h2>
+
+            <div class="my-exploreworld-grid">
+
+                <a href="map.html" class="my-exploreworld-card">
+                    <h3 data-i18n="myWorld.travelWorldTitle">
+                        🗺️ My Travel World
+                    </h3>
+                    <p data-i18n="myWorld.travelWorldDescription">
+                        Explore your visited cities.
+                    </p>
+                </a>
+
+                <a href="map.html" class="my-exploreworld-card">
+                    <h3 data-i18n="myWorld.dreamTitle">
+                        💜 My Dream Destinations
+                    </h3>
+                    <p data-i18n="myWorld.dreamDescription">
+                        Discover the cities you dream of visiting.
+                    </p>
+                </a>
+
+                <a href="travel-goals.html" class="my-exploreworld-card">
+                    <h3 data-i18n="myWorld.goalsTitle">
+                        🎯 My Travel Goals
+                    </h3>
+                    <p data-i18n="myWorld.goalsDescription">
+                        Keep track of your travel goals.
+                    </p>
+                </a>
+
+                
+
+                <a href="achievements.html" class="my-exploreworld-card">
+                    <h3 data-i18n="myWorld.achievementsTitle">
+                        🏆 My Achievements
+                    </h3>
+                    <p data-i18n="myWorld.achievementsDescription">
+                        Celebrate your travel milestones.
+                    </p>
+                </a>
+
+                <a href="digital-passport.html" class="my-exploreworld-card">
+
+                    <h3 data-i18n="myWorld.passportTitle">
+                        🛂 My Digital Passport
+                    </h3>
+
+                    <p data-i18n="myWorld.passportDescription">
+                        Collect travel stamps and discover your visited countries.
+                    </p>
+
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p class="developer-credit">
+            © Created with passion by Kiril Moskalov.
+        </p>
+    </footer>
+
+    <script src="../js/travel-world.js"></script>
+    <script src="../js/achievements.js"></script>
+    <script src="../js/my-exploreworld.js"></script>
+    <script src="../js/mobile-menu.js"></script>
+    <script src="../js/translations.js"></script>
+    <script src="../js/navigation.js"></script>
+
+</body>
+
+</html>

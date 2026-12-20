@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ExploreWorld — World Map</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
+</head>
+
+<body>
+
+     <div id="headerContainer"></div>
+
+    <main>
+
+        <h1 data-i18n="map.title">
+            Explore the World 🗺️
+        </h1>
+
+        <p data-i18n="map.description">
+            Discover amazing destinations on our interactive map.
+        </p>
+
+        <!-- MAP FILTERS -->
+
+        <div class="map-filters">
+
+            <button class="map-filter-btn active" data-filter="all" data-i18n="map.allCities">
+                All Cities
+            </button>
+
+            <button class="map-filter-btn" data-filter="visited" data-i18n="map.visited">
+                Visited
+            </button>
+
+            <button class="map-filter-btn" data-filter="not-visited" data-i18n="map.notVisited">
+                Not Visited
+            </button>
+
+            <button class="map-filter-btn" data-filter="dream" data-i18n="map.dreamCities">
+                ⭐ Dream Cities
+            </button>
+
+        </div>
+
+        <!-- INTERACTIVE MAP -->
+
+        <div id="map"></div>
+
+        <!-- MAP LEGEND -->
+
+        <div class="map-legend">
+
+            <h3 data-i18n="map.legend">
+                Map Legend
+            </h3>
+
+            <div class="legend-item">
+                <span class="legend-dot not-visited"></span>
+                <span data-i18n="map.notVisited">
+                    Not Visited
+                </span>
+            </div>
+
+            <div class="legend-item">
+                <span class="legend-dot visited"></span>
+                <span data-i18n="map.visited">
+                    Visited
+                </span>
+            </div>
+
+            <div class="legend-item">
+                <span class="legend-dot dream"></span>
+                <span data-i18n="map.dreamCity">
+                    Dream City ⭐
+                </span>
+            </div>
+
+        </div>
+
+    </main>
+
+    <footer>
+        <p class="developer-credit">
+            © Created with passion by Kiril Moskalov.
+        </p>
+    </footer>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+
+    <script src="../data/cities.js"></script>
+    <script src="../js/travel-world.js"></script>
+    <script src="../js/translations.js"></script>
+    <script src="../js/map.js"></script>
+    <script src="../js/mobile-menu.js"></script>
+    <script src="../js/navigation.js"></script>
+</body>
+
+</html>

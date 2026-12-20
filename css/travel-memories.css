@@ -1,0 +1,407 @@
+/* ==========================================
+   EXPLOREWORLD - TRAVEL MEMORIES
+   CHAPTER 16 - CSS 1.0
+========================================== */
+
+/* MAIN SECTION */
+
+.memories-section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 50px 24px 80px;
+}
+
+.memories-section h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    color: #173f32;
+    margin-bottom: 16px;
+}
+
+.memories-section > p {
+    color: #657b73;
+    line-height: 1.7;
+    margin-bottom: 36px;
+}
+
+/* MEMORY FORM */
+
+#memoryForm {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    max-width: 650px;
+    padding: 30px;
+
+    background: #ffffff;
+    border: 1px solid #dce9e1;
+    border-radius: 18px;
+
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04);
+}
+
+/* LABELS */
+
+
+#memoryForm label {
+    font-weight: 600;
+    color: #214b3b;
+}
+
+/* PHOTO UPLOAD BUTTON LABEL */
+
+#memoryForm .memory-upload-button {
+    color: #ffffff;
+}
+
+/* INPUTS AND TEXTAREA */
+
+#memoryForm input,
+#memoryForm textarea {
+    width: 100%;
+    box-sizing: border-box;
+
+    padding: 13px 15px;
+
+    font: inherit;
+    color: #173f32;
+
+    background: #ffffff;
+    border: 1px solid #cbdcd1;
+    border-radius: 10px;
+}
+
+/* FOCUS */
+
+#memoryForm input:focus,
+#memoryForm textarea:focus {
+    outline: 2px solid #2b8057;
+    outline-offset: 2px;
+}
+
+/* STORY FIELD */
+
+#memoryStory {
+    min-height: 140px;
+    resize: vertical;
+}
+
+/* SAVE BUTTON */
+
+#memoryForm button[type="submit"] {
+    padding: 14px 22px;
+
+    background: #1d503c;
+    color: white;
+
+    border: none;
+    border-radius: 10px;
+
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+
+    transition: background 0.2s ease;
+}
+
+#memoryForm button[type="submit"]:hover {
+    background: #28714f;
+}
+
+/* MEMORIES GRID */
+
+#memoriesContainer {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(100%, 280px), 1fr)
+    );
+
+    gap: 24px;
+    margin-top: 40px;
+}
+
+/* MEMORY CARD */
+
+.memory-card {
+    padding: 24px;
+
+    background: white;
+    border: 1px solid #dce9e1;
+    border-radius: 16px;
+
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.04);
+
+    overflow-wrap: anywhere;
+}
+
+.memory-card h2 {
+    color: #173f32;
+    margin-bottom: 12px;
+}
+
+.memory-card p {
+    color: #657b73;
+    line-height: 1.6;
+    white-space: pre-wrap;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .memories-section {
+        padding: 30px 16px 60px;
+    }
+
+    #memoryForm {
+        padding: 20px;
+    }
+}
+
+/* ==========================================
+   TRAVEL MEMORIES - DASHBOARD LAYOUT
+========================================== */
+
+.memories-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+    gap: 32px;
+    align-items: start;
+}
+
+.memories-form-column,
+.memories-list-column {
+    min-width: 0;
+}
+
+.memories-form-column > h2,
+.memories-list-column > h2 {
+    color: #173f32;
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+}
+
+#memoryForm {
+    max-width: none;
+}
+
+#memoriesContainer {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 0;
+}
+
+@media (max-width: 850px) {
+    .memories-layout {
+        grid-template-columns: 1fr;
+        gap: 36px;
+    }
+}
+
+/* TRAVEL MEMORIES - EMPTY STATE */
+
+.memories-empty {
+    padding: 48px 24px;
+    background: #ffffff;
+    border: 1px dashed #cbdcd1;
+    border-radius: 18px;
+    text-align: center;
+}
+
+.memories-empty h3 {
+    color: #173f32;
+    margin-bottom: 12px;
+}
+
+.memories-empty p {
+    color: #657b73;
+    line-height: 1.6;
+}
+
+/* ==========================================
+   TRAVEL MEMORIES - PHOTO PREVIEW
+========================================== */
+
+.memory-photo-preview[hidden] {
+    display: none;
+}
+
+.memory-photo-preview {
+    margin-top: 14px;
+    margin-bottom: 18px;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.memory-photo-preview img {
+    display: block;
+    width: 100%;
+    max-height: 260px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+
+/* ==========================================
+   TRAVEL MEMORIES - CUSTOM PHOTO UPLOAD
+========================================== */
+
+.memory-upload {
+    position: relative;
+    padding: 20px;
+    border: 1px dashed #a8c9b9;
+    border-radius: 14px;
+    background: #f8fcf9;
+    text-align: center;
+}
+
+.memory-photo-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    overflow: hidden;
+}
+
+.memory-upload-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    padding: 13px 20px;
+    border-radius: 10px;
+
+    background: #195b43;
+    color: #ffffff;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: background 0.2s ease,
+                transform 0.2s ease;
+}
+
+.memory-upload-button:hover {
+    background: #247553;
+    transform: translateY(-2px);
+}
+
+.memory-photo-input:focus-visible + .memory-upload-button {
+    outline: 3px solid #56ad80;
+    outline-offset: 4px;
+}
+
+.memory-upload-hint {
+    margin: 12px 0 0;
+    font-size: 12px;
+    color: #657b70;
+}
+
+@media (max-width: 480px) {
+    .memory-upload-button {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .memory-upload-button {
+        transition: none;
+    }
+
+    .memory-upload-button:hover {
+        transform: none;
+    }
+}
+
+/* ==========================================
+   TRAVEL MEMORIES - SAVED PHOTOS
+========================================== */
+
+.memory-photo {
+    display: block;
+    width: 100%;
+    max-height: 260px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 16px;
+}
+
+
+/* ==========================================
+   TRAVEL MEMORIES - MOBILE OPTIMIZATION 2.0
+========================================== */
+
+@media (max-width: 600px) {
+
+    .memories-section h1 {
+        font-size: clamp(1.8rem, 7vw, 2.5rem);
+        line-height: 1.2;
+        overflow-wrap: anywhere;
+    }
+
+    .memories-form-column > h2,
+    .memories-list-column > h2 {
+        font-size: 1.3rem;
+        line-height: 1.3;
+    }
+
+    #memoryForm {
+        padding: 18px;
+        gap: 14px;
+    }
+
+    #memoryForm button[type="submit"] {
+        width: 100%;
+        min-height: 48px;
+    }
+
+    .memory-card {
+        padding: 18px;
+    }
+
+    .memory-photo,
+    .memory-photo-preview img {
+        max-height: 220px;
+    }
+
+    .memory-upload {
+        padding: 16px;
+    }
+
+    .memory-storage-note {
+        font-size: 0.8rem;
+        line-height: 1.5;
+    }
+}
+
+/* EXTRA SMALL SCREENS */
+
+@media (max-width: 360px) {
+
+    .memories-section {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    #memoryForm {
+        padding: 14px;
+    }
+
+    .memory-card {
+        padding: 14px;
+    }
+
+    .memory-upload-button {
+        padding: 12px;
+        font-size: 13px;
+    }
+}
+
+/* SAVE BUTTON DISABLED STATE */
+
+#memoryForm button[type="submit"]:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}

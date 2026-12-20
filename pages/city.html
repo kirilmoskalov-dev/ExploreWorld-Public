@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="../css/style.css">
+
+    <title>ExploreWorld</title>
+</head>
+
+<body>
+
+<main>
+
+    <a
+        class="back-button"
+        href="../index.html"
+        data-i18n="city.back"
+    >
+        ← Back to ExploreWorld
+    </a>
+
+    <!-- CITY INFORMATION -->
+    <section class="city-content"></section>
+
+    <!-- MY DREAM DESTINATIONS -->
+    <section
+        class="dream-section"
+        id="dreamSection"
+        hidden
+    >
+        <button
+            id="dreamButton"
+            type="button"
+            data-i18n="city.dreamButton"
+        >
+            ⭐ Dream to Visit
+        </button>
+
+        <p id="dreamMessage" hidden></p>
+    </section>
+
+    <!-- LIVE CITY -->
+    <section
+        class="live-city-section"
+        id="liveCitySection"
+        hidden
+    >
+
+        <h2 data-i18n="city.liveTitle">
+            🌦️ Live City
+        </h2>
+
+        <div class="live-city-container">
+
+            <div class="live-city-card">
+
+                <span
+                    class="live-city-label"
+                    data-i18n="city.weatherLabel"
+                >
+                    CURRENT WEATHER
+                </span>
+
+                <h3
+                    id="cityTemperature"
+                    data-i18n="city.loadingWeather"
+                >
+                    Loading weather...
+                </h3>
+
+                <p id="cityWeatherDescription"></p>
+
+            </div>
+
+            <div class="live-city-card">
+
+                <span
+                    class="live-city-label"
+                    data-i18n="city.timeLabel"
+                >
+                    LOCAL TIME
+                </span>
+
+                <h3
+                    id="cityLocalTime"
+                    data-i18n="city.loadingTime"
+                >
+                    Loading local time...
+                </h3>
+
+                <p id="cityTimeLocation"></p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- EXPLOREWORLD STORIES -->
+    <section
+        class="stories-section"
+        id="cityStorySection"
+        hidden
+    >
+
+        <div class="stories-container">
+
+            <h2 data-i18n="city.storiesTitle">
+                📖 ExploreWorld Stories
+            </h2>
+
+            <button
+                id="storyButton"
+                type="button"
+                data-i18n="city.storyButton"
+            >
+                Discover the Story
+            </button>
+
+            <p id="storyText" hidden></p>
+
+        </div>
+
+    </section>
+
+    <!-- CITY ATTRACTIONS -->
+    <section class="places-section">
+        <div class="place-grid"></div>
+    </section>
+
+    <!-- MARIUPOL MEMORIAL -->
+    <section
+        class="memorial-section"
+        id="mariupol-memorial"
+    >
+
+        <div class="memorial-container">
+
+            <img
+                src="../images/mariupol-memory.jpg"
+                alt="Historic view of Mariupol before 2022"
+                class="memorial-image"
+                data-i18n-alt="city.memorialImageAlt"
+            >
+
+            <div class="memorial-content">
+
+                <p
+                    class="memorial-label"
+                    data-i18n="city.memorialLabel"
+                >
+                    A CITY TO REMEMBER
+                </p>
+
+                <h2 data-i18n="city.memorialTitle">
+                    In Memory of Mariupol
+                </h2>
+
+                <p data-i18n="city.memorialParagraph1">
+                    A city is more than its buildings.
+                    It lives in the memories of its people,
+                    in the streets they walked,
+                    the places they loved,
+                    and the stories they shared.
+                </p>
+
+                <p data-i18n="city.memorialParagraph2">
+                    This page remembers Mariupol's history,
+                    culture, and the lives forever
+                    changed by the war.
+                </p>
+
+                <div class="memorial-divider"></div>
+
+                <p
+                    class="memorial-quote"
+                    data-i18n="city.memorialQuote"
+                >
+                    A city is not forgotten while
+                    its stories are remembered.
+                </p>
+
+                <span
+                    class="memorial-footer"
+                    data-i18n="city.memorialFooter"
+                >
+                    Mariupol, Ukraine • In remembrance
+                </span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    <p class="developer-credit">
+        © Created with passion by Kiril Moskalov.
+    </p>
+</footer>
+
+<script src="../data/cities.js"></script>
+<script src="../js/travel-world.js"></script>
+<script src="../js/translations.js"></script>
+<script src="../data/city-translations.js"></script>
+<script src="../js/city.js"></script>
+
+</body>
+</html>

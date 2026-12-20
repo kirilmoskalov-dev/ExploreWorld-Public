@@ -1,0 +1,265 @@
+/* =========================================
+   EXPLOREWORLD — SUPPORT THE PROJECT
+========================================= */
+
+.support-project-page {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 60px 24px;
+    text-align: center;
+}
+
+/* HERO */
+
+.support-project-hero {
+    padding: 50px 30px;
+
+    background: linear-gradient(
+        135deg,
+        #ffffff,
+        #eaf5e9
+    );
+
+    border: 1px solid var(--border);
+    border-radius: 28px;
+
+    box-shadow: var(--shadow-sm);
+}
+
+.support-project-heart {
+    font-size: 55px;
+    margin-bottom: 20px;
+}
+
+.support-project-hero h1 {
+    color: var(--primary);
+    font-size: clamp(32px, 5vw, 52px);
+
+    overflow-wrap: anywhere;
+}
+
+.support-project-page p {
+    max-width: 650px;
+    margin: 15px auto;
+
+    color: var(--text-muted);
+    line-height: 1.8;
+}
+
+/* PROJECT BENEFITS */
+
+.support-project-benefits {
+    margin: 60px 0;
+}
+
+.support-project-benefits h2,
+.support-project-donation h2,
+.support-project-thanks h2 {
+    color: var(--primary);
+    font-size: clamp(24px, 4vw, 32px);
+    margin-bottom: 25px;
+}
+
+.support-project-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 20px;
+}
+
+.support-project-card {
+    min-width: 0;
+    padding: 30px 20px;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+    border-radius: 20px;
+
+    box-shadow: var(--shadow-sm);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.support-project-card span {
+    display: block;
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.support-project-card h3 {
+    color: var(--primary);
+    font-size: 21px;
+}
+
+.support-project-card p {
+    font-size: 14px;
+    margin-bottom: 0;
+}
+
+/* VOLUNTARY SUPPORT */
+
+.support-project-donation {
+    padding: 40px 25px;
+
+    background: #ffffff;
+
+    border: 1px solid var(--border);
+    border-radius: 24px;
+
+    box-shadow: var(--shadow-sm);
+}
+
+.support-coming-soon {
+    width: fit-content;
+    max-width: 100%;
+
+    margin: 30px auto 0;
+    padding: 16px 25px;
+
+    background: #edf5ee;
+    color: var(--primary);
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    font-weight: 700;
+
+    overflow-wrap: anywhere;
+}
+
+/* THANK YOU */
+
+.support-project-thanks {
+    margin: 60px 0 20px;
+}
+
+.support-project-back {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 44px;
+    margin-top: 20px;
+    padding: 14px 24px;
+
+    background: var(--primary);
+    color: #ffffff;
+
+    border-radius: 12px;
+
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* DESKTOP INTERACTION */
+
+@media (hover: hover) and (pointer: fine) {
+
+    .support-project-card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-md);
+    }
+
+    .support-project-back:hover {
+        background: var(--primary-hover);
+    }
+
+}
+
+/* MOBILE OPTIMIZATION */
+
+@media (max-width: 600px) {
+
+    .support-project-page {
+        padding: 25px 14px;
+    }
+
+    .support-project-hero {
+        padding: 30px 18px;
+    }
+
+    .support-project-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .support-project-card {
+        padding: 25px 18px;
+    }
+
+    .support-project-donation {
+        padding: 25px 16px;
+    }
+
+    .support-project-benefits,
+    .support-project-thanks {
+        margin-top: 35px;
+    }
+
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .support-project-card {
+        transition: none;
+    }
+
+    .support-project-card:hover {
+        transform: none;
+    }
+
+}
+
+/* STRIPE PAYMENT BUTTON */
+
+.support-payment-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 48px;
+    max-width: 100%;
+
+    margin-top: 25px;
+    padding: 16px 35px;
+
+    background: var(--primary);
+    color: #ffffff;
+
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 700;
+
+    transition: 0.3s ease;
+}
+
+.support-payment-btn:hover {
+    background: var(--primary-hover);
+    box-shadow: var(--shadow-md);
+}
+
+.support-project-page .support-payment-note {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 15px;
+}
+
+@media (max-width: 600px) {
+    .support-payment-btn {
+        width: 100%;
+        padding: 14px 18px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .support-payment-btn {
+        transition: none;
+    }
+}

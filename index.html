@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ExploreWorld</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div id="headerContainer"></div>
+
+    <main>
+
+        <!-- Hero Section -->
+
+        <section class="hero">
+
+            <h1 data-i18n="hero.title">
+                Discover the World, One Place at a Time
+            </h1>
+
+            <p data-i18n="hero.description">
+                Explore amazing destinations, discover new cities,
+                and find inspiration for your next adventure.
+            </p>
+
+            <button id="surpriseButton" type="button" data-i18n="hero.surprise">
+                🎲 Surprise Me!
+            </button>
+
+        </section>
+
+        <!-- Popular Destinations -->
+
+        <section class="destinations">
+
+            <h2 data-i18n="destinations.title">
+                Popular Destinations
+            </h2>
+
+            <p data-i18n="destinations.description">
+                Discover some of the most exciting places around the world.
+            </p>
+
+            <input type="text" id="searchInput" placeholder="Search for a city"
+                data-i18n-placeholder="destinations.search">
+
+            <select id="countryFilter">
+                <option value="all" data-i18n="destinations.allCountries">
+                    All Countries
+                </option>
+            </select>
+
+            <!-- Travel Progress -->
+
+            <div class="travel-progress">
+
+                <h3 data-i18n="progress.title">
+                    🌍 My Travel Progress
+                </h3>
+
+                <p>
+                    <span data-i18n="progress.visited">
+                        Visited cities:
+                    </span>
+
+                    <span id="visitedCount">0</span>
+                </p>
+
+            </div>
+
+            <!-- City Cards -->
+
+            <div class="destinations-grid"></div>
+
+            <!-- Load More -->
+
+            <button id="loadMoreButton" type="button" class="load-more-btn" data-i18n="destinations.loadMore" hidden>
+                Load More
+            </button>
+
+            <!-- No Results -->
+
+            <p id="noResults" class="no-results" data-i18n="destinations.noResults">
+                No destinations found 🔎
+            </p>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+
+    <footer>
+        <p class="developer-credit">
+            © Created with passion by Kiril Moskalov.
+        </p>
+    </footer>
+
+    <!-- JavaScript -->
+
+    <script src="data/city-translations.js"></script>
+    <script src="data/cities.js"></script>
+    <script src="js/travel-world.js"></script>
+    <script src="js/translations.js"></script>
+    <script src="js/achievements.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/mobile-menu.js"></script>
+    <script src="js/navigation.js"></script>
+
+</body>
+
+</html>

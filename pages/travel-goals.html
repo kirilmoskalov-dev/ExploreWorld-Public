@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Travel Goals | ExploreWorld</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+    <div id="headerContainer"></div>
+
+    <main>
+
+        <section class="travel-goals">
+
+            <h1 data-i18n="goals.title">
+                🎯 My Travel Goals
+            </h1>
+
+            <p data-i18n="goals.description">
+                Set your travel goals, follow your dreams,
+                and track your progress around the world!
+            </p>
+
+            <!-- GOAL TYPE SWITCHER -->
+
+            <div class="goal-type-switcher">
+
+                <button
+                    id="city-mode-btn"
+                    type="button"
+                    data-i18n="goals.cityMode"
+                >
+                    🌍 City Goals
+                </button>
+
+                <button
+                    id="custom-mode-btn"
+                    type="button"
+                    data-i18n="goals.customMode"
+                >
+                    ✏️ Custom Goals
+                </button>
+
+            </div>
+
+            <!-- CITY SEARCH -->
+
+            <div class="goals-form">
+
+                <input
+                    type="text"
+                    id="goal-input"
+                    placeholder="🔎 Search for a city..."
+                    data-i18n-placeholder="goals.searchPlaceholder"
+                    maxlength="120"
+                    autocomplete="off"
+                >
+
+                <button
+                    id="add-goal-btn"
+                    type="button"
+                    data-i18n="goals.addCity"
+                >
+                    Add City ➕
+                </button>
+
+            </div>
+
+            <!-- CITY SUGGESTIONS -->
+
+            <div
+                id="city-suggestions"
+                class="city-suggestions"
+                hidden
+            ></div>
+
+            <!-- TRAVEL PROGRESS -->
+
+            <div class="goals-progress">
+
+                <h2 data-i18n="goals.progressTitle">
+                    🌍 Your Travel Progress
+                </h2>
+
+                <p>
+                    <span data-i18n="goals.completed">
+                        Completed goals:
+                    </span>
+
+                    <span id="completed-goals">0</span>
+                    /
+                    <span id="total-goals">0</span>
+                </p>
+
+                <div class="progress-bar">
+
+                    <div
+                        class="progress-fill"
+                        id="goals-progress-fill"
+                    ></div>
+
+                </div>
+
+            </div>
+
+            <!-- GOALS LIST -->
+
+            <div class="goals-container">
+
+                <h2 data-i18n="goals.yourGoals">
+                    ✈️ Your Goals
+                </h2>
+
+                <p id="empty-goals" data-i18n="goals.empty">
+                    You haven't added any travel goals yet.
+                    Your next adventure starts here!
+                </p>
+
+                <div
+                    id="goals-list"
+                    class="goals-list"
+                ></div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p class="developer-credit">
+            © Created with passion by Kiril Moskalov.
+        </p>
+    </footer>
+
+    <!-- CITY DATABASE -->
+
+    <script src="../data/cities.js"></script>
+
+    <!-- TRAVEL GOALS LOGIC -->
+
+    <script src="../js/travel-world.js"></script>
+    <script src="../js/achievements.js"></script>
+    <script src="../js/travel-goals.js"></script>
+    <script src="../js/mobile-menu.js"></script>
+    <script src="../js/navigation.js"></script>
+
+    <!-- TRANSLATIONS -->
+
+    <script src="../js/translations.js"></script>
+
+</body>
+</html>

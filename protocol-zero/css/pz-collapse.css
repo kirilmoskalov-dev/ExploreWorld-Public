@@ -1,0 +1,780 @@
+/* =========================================
+   PROTOCOL ZERO — ERROR 704
+   REALITY COLLAPSE & BEYOND REALITY
+========================================= */
+
+.pz-collapse[hidden],
+#beyond-reality[hidden],
+#collapse-world[hidden],
+#pz-gateway-btn[hidden] {
+    display: none;
+}
+
+/* FULLSCREEN INTERFACE */
+
+.pz-collapse {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: safe center;
+
+    gap: 18px;
+
+    background: #020805;
+    color: #00ff88;
+
+    font-family: monospace;
+    text-align: center;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.pz-collapse-label {
+    color: #70a58b;
+    letter-spacing: 3px;
+    font-size: 12px;
+    margin: 0;
+}
+
+#collapse-title {
+    color: #ff4141;
+    font-size: clamp(26px, 7vw, 65px);
+
+    text-shadow: 0 0 20px #ff414166;
+
+    margin: 0;
+}
+
+#collapse-status {
+    color: #00ff88;
+    font-size: 15px;
+    margin: 0;
+}
+
+/* =========================================
+   3D SPACE STAGE
+========================================= */
+
+#pz-space-stage {
+    position: relative;
+
+    width: min(90vw, 900px);
+    height: clamp(190px, 42vh, 420px);
+
+    flex-shrink: 0;
+}
+
+#collapse-world,
+#beyond-reality {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    margin: 0;
+}
+
+#collapse-world {
+    z-index: 2;
+
+    perspective: 1200px;
+    transform-style: preserve-3d;
+
+    overflow: visible;
+    pointer-events: none;
+}
+
+/* =========================================
+   REALITY BREACH
+========================================= */
+
+#breach-core {
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    width: 140px;
+    height: 140px;
+
+    transform: translate(-50%, -50%);
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle,
+        rgba(0, 255, 160, 0.8) 0%,
+        rgba(0, 255, 160, 0.25) 35%,
+        transparent 75%
+    );
+
+    box-shadow: 0 0 40px #00ffa044;
+
+    animation: breachPulse 2.2s ease-out forwards;
+
+    pointer-events: none;
+}
+
+@keyframes breachPulse {
+
+    0% {
+        transform: translate(-50%, -50%) scale(0.3);
+        opacity: 0.7;
+    }
+
+    30% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translate(-50%, -50%) scale(2.5);
+        opacity: 0;
+    }
+
+}
+
+/* =========================================
+   REAL 3D CUBES
+========================================= */
+
+.pz-cube {
+    --cube-size: 38px;
+    --half: calc(var(--cube-size) / 2);
+
+    position: absolute;
+
+    width: var(--cube-size);
+    height: var(--cube-size);
+
+    transform-style: preserve-3d;
+
+    animation: cubeBurst 2.2s ease-out forwards;
+}
+
+.pz-cube-face {
+    position: absolute;
+    inset: 0;
+
+    background: #008844;
+    border: 1px solid #00ff88;
+
+    box-sizing: border-box;
+
+    backface-visibility: hidden;
+
+    animation: cubeFaceFade 0.55s 1.65s forwards;
+}
+
+/* SIX CUBE FACES */
+
+.pz-cube-face.front {
+    transform: translateZ(var(--half));
+}
+
+.pz-cube-face.back {
+    transform:
+        rotateY(180deg)
+        translateZ(var(--half));
+}
+
+.pz-cube-face.right {
+    transform:
+        rotateY(90deg)
+        translateZ(var(--half));
+
+    background: #005c32;
+}
+
+.pz-cube-face.left {
+    transform:
+        rotateY(-90deg)
+        translateZ(var(--half));
+
+    background: #005c32;
+}
+
+.pz-cube-face.top {
+    transform:
+        rotateX(90deg)
+        translateZ(var(--half));
+
+    background: #00bd68;
+}
+
+.pz-cube-face.bottom {
+    transform:
+        rotateX(-90deg)
+        translateZ(var(--half));
+
+    background: #003b20;
+}
+
+/* CUBE BURST ANIMATION */
+
+@keyframes cubeBurst {
+
+    0% {
+        transform:
+            translate(-50%, -50%)
+            translate3d(0, 0, 0)
+            rotateX(0deg)
+            rotateY(0deg)
+            rotateZ(0deg)
+            scale(0.3);
+    }
+
+    100% {
+        transform:
+            translate(-50%, -50%)
+            translate3d(
+                var(--move-x, 0px),
+                var(--move-y, 0px),
+                var(--move-z, 300px)
+            )
+            rotateX(var(--rotate-x, 360deg))
+            rotateY(var(--rotate-y, 540deg))
+            rotateZ(var(--rotate-z, 180deg))
+            scale(1.2);
+    }
+
+}
+
+@keyframes cubeFaceFade {
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0;
+    }
+}
+
+/* OPTIONAL BREACH GLOW */
+
+#collapse-world.flash::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background: radial-gradient(
+        circle,
+        #00ffb033,
+        transparent 60%
+    );
+
+    animation: flashBurst 0.35s ease-out forwards;
+
+    pointer-events: none;
+}
+
+@keyframes flashBurst {
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0;
+    }
+}
+
+/* =========================================
+   BEYOND REALITY — SPACE
+========================================= */
+
+.pz-collapse.space-mode {
+    background: radial-gradient(
+        ellipse at center,
+        #14243d 0%,
+        #050914 50%,
+        #010208 100%
+    );
+}
+
+.space-mode #collapse-title {
+    color: #83deff;
+
+    text-shadow: 0 0 25px #83deff55;
+}
+
+.space-mode #collapse-status {
+    color: #83deff;
+}
+
+#beyond-reality {
+    z-index: 1;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* STAR FIELD */
+
+.pz-stars {
+    position: absolute;
+    inset: 0;
+
+    background-image:
+        radial-gradient(
+            1px 1px at 20% 30%,
+            white 99%,
+            transparent
+        ),
+        radial-gradient(
+            2px 2px at 65% 70%,
+            #83deff 99%,
+            transparent
+        ),
+        radial-gradient(
+            1px 1px at 80% 15%,
+            white 99%,
+            transparent
+        ),
+        radial-gradient(
+            1px 1px at 40% 85%,
+            white 99%,
+            transparent
+        );
+
+    background-size:
+        137px 149px,
+        173px 197px,
+        211px 179px,
+        123px 181px;
+
+    animation: pz-stars-reveal 2.2s ease-out forwards;
+
+    pointer-events: none;
+}
+
+@keyframes pz-stars-reveal {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* =========================================
+   THE MOON
+========================================= */
+
+.pz-moon {
+    --moon-size: clamp(120px, 32vmin, 260px);
+
+    position: relative;
+
+    width: var(--moon-size);
+    height: var(--moon-size);
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+    overflow: hidden;
+
+    background: #969ba3;
+
+    box-shadow:
+        0 0 35px #83deff33,
+        0 0 80px #83deff22;
+
+    animation: pz-moon-emerge 2.2s ease-out forwards;
+}
+
+/* MOON SURFACE */
+
+.pz-moon-surface {
+    position: absolute;
+    inset: 0;
+
+    background-image:
+        radial-gradient(
+            circle at 25% 30%,
+            #4b5058,
+            transparent 15%
+        ),
+        radial-gradient(
+            circle at 70% 65%,
+            #50565e,
+            transparent 20%
+        ),
+        radial-gradient(
+            circle at 40% 80%,
+            #656a73,
+            transparent 12%
+        ),
+        radial-gradient(
+            circle at 80% 20%,
+            #555b64,
+            transparent 10%
+        );
+
+    background-size: 130% 100%;
+
+    animation: pz-moon-rotation 35s linear infinite;
+}
+
+/* MOON LIGHTING */
+
+.pz-moon::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle at 25% 25%,
+        #ffffff44,
+        transparent 40%,
+        #000000ee 100%
+    );
+
+    box-shadow: inset -20px -10px 30px #00000088;
+
+    pointer-events: none;
+}
+
+/* MOON EMERGING FROM THE BREACH */
+
+@keyframes pz-moon-emerge {
+
+    0% {
+        transform: scale(0.03);
+        opacity: 0;
+    }
+
+    25% {
+        opacity: 1;
+    }
+
+    75% {
+        transform: scale(1.08);
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+}
+
+/* MOON SURFACE MOVEMENT */
+
+@keyframes pz-moon-rotation {
+    from {
+        background-position: 0 0;
+    }
+
+    to {
+        background-position: 433.333333% 0;
+    }
+}
+
+.pz-space-message {
+    position: absolute;
+    bottom: 0;
+
+    color: #83deff;
+    font-size: 12px;
+    letter-spacing: 3px;
+
+    margin: 0;
+
+    animation: pz-stars-reveal 0.5s 1.7s both;
+}
+
+/* =========================================
+   THE GATEWAY
+========================================= */
+
+#pz-gateway-btn {
+    position: relative;
+    z-index: 5;
+
+    display: inline-block;
+
+    padding: 14px 28px;
+
+    color: #83deff;
+    background: #071321;
+
+    border: 1px solid #83deff;
+    border-radius: 6px;
+
+    text-decoration: none;
+    letter-spacing: 2px;
+
+    box-shadow: 0 0 20px #83deff33;
+
+    transition: 0.3s ease;
+
+    animation: gatewayReveal 0.6s ease-out both;
+}
+
+#pz-gateway-btn:hover {
+    background: #83deff;
+    color: #02040c;
+
+    box-shadow: 0 0 35px #83deff66;
+}
+
+@keyframes gatewayReveal {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* SKIP / RETURN BUTTON */
+
+#collapse-skip-btn {
+    position: relative;
+    z-index: 5;
+
+    background: transparent;
+
+    border: 1px solid #00ff88;
+    border-radius: 5px;
+
+    color: #00ff88;
+
+    padding: 12px 24px;
+
+    cursor: pointer;
+}
+
+#collapse-skip-btn:hover {
+    background: #00ff8815;
+}
+
+#collapse-skip-btn:focus-visible,
+#pz-gateway-btn:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 4px;
+}
+
+/* =========================================
+   MOBILE OPTIMIZATION
+========================================= */
+
+@media (max-width: 600px) {
+
+    .gateway-container {
+        width: 100%;
+        padding: 20px 14px;
+
+        overflow-wrap: anywhere;
+    }
+
+    .gateway-header {
+        flex-wrap: wrap;
+        justify-content: center;
+
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+
+    .moon-scene {
+        min-height: 220px;
+        margin: 15px 0;
+    }
+
+    .gateway-moon {
+        width: clamp(180px, 65vw, 280px);
+        max-width: 100%;
+    }
+
+    .gateway-title {
+        font-size: clamp(27px, 7vw, 44px);
+        letter-spacing: 2px;
+    }
+
+    .transmission-status {
+        font-size: 11px;
+        letter-spacing: 1px;
+    }
+
+    .chapter-title {
+        font-size: 12px;
+        letter-spacing: 1px;
+        line-height: 1.6;
+    }
+
+    .coming-soon {
+        font-size: 19px;
+        letter-spacing: 3px;
+    }
+
+    .countdown-section {
+        margin: 30px 0;
+        padding: 25px 0;
+    }
+
+    #countdown-message {
+        font-size: 12px;
+        letter-spacing: 1px;
+    }
+
+    .countdown {
+        gap: 10px;
+    }
+
+    .time-card {
+        padding: 20px 8px;
+        min-width: 0;
+    }
+
+    .time-card span {
+        font-size: 32px;
+    }
+
+    .time-card p {
+        font-size: 11px;
+        letter-spacing: 0;
+    }
+
+    .transmission-date {
+        font-size: 11px;
+        line-height: 1.7;
+        letter-spacing: 1px;
+    }
+
+    .gateway-terminal {
+        padding: 15px 12px;
+        font-size: 11px;
+    }
+
+    .gateway-story {
+        margin: 30px 0;
+        font-size: 13px;
+    }
+
+    .gateway-story h2 {
+        font-size: 22px;
+    }
+
+    .return-button {
+        max-width: 100%;
+        min-height: 44px;
+
+        padding: 14px 16px;
+
+        font-size: 11px;
+        letter-spacing: 1px;
+    }
+
+    .gateway-footer {
+        letter-spacing: 1px;
+    }
+
+}
+
+/* SMALL SMARTPHONES */
+
+@media (max-width: 480px) {
+
+    .countdown {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+/* SHORT LANDSCAPE SCREENS */
+
+@media (max-height: 500px) and (orientation: landscape) {
+
+    .pz-collapse {
+        justify-content: flex-start;
+    }
+
+    #pz-space-stage {
+        height: 190px;
+    }
+
+    #beyond-reality {
+        padding-bottom: 35px;
+    }
+
+    .pz-moon {
+        --moon-size: 125px;
+    }
+
+}
+
+/* =========================================
+   ACCESSIBILITY — REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .pz-cube,
+    .pz-cube-face,
+    #breach-core,
+    .pz-stars,
+    .pz-moon,
+    .pz-moon-surface,
+    .pz-space-message,
+    #pz-gateway-btn,
+    #collapse-world.flash::after {
+        animation: none;
+    }
+
+    #pz-gateway-btn {
+        transition: none;
+    }
+
+}
+
+/* SKIP ANIMATION */
+
+.pz-collapse.skip-motion .pz-moon,
+.pz-collapse.skip-motion .pz-moon-surface,
+.pz-collapse.skip-motion .pz-stars,
+.pz-collapse.skip-motion .pz-space-message,
+.pz-collapse.skip-motion #pz-gateway-btn {
+    animation: none;
+}
+
+/* REAL LUNAR IMAGERY */
+
+.pz-moon-surface {
+    background-image: url("../assets/moon.jpg");
+
+    background-size: 118% 118%;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    animation: none;
+
+    user-select: none;
+    pointer-events: none;
+}
+
+.pz-moon::after {
+    background: radial-gradient(
+        circle at 30% 25%,
+        transparent 35%,
+        #00000066 100%
+    );
+}
