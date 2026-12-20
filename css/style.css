@@ -6955,4 +6955,18 @@ header nav {
     box-sizing: border-box;
 }
 
+/* Mobile map marker fix */
+
+@media (hover: none) and (pointer: coarse) {
+
+    .explore-marker {
+        transition: none;
+    }
+
+    .explore-marker-wrapper:hover .explore-marker {
+        transform: rotate(-45deg);
+    }
+
+}
+
 
