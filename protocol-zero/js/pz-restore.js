@@ -1,21 +1,58 @@
+"use strict";
+
+// ========================================
 // PROTOCOL ZERO — RESTORE PROGRESS
+// STORAGE SECURITY INTEGRATION
+// ========================================
 
 function restoreProtocolProgress() {
 
-    if (protocolProgress.initialized) {
+    // LOAD VALIDATED PROGRESS
 
-        systemStatus.textContent = pzT("protocolActivated")
+    Object.assign(
+        protocolProgress,
+        loadProtocolProgress()
+    );
 
-        initializeBtn.textContent = pzT("systemOnline")
+
+    // ========================================
+    // RESTORE INITIALIZATION
+    // ========================================
+
+    if (
+        protocolProgress.initialized &&
+        systemStatus &&
+        initializeBtn &&
+        signalDetector
+    ) {
+
+        systemStatus.textContent =
+            pzT("protocolActivated");
+
+        initializeBtn.textContent =
+            pzT("systemOnline");
+
         initializeBtn.disabled = true;
 
         signalDetector.hidden = false;
-
     }
 
-    // RESTORE SIGNAL DETECTOR
 
-    if (protocolProgress.signalDetected) {
+    // ========================================
+    // RESTORE SIGNAL DETECTOR
+    // ========================================
+
+    if (
+        protocolProgress.signalDetected &&
+        signalProgress &&
+        signalPercent &&
+        signalPoint &&
+        signalStatus &&
+        signalSource &&
+        realityStatus &&
+        signalMessage &&
+        scanBtn
+    ) {
 
         signalProgress.value = 100;
 
@@ -23,55 +60,112 @@ function restoreProtocolProgress() {
 
         signalPoint.hidden = false;
 
-        signalStatus.textContent = pzT("signalDetected")
+        signalStatus.textContent =
+            pzT("signalDetected");
 
-        signalSource.textContent = pzT("sourceUnknown")
+        signalSource.textContent =
+            pzT("sourceUnknown");
 
-        realityStatus.textContent = pzT("realityUnstable")
-
+        realityStatus.textContent =
+            pzT("realityUnstable");
 
         signalMessage.textContent =
             pzT("signalWarning");
-        scanBtn.textContent = pzT("signalFound")
+
+        scanBtn.textContent =
+            pzT("signalFound");
 
         scanBtn.disabled = true;
-
     }
 
-    // RESTORE ERROR 701
 
-    if (protocolProgress.error701) {
+    // ========================================
+    // RESTORE ERROR 701
+    // ========================================
+
+    if (
+        protocolProgress.error701 &&
+        realityAlert
+    ) {
 
         realityAlert.hidden = false;
-
     }
 
-    // RESTORE ERROR 702
 
-    if (protocolProgress.error702) {
+    // ========================================
+    // RESTORE ERROR 702
+    // ========================================
+
+    if (
+        protocolProgress.error702 &&
+        corruptionAlert &&
+        analyzeBtn
+    ) {
 
         corruptionAlert.hidden = false;
 
         analyzeBtn.disabled = true;
 
-        analyzeBtn.textContent = pzT("analysisComplete")
-
+        analyzeBtn.textContent =
+            pzT("analysisComplete");
     }
 
+
+    // ========================================
     // RESTORE ERROR 703
+    // ========================================
 
-    if (protocolProgress.error703) {
+    if (
+        protocolProgress.error703 &&
+        fragmentsAlert &&
+        locateFragmentsBtn
+    ) {
 
-        fragmentsAlert.hidden = true;
+        fragmentsAlert.hidden = false;
 
-        locateFragmentsBtn.disabled = false;
+        locateFragmentsBtn.disabled = true;
 
-        locateFragmentsBtn.textContent = pzT("locateFragments")
-
+        locateFragmentsBtn.textContent =
+            pzT("fragmentsLocated");
     }
 
-    console.log("[PZ-MEMORY] Interface restored.");
 
+    // ========================================
+    // RESTORE FRAGMENT STATUS
+    // ========================================
+
+    if (
+        typeof updateFragmentStatus === "function"
+    ) {
+
+        updateFragmentStatus();
+    }
+
+
+    console.log(
+        "[PZ-MEMORY] Interface restored."
+    );
 }
 
+
+// ========================================
+// INITIAL RESTORE
+// ========================================
+
 restoreProtocolProgress();
+
+
+// ========================================
+// RESTORE AFTER BROWSER NAVIGATION
+// ========================================
+
+window.addEventListener(
+    "pageshow",
+    (event) => {
+
+        if (event.persisted) {
+
+            restoreProtocolProgress();
+        }
+    }
+);

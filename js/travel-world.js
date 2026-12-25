@@ -1,19 +1,55 @@
-const visitedCities = JSON.parse(
-    localStorage.getItem("visitedCities") || "[]"
+// ==================================
+// EXPLOREWORLD TRAVEL WORLD
+// STORAGE SECURITY INTEGRATION
+// ==================================
+
+const visitedCities = ExploreWorldStorage.readStringArray(
+    "visitedCities"
 );
+
+
+// ==================================
+// ADD VISITED CITY
+// ==================================
 
 function addVisitedCity(cityName) {
 
+    if (
+        typeof cityName !== "string" ||
+        cityName.trim() === ""
+    ) {
+        return;
+    }
+
     if (!visitedCities.includes(cityName)) {
 
-        visitedCities.push(cityName);
+        const updatedCities = [
+            ...visitedCities,
+            cityName
+        ];
 
-        localStorage.setItem(
+        const saved = ExploreWorldStorage.writeJSON(
             "visitedCities",
-            JSON.stringify(visitedCities)
+            updatedCities
         );
+
+        if (!saved) {
+
+            console.warn(
+                "[ExploreWorld Travel World] Unable to save visited city."
+            );
+
+            return;
+        }
+
+        visitedCities.push(cityName);
     }
 }
+
+
+// ==================================
+// REMOVE VISITED CITY
+// ==================================
 
 function removeVisitedCity(cityName) {
 
@@ -21,16 +57,34 @@ function removeVisitedCity(cityName) {
 
     if (index !== -1) {
 
-        visitedCities.splice(index, 1);
-
-        localStorage.setItem(
-            "visitedCities",
-            JSON.stringify(visitedCities)
+        const updatedCities = visitedCities.filter(
+            name => name !== cityName
         );
+
+        const saved = ExploreWorldStorage.writeJSON(
+            "visitedCities",
+            updatedCities
+        );
+
+        if (!saved) {
+
+            console.warn(
+                "[ExploreWorld Travel World] Unable to remove visited city."
+            );
+
+            return;
+        }
+
+        visitedCities.splice(index, 1);
     }
 }
 
 
+// ==================================
+// VISITED CITIES COUNT
+// ==================================
+
 function getVisitedCount() {
+
     return visitedCities.length;
 }

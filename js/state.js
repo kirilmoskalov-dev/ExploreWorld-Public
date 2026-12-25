@@ -39,10 +39,10 @@ function renderStatePage() {
         return;
     }
 
-    if (stateCities.length > 0) {
+    const language =
+        ExploreWorldStorage.readLanguage();
 
-        const language =
-            localStorage.getItem("exploreWorldLanguage") || "en";
+    if (stateCities.length > 0) {
 
         const translatedState =
             typeof stateTranslations !== "undefined"
@@ -71,10 +71,6 @@ function renderStatePage() {
             `city.html?city=${encodeURIComponent(city.name)}`;
 
         const title = document.createElement("h2");
-
-
-        const language =
-            localStorage.getItem("exploreWorldLanguage") || "en";
 
         title.textContent =
             typeof cityTranslations !== "undefined"

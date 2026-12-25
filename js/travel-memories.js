@@ -2,239 +2,142 @@
 
 // ==========================================
 // EXPLOREWORLD - TRAVEL MEMORIES
-// CHAPTER 16 - VERSION 2.1
-// ==========================================
-
-console.log("Travel Memories initialized!");
-
-// ==========================================
-// MEMORY DATA
+// VERSION 2.2 - STORAGE INTEGRATION
 // ==========================================
 
 const STORAGE_KEY = "exploreWorldMemories";
 
 const DB_NAME = "ExploreWorldDB";
 const DB_VERSION = 1;
+const PHOTO_STORE = "memoryPhotos";
+
+const MAX_PHOTO_SIZE = 5 * 1024 * 1024;
 
 // ==========================================
-// INDEXEDDB - OPEN DATABASE
+// INDEXEDDB
 // ==========================================
 
 function openMemoriesDatabase() {
 
-    const request = indexedDB.open(DB_NAME, DB_VERSION);
+    return new Promise((resolve, reject) => {
 
-    request.onupgradeneeded = () => {
+        const request = indexedDB.open(
+            DB_NAME,
+            DB_VERSION
+        );
 
-        const db = request.result;
+        request.onupgradeneeded = () => {
 
-        if (!db.objectStoreNames.contains("memoryPhotos")) {
-            db.createObjectStore("memoryPhotos");
-        }
+            const db = request.result;
 
-    };
+            if (!db.objectStoreNames.contains(PHOTO_STORE)) {
+                db.createObjectStore(PHOTO_STORE);
+            }
+        };
 
-    request.onsuccess = () => {
+        request.onsuccess = () => {
+            resolve(request.result);
+        };
 
-        const db = request.result;
+        request.onerror = () => {
+            reject(request.error);
+        };
+    });
+}
 
-        console.log("IndexedDB opened successfully!");
-        console.log("Database:", db.name);
+
+// ==========================================
+// PHOTO DATABASE OPERATIONS
+// ==========================================
+
+async function runPhotoTransaction(mode, operation) {
+
+    const db = await openMemoriesDatabase();
+
+    try {
+
+        return await new Promise((resolve, reject) => {
+
+            const transaction = db.transaction(
+                PHOTO_STORE,
+                mode
+            );
+
+            const store =
+                transaction.objectStore(PHOTO_STORE);
+
+            const request = operation(store);
+
+            transaction.oncomplete = () => {
+                resolve(request.result);
+            };
+
+            transaction.onerror = () => {
+                reject(
+                    transaction.error ||
+                    new Error("Photo transaction failed")
+                );
+            };
+
+            transaction.onabort = () => {
+                reject(
+                    transaction.error ||
+                    new Error("Photo transaction aborted")
+                );
+            };
+        });
+
+    } finally {
 
         db.close();
-
-    };
-
-    request.onerror = () => {
-
-        console.error("IndexedDB error:", request.error);
-
-    };
-
+    }
 }
+
 
 function saveMemoryPhoto(memoryId, file) {
 
-    return new Promise((resolve, reject) => {
-
-        const request = indexedDB.open(DB_NAME, DB_VERSION);
-
-        request.onupgradeneeded = () => {
-            const db = request.result;
-
-            if (!db.objectStoreNames.contains("memoryPhotos")) {
-                db.createObjectStore("memoryPhotos");
-            }
-        };
-
-        request.onerror = () => {
-            reject(request.error);
-        };
-
-        request.onsuccess = () => {
-
-            const db = request.result;
-
-            let transaction;
-
-            try {
-                transaction = db.transaction(
-                    "memoryPhotos",
-                    "readwrite"
-                );
-
-                const store =
-                    transaction.objectStore("memoryPhotos");
-
-                store.put(file, memoryId);
-
-            } catch (error) {
-                db.close();
-                reject(error);
-                return;
-            }
-
-            transaction.oncomplete = () => {
-                db.close();
-                resolve();
-            };
-
-            transaction.onerror = () => {
-                const error = transaction.error;
-                db.close();
-                reject(error);
-            };
-
-            transaction.onabort = () => {
-                const error = transaction.error;
-                db.close();
-                reject(error || new Error("Photo save aborted"));
-            };
-        };
-    });
+    return runPhotoTransaction(
+        "readwrite",
+        store => store.put(file, memoryId)
+    );
 }
 
-function getMemoryPhoto(memoryId) {
 
-    return new Promise((resolve, reject) => {
+async function getMemoryPhoto(memoryId) {
 
-        const request = indexedDB.open(DB_NAME, DB_VERSION);
+    const photo = await runPhotoTransaction(
+        "readonly",
+        store => store.get(memoryId)
+    );
 
-        request.onerror = () => {
-            reject(request.error);
-        };
-
-        request.onsuccess = () => {
-
-            const db = request.result;
-
-            let transaction;
-
-            try {
-                transaction = db.transaction(
-                    "memoryPhotos",
-                    "readonly"
-                );
-
-                const store =
-                    transaction.objectStore("memoryPhotos");
-
-                const photoRequest = store.get(memoryId);
-
-                photoRequest.onsuccess = () => {
-                    resolve(photoRequest.result || null);
-                };
-
-                photoRequest.onerror = () => {
-                    reject(photoRequest.error);
-                };
-
-                transaction.oncomplete = () => {
-                    db.close();
-                };
-
-                transaction.onabort = () => {
-                    db.close();
-                    reject(
-                        transaction.error ||
-                        new Error("Photo read aborted")
-                    );
-                };
-
-            } catch (error) {
-                db.close();
-                reject(error);
-            }
-        };
-    });
+    return photo instanceof Blob ? photo : null;
 }
+
 
 function deleteMemoryPhoto(memoryId) {
 
-    return new Promise((resolve, reject) => {
-
-        const request = indexedDB.open(DB_NAME, DB_VERSION);
-
-        request.onerror = () => {
-            reject(request.error);
-        };
-
-        request.onsuccess = () => {
-
-            const db = request.result;
-
-            let transaction;
-
-            try {
-
-                transaction = db.transaction(
-                    "memoryPhotos",
-                    "readwrite"
-                );
-
-                const store =
-                    transaction.objectStore("memoryPhotos");
-
-                store.delete(memoryId);
-
-            } catch (error) {
-                db.close();
-                reject(error);
-                return;
-            }
-
-            transaction.oncomplete = () => {
-                db.close();
-                resolve();
-            };
-
-            transaction.onerror = () => {
-                const error = transaction.error;
-                db.close();
-                reject(error);
-            };
-
-            transaction.onabort = () => {
-                const error = transaction.error;
-                db.close();
-                reject(
-                    error || new Error("Photo deletion aborted")
-                );
-            };
-        };
-    });
+    return runPhotoTransaction(
+        "readwrite",
+        store => store.delete(memoryId)
+    );
 }
+
+
+// ==========================================
+// MEMORY DATA
+// ==========================================
 
 let memories = [];
 
-const memoryForm = document.querySelector("#memoryForm");
+let currentPhotoURL = null;
+
+let isSavingMemory = false;
+
+const memoryForm =
+    document.querySelector("#memoryForm");
 
 const memoriesContainer =
     document.querySelector("#memoriesContainer");
-
-// ==========================================
-// PHOTO PREVIEW ELEMENTS
-// ==========================================
 
 const photoInput =
     document.querySelector("#memoryPhoto");
@@ -242,69 +145,34 @@ const photoInput =
 const photoPreview =
     document.querySelector("#memoryPhotoPreview");
 
-let currentPhotoURL = null;
-
-let isSavingMemory = false;
 
 // ==========================================
-// PHOTO PREVIEW
+// MEMORY VALIDATION
 // ==========================================
 
-function initializePhotoPreview() {
+function isValidMemory(memory) {
 
-    if (!photoInput || !photoPreview) {
-        console.error("Photo preview elements not found!");
-        return;
-    }
+    return (
+        memory !== null &&
+        typeof memory === "object" &&
+        !Array.isArray(memory) &&
+        typeof memory.id === "string" &&
+        memory.id.trim() !== "" &&
+        typeof memory.city === "string" &&
+        typeof memory.date === "string" &&
+        typeof memory.story === "string"
+    );
+}
 
-    photoInput.addEventListener("change", () => {
 
-        const file = photoInput.files[0];
+function isValidMemoryPhoto(file) {
 
-        // Remove the previous preview URL
-
-        if (currentPhotoURL) {
-            URL.revokeObjectURL(currentPhotoURL);
-            currentPhotoURL = null;
-        }
-
-        photoPreview.replaceChildren();
-        photoPreview.hidden = true;
-
-        if (!file) {
-            return;
-        }
-
-        // Only allow image files
-
-        if (!file.type.startsWith("image/")) {
-            alert("Please select an image file.");
-            photoInput.value = "";
-            return;
-        }
-
-        // Limit image size to 5 MB
-
-        if (file.size > 5 * 1024 * 1024) {
-            alert("Image must be smaller than 5 MB.");
-            photoInput.value = "";
-            return;
-        }
-
-        // Create temporary photo URL
-
-        currentPhotoURL = URL.createObjectURL(file);
-
-        const image = document.createElement("img");
-
-        image.src = currentPhotoURL;
-        image.alt = "Travel photo preview";
-
-        photoPreview.appendChild(image);
-
-        photoPreview.hidden = false;
-
-    });
+    return (
+        file instanceof Blob &&
+        file.type.startsWith("image/") &&
+        file.size > 0 &&
+        file.size <= MAX_PHOTO_SIZE
+    );
 }
 
 
@@ -314,38 +182,9 @@ function initializePhotoPreview() {
 
 function loadMemories() {
 
-    try {
-
-        const savedMemories =
-            localStorage.getItem(STORAGE_KEY);
-
-        if (!savedMemories) {
-            return [];
-        }
-
-        const parsedMemories = JSON.parse(savedMemories);
-
-        if (!Array.isArray(parsedMemories)) {
-            return [];
-        }
-
-        return parsedMemories.filter((memory) => {
-            return (
-                memory !== null &&
-                typeof memory === "object" &&
-                typeof memory.id === "string" &&
-                typeof memory.city === "string" &&
-                typeof memory.date === "string" &&
-                typeof memory.story === "string"
-            );
-        });
-
-    } catch (error) {
-
-        console.error("Failed to load memories:", error);
-
-        return [];
-    }
+    return ExploreWorldStorage
+        .readArray(STORAGE_KEY)
+        .filter(isValidMemory);
 }
 
 
@@ -353,23 +192,93 @@ function loadMemories() {
 // SAVE MEMORIES
 // ==========================================
 
-function saveMemories() {
+function saveMemories(updatedMemories) {
 
-    try {
+    const saved = ExploreWorldStorage.writeJSON(
+        STORAGE_KEY,
+        updatedMemories
+    );
 
-        localStorage.setItem(
-            STORAGE_KEY,
-            JSON.stringify(memories)
+    if (!saved) {
+
+        console.warn(
+            "[ExploreWorld Memories] Save failed."
         );
-
-        return true;
-
-    } catch (error) {
-
-        console.error("Failed to save memories:", error);
 
         return false;
     }
+
+    memories = updatedMemories;
+
+    return true;
+}
+
+
+// ==========================================
+// CLEAR PHOTO PREVIEW
+// ==========================================
+
+function clearPhotoPreview() {
+
+    if (currentPhotoURL) {
+
+        URL.revokeObjectURL(currentPhotoURL);
+
+        currentPhotoURL = null;
+    }
+
+    if (photoPreview) {
+
+        photoPreview.replaceChildren();
+
+        photoPreview.hidden = true;
+    }
+}
+
+
+// ==========================================
+// PHOTO PREVIEW
+// ==========================================
+
+function initializePhotoPreview() {
+
+    if (!photoInput || !photoPreview) {
+        return;
+    }
+
+    photoInput.addEventListener("change", () => {
+
+        clearPhotoPreview();
+
+        const file = photoInput.files[0];
+
+        if (!file) {
+            return;
+        }
+
+        if (!isValidMemoryPhoto(file)) {
+
+            alert(
+                "Please select a valid image under 5 MB."
+            );
+
+            photoInput.value = "";
+
+            return;
+        }
+
+        currentPhotoURL = URL.createObjectURL(file);
+
+        const image = document.createElement("img");
+
+        image.src = currentPhotoURL;
+
+        image.alt = "Travel photo preview";
+
+        photoPreview.appendChild(image);
+
+        photoPreview.hidden = false;
+    });
 }
 
 
@@ -380,100 +289,126 @@ function saveMemories() {
 function renderMemories() {
 
     if (!memoriesContainer) {
-        console.error("Memories container not found!");
         return;
     }
 
     memoriesContainer.replaceChildren();
 
-    // ======================================
+
     // EMPTY STATE
-    // ======================================
 
     if (memories.length === 0) {
 
-        const emptyState = document.createElement("div");
+        const emptyState =
+            document.createElement("div");
+
         emptyState.classList.add("memories-empty");
 
         const title = document.createElement("h3");
-        title.textContent = "Your adventure starts here";
 
-        const description = document.createElement("p");
+        title.textContent =
+            "Your adventure starts here";
+
+        const description =
+            document.createElement("p");
+
         description.textContent =
             "No travel memories yet. Create your first memory to start your collection!";
 
-        emptyState.appendChild(title);
-        emptyState.appendChild(description);
+        emptyState.append(title, description);
 
         memoriesContainer.appendChild(emptyState);
 
         return;
     }
 
-    // ======================================
+
     // MEMORY CARDS
-    // ======================================
 
     memories.forEach((memory) => {
 
-        const memoryCard = document.createElement("article");
+        const memoryCard =
+            document.createElement("article");
+
         memoryCard.classList.add("memory-card");
 
-        const memoryTitle = document.createElement("h2");
+        const memoryTitle =
+            document.createElement("h2");
+
         memoryTitle.textContent = memory.city;
 
-        const memoryDate = document.createElement("p");
+        const memoryDate =
+            document.createElement("p");
+
         memoryDate.textContent = memory.date;
 
-        const memoryStory = document.createElement("p");
+        const memoryStory =
+            document.createElement("p");
+
         memoryStory.textContent = memory.story;
 
-        memoryCard.appendChild(memoryTitle);
-        memoryCard.appendChild(memoryDate);
-        memoryCard.appendChild(memoryStory);
+        memoryCard.append(
+            memoryTitle,
+            memoryDate,
+            memoryStory
+        );
 
         memoriesContainer.appendChild(memoryCard);
 
+
+        // LOAD PHOTO
+
         getMemoryPhoto(memory.id)
+
             .then((file) => {
 
-                if (!file) {
+                if (
+                    !file ||
+                    !memoryCard.isConnected ||
+                    !isValidMemoryPhoto(file)
+                ) {
                     return;
                 }
 
-                if (!memoryCard.isConnected) {
-                    return;
-                }
+                const photoURL =
+                    URL.createObjectURL(file);
 
-                const photoURL = URL.createObjectURL(file);
+                const image =
+                    document.createElement("img");
 
-                const image = document.createElement("img");
+                image.alt =
+                    `Travel memory photo: ${memory.city}`;
 
-                image.src = photoURL;
-                image.alt = `Travel memory photo: ${memory.city}`;
                 image.classList.add("memory-photo");
 
                 image.addEventListener("load", () => {
+
                     URL.revokeObjectURL(photoURL);
+
                 }, { once: true });
 
                 image.addEventListener("error", () => {
+
                     URL.revokeObjectURL(photoURL);
+
                     image.remove();
+
                 }, { once: true });
 
-                memoryCard.insertBefore(image, memoryTitle);
+                image.src = photoURL;
 
-            })
-            .catch((error) => {
-
-                console.error(
-                    "Failed to load memory photo:",
-                    error
+                memoryCard.insertBefore(
+                    image,
+                    memoryTitle
                 );
+            })
 
+            .catch(() => {
+
+                console.warn(
+                    "[ExploreWorld Memories] Photo loading failed."
+                );
             });
-
     });
 }
 
@@ -485,146 +420,182 @@ function renderMemories() {
 function initializeMemoryForm() {
 
     if (!memoryForm) {
-        console.error("Memory form not found!");
         return;
     }
 
-    memoryForm.addEventListener("submit", async (event) => {
+    memoryForm.addEventListener(
+        "submit",
+        async (event) => {
 
-        event.preventDefault();
+            event.preventDefault();
 
-        if (isSavingMemory) {
-            return;
-        }
-        const cityInput =
-            document.querySelector("#memoryCity");
-
-        const dateInput =
-            document.querySelector("#memoryDate");
-
-        const storyInput =
-            document.querySelector("#memoryStory");
-
-        if (!cityInput || !dateInput || !storyInput) {
-            console.error("Memory form fields not found!");
-            return;
-        }
-
-        const city = cityInput.value.trim();
-        const date = dateInput.value;
-        const story = storyInput.value.trim();
-
-        if (!city || !date || !story) {
-            return;
-        }
-
-        const newMemory = {
-            id: crypto.randomUUID(),
-            city: city,
-            date: date,
-            story: story
-        };
-
-        const selectedPhoto = photoInput?.files[0] || null;
-
-        const saveButton = memoryForm.querySelector(
-            'button[type="submit"]'
-        );
-
-        const originalButtonText = saveButton?.textContent;
-
-        isSavingMemory = true;
-
-        if (saveButton) {
-            saveButton.disabled = true;
-            saveButton.textContent = "Saving...";
-        }
-
-        try {
-
-        } finally {
-            isSavingMemory = false;
-
-            if (saveButton) {
-                saveButton.disabled = false;
-                saveButton.textContent = originalButtonText;
+            if (isSavingMemory) {
+                return;
             }
-        }
 
-        if (selectedPhoto) {
+            const cityInput =
+                document.querySelector("#memoryCity");
+
+            const dateInput =
+                document.querySelector("#memoryDate");
+
+            const storyInput =
+                document.querySelector("#memoryStory");
 
             if (
-                !selectedPhoto.type.startsWith("image/") ||
-                selectedPhoto.size > 5 * 1024 * 1024
+                !cityInput ||
+                !dateInput ||
+                !storyInput
             ) {
-                alert("Please select a valid image under 5 MB.");
                 return;
+            }
+
+            const city = cityInput.value.trim();
+
+            const date = dateInput.value;
+
+            const story = storyInput.value.trim();
+
+            if (!city || !date || !story) {
+                return;
+            }
+
+            const selectedPhoto =
+                photoInput?.files[0] || null;
+
+            if (
+                selectedPhoto &&
+                !isValidMemoryPhoto(selectedPhoto)
+            ) {
+
+                alert(
+                    "Please select a valid image under 5 MB."
+                );
+
+                return;
+            }
+
+            const saveButton =
+                memoryForm.querySelector(
+                    'button[type="submit"]'
+                );
+
+            const originalButtonText =
+                saveButton?.textContent;
+
+            let newMemory = null;
+
+            let photoSaved = false;
+
+            let memorySaved = false;
+
+            isSavingMemory = true;
+
+            if (saveButton) {
+
+                saveButton.disabled = true;
+
+                saveButton.textContent = "Saving...";
             }
 
             try {
 
-                await saveMemoryPhoto(newMemory.id, selectedPhoto);
+                newMemory = {
+                    id: crypto.randomUUID(),
+                    city,
+                    date,
+                    story
+                };
 
-                console.log("Photo saved successfully!");
+
+                // SAVE PHOTO
+
+                if (selectedPhoto) {
+
+                    await saveMemoryPhoto(
+                        newMemory.id,
+                        selectedPhoto
+                    );
+
+                    photoSaved = true;
+                }
+
+
+                // SAVE MEMORY
+
+                const updatedMemories = [
+                    ...memories,
+                    newMemory
+                ];
+
+                if (!saveMemories(updatedMemories)) {
+
+                    throw new Error(
+                        "Memory storage failed"
+                    );
+                }
+
+                memorySaved = true;
+
+                renderMemories();
+
+                memoryForm.reset();
+
+                clearPhotoPreview();
+
+                console.log(
+                    "[ExploreWorld Memories] Memory saved."
+                );
 
             } catch (error) {
 
-                console.error("Failed to save photo:", error);
 
-                alert("Could not save the photo. Memory was not created.");
+                // CLEAN UP UNSAVED PHOTO
 
-                return;
-            }
-        }
+                if (
+                    photoSaved &&
+                    !memorySaved &&
+                    newMemory
+                ) {
 
-        memories.push(newMemory);
+                    try {
 
-        const saved = saveMemories();
+                        await deleteMemoryPhoto(
+                            newMemory.id
+                        );
 
-        if (!saved) {
+                    } catch {
 
-            memories.pop();
+                        console.warn(
+                            "[ExploreWorld Memories] Photo cleanup failed."
+                        );
+                    }
+                }
 
-            if (selectedPhoto) {
+                console.warn(
+                    "[ExploreWorld Memories] Operation failed."
+                );
 
-                try {
+                alert(
+                    memorySaved
+                        ? "Memory saved, but the display could not be updated. Please reload the page."
+                        : "Could not save your memory. Please try again."
+                );
 
-                    await deleteMemoryPhoto(newMemory.id);
+            } finally {
 
-                    console.log("Unused photo removed from IndexedDB.");
+                isSavingMemory = false;
 
-                } catch (error) {
+                if (saveButton) {
 
-                    console.error(
-                        "Failed to clean up unused photo:",
-                        error
-                    );
+                    saveButton.disabled = false;
 
+                    saveButton.textContent =
+                        originalButtonText;
                 }
             }
-
-            alert("Could not save your memory. Please try again.");
-
-            return;
         }
-
-        renderMemories();
-
-        memoryForm.reset();
-
-        if (currentPhotoURL) {
-            URL.revokeObjectURL(currentPhotoURL);
-            currentPhotoURL = null;
-        }
-
-        if (photoPreview) {
-            photoPreview.replaceChildren();
-            photoPreview.hidden = true;
-        }
-
-        console.log("Memory saved:", newMemory);
-
-});
+    );
 }
 
 
@@ -640,4 +611,6 @@ initializePhotoPreview();
 
 renderMemories();
 
-openMemoriesDatabase();
+console.log(
+    "ExploreWorld Travel Memories 2.2 initialized!"
+);

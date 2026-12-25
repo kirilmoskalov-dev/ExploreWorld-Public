@@ -174,10 +174,15 @@ if (topic && article) {
     articleTitle.textContent = "Historical article not found.";
 }
 
+
+// ==================================
+// LANGUAGE INITIALIZATION
+// ==================================
+
 if (typeof applyLanguage === "function") {
 
     const currentLanguage =
-        localStorage.getItem("exploreWorldLanguage") || "en";
+        ExploreWorldStorage.readLanguage();
 
     applyLanguage(currentLanguage);
 }

@@ -39,6 +39,7 @@ function getCountryPageTranslation(key, fallback) {
     return translated === key ? fallback : translated;
 }
 
+
 // ==================================
 // CITY NAME TRANSLATION
 // ==================================
@@ -68,9 +69,8 @@ function renderCountryLanguage(language) {
         return;
     }
 
-    const lang = ["en", "nl", "uk", "ru"].includes(language)
-        ? language
-        : "en";
+    const lang =
+        ExploreWorldStorage.validateLanguage(language);
 
     if (!countryExists) {
 
@@ -102,8 +102,8 @@ function renderCountryLanguage(language) {
 
         const title = document.createElement("h2");
 
-        // City names will be translated in the Data phase
-        title.textContent = getTranslatedCityName(city, lang);
+        title.textContent =
+            getTranslatedCityName(city, lang);
 
         card.appendChild(title);
         citiesGrid.appendChild(card);
@@ -128,6 +128,6 @@ document.addEventListener(
 // ==================================
 
 const savedCountryLanguage =
-    localStorage.getItem("exploreWorldLanguage") || "en";
+    ExploreWorldStorage.readLanguage();
 
 renderCountryLanguage(savedCountryLanguage);

@@ -1,7 +1,16 @@
 
+"use strict";
+
+// ==================================
+// MY EXPLOREWORLD STATISTICS
+// STORAGE SECURITY INTEGRATION
+// ==================================
+
 function updateMyExploreWorldStats() {
 
+    // ==================================
     // VISITED CITIES
+    // ==================================
 
     const myVisitedCount = document.querySelector(
         "#myVisitedCount"
@@ -12,22 +21,28 @@ function updateMyExploreWorldStats() {
     }
 
 
+    // ==================================
     // TRAVEL GOALS
+    // ==================================
 
-    let myGoals = [];
+    const myGoals = ExploreWorldStorage
+        .readArray("exploreWorldTravelGoals")
+        .filter((goal) => {
 
-    try {
-        const parsedGoals = JSON.parse(
-            localStorage.getItem("exploreWorldTravelGoals") || "[]"
-        );
-
-        if (Array.isArray(parsedGoals)) {
-            myGoals = parsedGoals;
-        }
-
-    } catch (error) {
-        console.error("Failed to load travel goals:", error);
-    }
+            return (
+                goal !== null &&
+                typeof goal === "object" &&
+                !Array.isArray(goal) &&
+                typeof goal.goal === "string" &&
+                goal.goal.trim().length > 0 &&
+                typeof goal.completed === "boolean" &&
+                (
+                    goal.type === undefined ||
+                    goal.type === "city" ||
+                    goal.type === "custom"
+                )
+            );
+        });
 
     const myTotalGoals =
         document.querySelector("#myTotalGoals");
@@ -35,11 +50,9 @@ function updateMyExploreWorldStats() {
     const myCompletedGoals =
         document.querySelector("#myCompletedGoals");
 
-    const completedGoalsCount = myGoals.filter((goal) => {
-        return goal !== null &&
-               typeof goal === "object" &&
-               goal.completed === true;
-    }).length;
+    const completedGoalsCount = myGoals.filter(
+        (goal) => goal.completed === true
+    ).length;
 
     if (myTotalGoals) {
         myTotalGoals.textContent = myGoals.length;
@@ -50,7 +63,9 @@ function updateMyExploreWorldStats() {
     }
 
 
+    // ==================================
     // ACHIEVEMENTS
+    // ==================================
 
     const unlockedAchievements = getUnlockedAchievements();
 
@@ -83,38 +98,41 @@ function updateMyExploreWorldStats() {
     }
 
 
+    // ==================================
     // DREAM DESTINATIONS
+    // ==================================
 
     const myDreamCount = document.querySelector(
         "#myDreamCount"
     );
 
-    let savedDreamCities = [];
+    const savedDreamCities = ExploreWorldStorage
+        .readStringArray("exploreWorldDreamCities");
 
-    try {
-        const parsedDreamCities = JSON.parse(
-            localStorage.getItem("exploreWorldDreamCities") || "[]"
-        );
-
-        if (Array.isArray(parsedDreamCities)) {
-            savedDreamCities = parsedDreamCities.filter((cityName) => {
-                return typeof cityName === "string";
-            });
-        }
-
-    } catch (error) {
-        console.error("Dream cities loading error:", error);
-    }
+    const uniqueDreamCities = new Set(
+        savedDreamCities.filter(
+            (cityName) => cityName.trim().length > 0
+        )
+    );
 
     if (myDreamCount) {
-        myDreamCount.textContent = savedDreamCities.length;
+        myDreamCount.textContent = uniqueDreamCities.size;
     }
 }
 
 
+// ==================================
 // INITIAL UPDATE
+// ==================================
+
 updateMyExploreWorldStats();
 
 
+// ==================================
 // UPDATE WHEN RETURNING TO THE PAGE
-window.addEventListener("pageshow", updateMyExploreWorldStats);
+// ==================================
+
+window.addEventListener(
+    "pageshow",
+    updateMyExploreWorldStats
+);

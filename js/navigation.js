@@ -1,42 +1,114 @@
-const navigationScriptUrl = document.currentScript.src;
+"use strict";
 
-const siteRootUrl = new URL("../", navigationScriptUrl);
+// ========================================
+// EXPLOREWORLD NAVIGATION 3.0
+// NETWORK SECURITY INTEGRATION
+// ========================================
+
+const navigationScriptUrl =
+    document.currentScript.src;
+
+const siteRootUrl =
+    new URL("../", navigationScriptUrl);
+
+
+// ========================================
+// LOAD SHARED HEADER
+// ========================================
 
 async function loadHeader() {
+
     try {
-        // 1. Load shared Header
-        const headerUrl = new URL(
-            "components/header.html",
-            siteRootUrl
-        );
-
-        const response = await fetch(headerUrl);
-
-        if (!response.ok) {
-            throw new Error("Failed to load header");
-        }
-
-        const html = await response.text();
 
         const headerContainer =
             document.querySelector("#headerContainer");
 
         if (!headerContainer) {
-            throw new Error("Header container not found");
+
+            throw new Error(
+                "Header container not found"
+            );
         }
+
+
+        // BUILD HEADER URL
+
+        const headerUrl = new URL(
+            "components/header.html",
+            siteRootUrl
+        );
+
+
+        // VERIFY HEADER ORIGIN
+
+        if (
+            headerUrl.origin !== window.location.origin ||
+            !["http:", "https:"].includes(headerUrl.protocol)
+        ) {
+
+            throw new Error(
+                "Invalid header source"
+            );
+        }
+
+
+        // SECURE HEADER REQUEST
+
+        const response = await fetch(headerUrl, {
+
+            mode: "same-origin",
+
+            credentials: "omit",
+
+            referrerPolicy: "no-referrer",
+
+            redirect: "error",
+
+            signal: AbortSignal.timeout(5000)
+        });
+
+        if (!response.ok) {
+
+            throw new Error(
+                "Failed to load header"
+            );
+        }
+
+
+        // VALIDATE CONTENT TYPE
+
+        const contentType =
+            response.headers.get("content-type") || "";
+
+        if (
+            !contentType.toLowerCase().includes("text/html")
+        ) {
+
+            throw new Error(
+                "Invalid header content type"
+            );
+        }
+
+        const html =
+            await response.text();
+
+        if (!html.trim()) {
+
+            throw new Error(
+                "Empty header response"
+            );
+        }
+
+
+        // INSERT TRUSTED LOCAL COMPONENT
 
         headerContainer.innerHTML = html;
 
-        console.table({
-            loadedHtmlLength: html.length,
-            insertedHtmlLength: headerContainer.innerHTML.length,
-            moreInResponse: html.includes('data-i18n="nav.more"'),
-            moreInDOM: !!headerContainer.querySelector('[data-i18n="nav.more"]'),
-            languageInDOM: !!headerContainer.querySelector(".language-switcher"),
-            favoritesInDOM: !!headerContainer.querySelector("#favoritesLink")
-        });
 
-        // 2. Set navigation links
+        // ========================================
+        // SET NAVIGATION LINKS
+        // ========================================
+
         const homeUrl = new URL(
             "index.html",
             siteRootUrl
@@ -68,7 +140,11 @@ async function loadHeader() {
             favoritesLink.href = favoritesUrl;
         }
 
-        // 3. Resolve relative links
+
+        // ========================================
+        // RESOLVE RELATIVE LINKS
+        // ========================================
+
         headerContainer
             .querySelectorAll("a[href]")
             .forEach((link) => {
@@ -78,39 +154,133 @@ async function loadHeader() {
 
                 if (
                     !originalHref ||
-                    originalHref.startsWith("#") ||
-                    originalHref.startsWith("http:") ||
-                    originalHref.startsWith("https:") ||
-                    originalHref.startsWith("mailto:") ||
-                    originalHref.startsWith("tel:")
+                    originalHref.startsWith("#")
                 ) {
                     return;
                 }
 
-                link.href = new URL(
-                    originalHref,
-                    siteRootUrl
-                ).href;
+                try {
+
+                    const resolvedUrl = new URL(
+                        originalHref,
+                        siteRootUrl
+                    );
+
+                    const allowedProtocols = [
+                        "http:",
+                        "https:",
+                        "mailto:",
+                        "tel:"
+                    ];
+
+                    if (
+                        !allowedProtocols.includes(
+                            resolvedUrl.protocol
+                        )
+                    ) {
+
+                        link.removeAttribute("href");
+
+                        console.warn(
+                            "[Navigation] Unsupported link protocol."
+                        );
+
+                        return;
+                    }
+
+                    link.href = resolvedUrl.href;
+
+                    if (link.target === "_blank") {
+
+                        link.relList.add(
+                            "noopener",
+                            "noreferrer"
+                        );
+                    }
+
+                } catch {
+
+                    link.removeAttribute("href");
+
+                    console.warn(
+                        "[Navigation] Invalid navigation link."
+                    );
+                }
             });
 
-        // 4. Apply saved language
+
+        // ========================================
+        // RESOLVE FLAG IMAGE PATHS
+        // ========================================
+
+        headerContainer
+            .querySelectorAll(".lang-flag[src]")
+            .forEach((image) => {
+
+                const originalSrc =
+                    image.getAttribute("src");
+
+                try {
+
+                    const imageUrl = new URL(
+                        originalSrc,
+                        siteRootUrl
+                    );
+
+                    if (
+                        imageUrl.origin !== siteRootUrl.origin ||
+                        !["http:", "https:"].includes(
+                            imageUrl.protocol
+                        )
+                    ) {
+
+                        image.removeAttribute("src");
+
+                        return;
+                    }
+
+                    image.src = imageUrl.href;
+
+                } catch {
+
+                    image.removeAttribute("src");
+                }
+            });
+
+
+        // ========================================
+        // APPLY SAVED LANGUAGE
+        // ========================================
+
         const currentLanguage =
-            localStorage.getItem("exploreWorldLanguage") || "en";
+            ExploreWorldStorage.readLanguage();
 
         applyLanguage(currentLanguage);
 
-        // 5. Initialize mobile menu
+
+        // ========================================
+        // INITIALIZE MOBILE MENU
+        // ========================================
+
         initializeMobileMenu();
 
-        // 6. Initialize dropdowns
+
+        // ========================================
+        // INITIALIZE DROPDOWNS
+        // ========================================
+
         const dropdownButtons =
             headerContainer.querySelectorAll(
                 ".nav-dropdown-toggle, .language-toggle"
             );
 
         function closeDropdowns() {
+
             dropdownButtons.forEach((button) => {
-                button.parentElement.classList.remove("open");
+
+                button.parentElement.classList.remove(
+                    "open"
+                );
 
                 button.setAttribute(
                     "aria-expanded",
@@ -120,9 +290,11 @@ async function loadHeader() {
         }
 
         dropdownButtons.forEach((button) => {
+
             button.addEventListener("click", () => {
 
-                const dropdown = button.parentElement;
+                const dropdown =
+                    button.parentElement;
 
                 const isOpen =
                     dropdown.classList.contains("open");
@@ -130,6 +302,7 @@ async function loadHeader() {
                 closeDropdowns();
 
                 if (!isOpen) {
+
                     dropdown.classList.add("open");
 
                     button.setAttribute(
@@ -140,36 +313,76 @@ async function loadHeader() {
             });
         });
 
-        // 7. Close dropdowns with Escape
-        document.addEventListener("keydown", (event) => {
-            if (event.key === "Escape") {
-                closeDropdowns();
-            }
-        });
 
-        // 8. Close dropdowns outside Header
-        document.addEventListener("click", (event) => {
-            if (!event.target.closest("#headerContainer")) {
-                closeDropdowns();
-            }
-        });
+        // ========================================
+        // CLOSE DROPDOWNS WITH ESCAPE
+        // ========================================
 
-        // 9. Close dropdowns after selection
-        headerContainer.addEventListener("click", (event) => {
-            if (
-                event.target.closest(
-                    ".nav-dropdown-menu a, .lang-btn"
-                )
-            ) {
-                closeDropdowns();
-            }
-        });
+        document.addEventListener(
+            "keydown",
+            (event) => {
 
-        console.log("ExploreWorld Navigation 3.0 loaded!");
+                if (event.key === "Escape") {
+
+                    closeDropdowns();
+                }
+            }
+        );
+
+
+        // ========================================
+        // CLOSE DROPDOWNS OUTSIDE HEADER
+        // ========================================
+
+        document.addEventListener(
+            "click",
+            (event) => {
+
+                if (
+                    !event.target.closest("#headerContainer")
+                ) {
+
+                    closeDropdowns();
+                }
+            }
+        );
+
+
+        // ========================================
+        // CLOSE DROPDOWNS AFTER SELECTION
+        // ========================================
+
+        headerContainer.addEventListener(
+            "click",
+            (event) => {
+
+                if (
+                    event.target.closest(
+                        ".nav-dropdown-menu a, .lang-btn"
+                    )
+                ) {
+
+                    closeDropdowns();
+                }
+            }
+        );
+
+        console.log(
+            "[ExploreWorld] Navigation 3.0 loaded."
+        );
 
     } catch (error) {
-        console.error("Navigation error:", error);
+
+        console.error(
+            "[ExploreWorld] Navigation error:",
+            error
+        );
     }
 }
+
+
+// ========================================
+// INITIALIZE NAVIGATION
+// ========================================
 
 loadHeader();

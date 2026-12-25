@@ -1,0 +1,196 @@
+/* ========================================
+   EXPLOREWORLD SETTINGS CENTER 1.0
+======================================== */
+
+.settings-page {
+    box-sizing: border-box;
+    max-width: 1000px;
+    min-height: 70vh;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.settings-page h1 {
+    text-align: center;
+    font-size: clamp(30px, 5vw, 44px);
+    color: #174735;
+}
+
+.settings-page .settings-description {
+    max-width: none;
+    text-align: center;
+    color: #63776d;
+    margin: 16px auto 36px;
+}
+
+.settings-card {
+    padding: 28px;
+    background: #ffffff;
+    border: 1px solid #dce8df;
+    border-radius: 20px;
+    box-shadow: 0 8px 24px rgba(18, 61, 43, 0.06);
+}
+
+.settings-card h2 {
+    color: #174735;
+    text-align: left;
+    margin: 0 0 24px;
+}
+
+.settings-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 20px 0;
+    border-top: 1px solid #e4ece6;
+}
+
+.settings-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.settings-info label {
+    font-size: 17px;
+    font-weight: 600;
+    color: #174735;
+    cursor: pointer;
+}
+
+.settings-info p,
+.settings-card .settings-note {
+    margin: 8px 0 0;
+    font-size: 14px;
+    color: #63776d;
+    line-height: 1.6;
+}
+
+/* SETTINGS SWITCH */
+
+.settings-toggle {
+    appearance: none;
+    position: relative;
+    flex-shrink: 0;
+
+    width: 52px;
+    height: 30px;
+
+    background: #89968e;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+
+    transition: background 0.2s ease;
+}
+
+.settings-toggle::before {
+    content: "";
+    position: absolute;
+    top: 4px;
+    left: 4px;
+
+    width: 22px;
+    height: 22px;
+
+    background: #ffffff;
+    border-radius: 50%;
+
+    transition: transform 0.2s ease;
+}
+
+.settings-toggle:checked {
+    background: #21834e;
+}
+
+.settings-toggle:checked::before {
+    transform: translateX(22px);
+}
+
+.settings-toggle:focus-visible {
+    outline: 3px solid #21834e;
+    outline-offset: 4px;
+}
+
+#settingsStatus {
+    color: #174735;
+    font-size: 14px;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .settings-page {
+        margin: 24px auto;
+        padding: 0 16px;
+    }
+
+    .settings-card {
+        padding: 20px;
+    }
+
+    .settings-row {
+        gap: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .settings-toggle,
+    .settings-toggle::before {
+        transition: none;
+    }
+}
+
+/* ========================================
+   PERFORMANCE SETTINGS
+======================================== */
+
+.settings-card + .settings-card {
+    margin-top: 24px;
+}
+
+.settings-select {
+    box-sizing: border-box;
+    min-width: 100px;
+    max-width: 100%;
+    padding: 12px 16px;
+
+    background: #f4fff7;
+    color: #174735;
+
+    border: 1px solid #dce8df;
+    border-radius: 12px;
+
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.settings-select:focus-visible {
+    outline: 3px solid #21834e;
+    outline-offset: 3px;
+}
+
+#performanceStatus {
+    color: #174735;
+    font-size: 14px;
+}
+
+@media (max-width: 600px) {
+
+    .settings-row:has(.settings-select) {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .settings-select {
+        width: 100%;
+    }
+}
+
+html[data-performance="lite"] .settings-toggle,
+html[data-performance="lite"] .settings-toggle::before {
+    transition: none;
+}

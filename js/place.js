@@ -11,6 +11,58 @@ const history = document.querySelector(".place-history");
 const facts = document.querySelector(".quick-facts");
 const visitorInfo = document.querySelector(".visitor-info");
 
+// ==================================
+// ZUBASTIK IMAGE ENGINE
+// ==================================
+
+async function loadAttractionImage(image, source) {
+
+    if (typeof source !== "string") {
+        return;
+    }
+
+    const normalizedSource = source.startsWith("../")
+        ? source.slice(3)
+        : source;
+
+    if (
+        !/^images\/(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_.-]+\.(jpg|jpeg|png|webp|avif|gif|bmp|tiff|tif)$/i.test(normalizedSource) ||
+        normalizedSource.includes("..")
+    ) {
+        return;
+    }
+
+    if (typeof ExploreWorldImages !== "undefined") {
+
+        try {
+
+            const applied =
+                await ExploreWorldImages.applyImage(
+                    image,
+                    normalizedSource,
+                    {
+                        sizes: "100vw",
+                        dimensions: true
+                    }
+                );
+
+            if (applied) return;
+
+        } catch (error) {
+
+            console.warn(
+                "[ZUBASTIK IMAGES] Attraction image fallback.",
+                error
+            );
+        }
+    }
+
+    image.removeAttribute("srcset");
+    image.removeAttribute("sizes");
+
+    image.src = `../${normalizedSource}`;
+}
+
 
 // ==================================
 // TRANSLATION HELPER
@@ -18,8 +70,11 @@ const visitorInfo = document.querySelector(".visitor-info");
 
 function getPlaceText(key, fallback) {
 
-    const language =
-        localStorage.getItem("exploreWorldLanguage") || "en";
+    const language = ExploreWorldStorage.readLanguage();
+
+    if (typeof placeTranslations === "undefined") {
+        return fallback;
+    }
 
     const translation =
         placeTranslations?.[place.id]?.[language];
@@ -38,7 +93,6 @@ function getPlaceText(key, fallback) {
 
     return result ?? fallback;
 }
-
 
 
 // ==================================
@@ -63,15 +117,25 @@ if (place) {
     intro.className = "place-intro";
 
     const image = document.createElement("img");
+
     image.className = "place-page-image";
-    image.src = place.image.startsWith("../")
-        ? place.image
-        : `../${place.image}`;
+
+    image.alt = place.name;
+
+    image.loading = "eager";
+
+    image.decoding = "async";
+
+    image.fetchPriority = "high";
+
+    void loadAttractionImage(image, place.image);
 
     hero.append(country, title, intro, image);
 
 
+    // ==================================
     // HISTORY
+    // ==================================
 
     const historyTitle = document.createElement("h2");
     const historyText = document.createElement("p");
@@ -79,13 +143,18 @@ if (place) {
     history.append(historyTitle, historyText);
 
 
+    // ==================================
     // QUICK FACTS
+    // ==================================
 
     const factsTitle = document.createElement("h2");
 
     const factRows = [];
 
+    facts.appendChild(factsTitle);
+
     if (place.facts) {
+
         place.facts.forEach((fact, index) => {
 
             const row = document.createElement("div");
@@ -95,22 +164,21 @@ if (place) {
             const value = document.createElement("span");
 
             row.append(label, value);
-            factRows.push({ label, value, fact, index });
+            facts.appendChild(row);
+
+            factRows.push({
+                label,
+                value,
+                fact,
+                index
+            });
         });
     }
 
-    facts.appendChild(factsTitle);
 
-    factRows.forEach(({ label, value }) => {
-        const row = document.createElement("div");
-        row.className = "fact";
-
-        row.append(label, value);
-        facts.appendChild(row);
-    });
-
-
+    // ==================================
     // VISITOR INFORMATION
+    // ==================================
 
     const visitorTitle = document.createElement("h2");
     const address = document.createElement("p");
@@ -133,6 +201,7 @@ if (place) {
         document.title = `${placeName} | ExploreWorld`;
 
         if (backButton && place.city) {
+
             backButton.textContent =
                 `← ${t("place.backTo")} ${cityName}`;
         }
@@ -211,6 +280,7 @@ if (place) {
     const placePage = document.querySelector(".place-page");
 
     function updatePlaceNotFoundLanguage() {
+
         if (placePage) {
             placePage.textContent = t("place.notFound");
         }

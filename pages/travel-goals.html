@@ -5,9 +5,29 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <!-- EXPLOREWORLD CONTENT SECURITY POLICY -->
+
+    <meta http-equiv="Content-Security-Policy" content="
+        default-src 'self';
+        script-src 'self' https://unpkg.com;
+        style-src 'self' https://unpkg.com https://fonts.googleapis.com;
+        img-src 'self' data: blob: https://tile.openstreetmap.org https://unpkg.com;
+        font-src 'self' https://fonts.gstatic.com;
+        connect-src 'self' https://api.open-meteo.com;
+        object-src 'none';
+        base-uri 'self';
+        form-action 'self';
+    ">
+
     <title>My Travel Goals | ExploreWorld</title>
 
-    <link rel="stylesheet" href="../css/style.css">
+    <!-- Font Loading Optimization -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+
+    <link rel="stylesheet" href="../css/style.min.css">
+    <link rel="stylesheet" href="../css/holiday.css">
 </head>
 
 <body>
@@ -31,19 +51,11 @@
 
             <div class="goal-type-switcher">
 
-                <button
-                    id="city-mode-btn"
-                    type="button"
-                    data-i18n="goals.cityMode"
-                >
+                <button id="city-mode-btn" type="button" data-i18n="goals.cityMode">
                     🌍 City Goals
                 </button>
 
-                <button
-                    id="custom-mode-btn"
-                    type="button"
-                    data-i18n="goals.customMode"
-                >
+                <button id="custom-mode-btn" type="button" data-i18n="goals.customMode">
                     ✏️ Custom Goals
                 </button>
 
@@ -53,20 +65,10 @@
 
             <div class="goals-form">
 
-                <input
-                    type="text"
-                    id="goal-input"
-                    placeholder="🔎 Search for a city..."
-                    data-i18n-placeholder="goals.searchPlaceholder"
-                    maxlength="120"
-                    autocomplete="off"
-                >
+                <input type="text" id="goal-input" placeholder="🔎 Search for a city..."
+                    data-i18n-placeholder="goals.searchPlaceholder" maxlength="120" autocomplete="off">
 
-                <button
-                    id="add-goal-btn"
-                    type="button"
-                    data-i18n="goals.addCity"
-                >
+                <button id="add-goal-btn" type="button" data-i18n="goals.addCity">
                     Add City ➕
                 </button>
 
@@ -74,11 +76,7 @@
 
             <!-- CITY SUGGESTIONS -->
 
-            <div
-                id="city-suggestions"
-                class="city-suggestions"
-                hidden
-            ></div>
+            <div id="city-suggestions" class="city-suggestions" hidden></div>
 
             <!-- TRAVEL PROGRESS -->
 
@@ -100,10 +98,7 @@
 
                 <div class="progress-bar">
 
-                    <div
-                        class="progress-fill"
-                        id="goals-progress-fill"
-                    ></div>
+                    <div class="progress-fill" id="goals-progress-fill"></div>
 
                 </div>
 
@@ -122,10 +117,7 @@
                     Your next adventure starts here!
                 </p>
 
-                <div
-                    id="goals-list"
-                    class="goals-list"
-                ></div>
+                <div id="goals-list" class="goals-list"></div>
 
             </div>
 
@@ -145,15 +137,18 @@
 
     <!-- TRAVEL GOALS LOGIC -->
 
-    <script src="../js/travel-world.js"></script>
-    <script src="../js/achievements.js"></script>
-    <script src="../js/travel-goals.js"></script>
-    <script src="../js/mobile-menu.js"></script>
-    <script src="../js/navigation.js"></script>
+    <script src="../js/storage.min.js"></script>
+    <script src="../js/performance.min.js"></script>
+    <script src="../js/travel-world.min.js"></script>
+    <script src="../js/achievements.min.js"></script>
+    <script src="../js/travel-goals.min.js"></script>
+    <script src="../js/mobile-menu.min.js"></script>
+    <script src="../js/navigation.min.js"></script>
+    <script src="../js/holiday.min.js"></script>
 
     <!-- TRANSLATIONS -->
-
-    <script src="../js/translations.js"></script>
+    <script src="../js/translations.min.js"></script>
 
 </body>
+
 </html>

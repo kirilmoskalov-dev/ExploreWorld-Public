@@ -1,0 +1,47 @@
+# ========================================
+# EXPLOREWORLD — REPOSITORY SECURITY
+# ========================================
+
+# Developer environment
+.vscode/
+.idea/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Private configuration
+credentials.json
+secrets.json
+config.local.js
+
+# Private keys
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Dependencies
+node_modules/
+
+# Logs
+*.log
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+
+# Image optimization previews
+image-optimization-preview/
+
+# Zubastik CSS and JS Cleanup Engine
+tools/css-backups/
+tools/style-preview.css
+tools/js-integration-backup/

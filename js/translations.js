@@ -523,6 +523,52 @@ const translations = {
         "donation.thanksDescription": "Every visitor is part of the ExploreWorld journey.",
         "donation.payButton": "❤️ Support ExploreWorld",
         "donation.testMode": "🔒 Stripe Sandbox — No real payments",
+        // HOLIDAY EDITION
+        "holiday.edition": "✦ ExploreWorld Holiday Edition ✦",
+        "holiday.title": "🎄 Welcome 2027! 🎄",
+        "holiday.description": "The New Year is coming!",
+        "holiday.days": "Days",
+        "holiday.hours": "Hours",
+        "holiday.minutes": "Minutes",
+        "holiday.seconds": "Seconds",
+        "holiday.message": "A new year. New adventures. New destinations.",
+        "holiday.happyNewYear": "🎉 Happy New Year 2027! 🎉",
+        "holiday.newYearMessage": "May your year be filled with unforgettable journeys and amazing discoveries!",
+        "holiday.merryChristmas": "🎄 Merry Christmas!",
+        // SETTINGS CENTER
+        "nav.settings": "Settings",
+        "settings.title": "⚙️ Settings",
+        "settings.description": "Customize your ExploreWorld experience.",
+        "settings.holiday.title": "🎄 Holiday Effects",
+        "settings.snow.title": "❄️ Falling Snow",
+        "settings.snow.description": "Enable or disable holiday snowfall.",
+        "settings.snow.note": "Snow is available on supported desktop devices during the holiday season.",
+        "settings.saveError": "Unable to save settings. Please try again.",
+        "settings.snow.note": "Snowfall adapts to your device and respects reduced motion preferences.",
+        "countryName.Finland": "Finland",
+        "countryName.Slovenia": "Slovenia",
+        "countryName.Chile": "Chile",
+        "countryName.Türkiye": "Türkiye",
+        "cityName.Philadelphia": "Philadelphia",
+        "cityName.Osaka": "Osaka",
+        "cityName.Santiago": "Santiago",
+        "cityName.Savannah": "Savannah",
+        "cityName.Atlanta": "Atlanta",
+        "cityName.Québec City": "Québec City",
+        "cityName.Ljubljana": "Ljubljana",
+        "cityName.Fort Lauderdale": "Fort Lauderdale",
+        "cityName.Charleston": "Charleston",
+        "cityName.Greenville": "Greenville",
+        "cityName.Duluth": "Duluth",
+        "cityName.Turku": "Turku",
+        "cityName.Tacoma": "Tacoma",
+        "settings.performance.title": "⚡ Performance",
+        "settings.performance.mode": "Performance Mode",
+        "settings.performance.description": "Choose your preferred visual experience.",
+        "settings.performance.auto": "Auto",
+        "settings.performance.full": "Full",
+        "settings.performance.lite": "Lite",
+        "settings.performance.note": "All modes preserve the core features of ExploreWorld.",
     },
 
     nl: {
@@ -1049,6 +1095,52 @@ const translations = {
         "donation.thanksDescription": "Elke bezoeker maakt deel uit van de reis van ExploreWorld.",
         "donation.payButton": "❤️ Steun ExploreWorld",
         "donation.testMode": "🔒 Stripe-testomgeving — Geen echte betalingen",
+        // HOLIDAY EDITION
+        "holiday.edition": "✦ ExploreWorld Feestdageneditie ✦",
+        "holiday.title": "🎄 Welkom 2027! 🎄",
+        "holiday.description": "Het nieuwe jaar komt eraan!",
+        "holiday.days": "Dagen",
+        "holiday.hours": "Uren",
+        "holiday.minutes": "Minuten",
+        "holiday.seconds": "Seconden",
+        "holiday.message": "Een nieuw jaar. Nieuwe avonturen. Nieuwe bestemmingen.",
+        "holiday.happyNewYear": "🎉 Gelukkig nieuwjaar 2027! 🎉",
+        "holiday.newYearMessage": "Moge jouw jaar gevuld zijn met onvergetelijke reizen en prachtige ontdekkingen!",
+        "holiday.merryChristmas": "🎄 Vrolijk kerstfeest!",
+        // SETTINGS CENTER
+        "nav.settings": "Instellingen",
+        "settings.title": "⚙️ Instellingen",
+        "settings.description": "Personaliseer je ExploreWorld-ervaring.",
+        "settings.holiday.title": "🎄 Feestelijke effecten",
+        "settings.snow.title": "❄️ Vallende sneeuw",
+        "settings.snow.description": "Schakel de feestelijke sneeuwval in of uit.",
+        "settings.snow.note": "Sneeuwval is tijdens de feestdagen beschikbaar op ondersteunde desktopapparaten.",
+        "settings.saveError": "De instellingen konden niet worden opgeslagen. Probeer het opnieuw.",
+        "settings.snow.note": "De sneeuwval past zich aan je apparaat aan en respecteert je voorkeur voor minder beweging.",
+        "countryName.Finland": "Finland",
+        "countryName.Slovenia": "Slovenië",
+        "countryName.Chile": "Chili",
+        "countryName.Türkiye": "Turkije",
+        "cityName.Philadelphia": "Philadelphia",
+        "cityName.Osaka": "Osaka",
+        "cityName.Santiago": "Santiago",
+        "cityName.Savannah": "Savannah",
+        "cityName.Atlanta": "Atlanta",
+        "cityName.Québec City": "Québec",
+        "cityName.Ljubljana": "Ljubljana",
+        "cityName.Fort Lauderdale": "Fort Lauderdale",
+        "cityName.Charleston": "Charleston",
+        "cityName.Greenville": "Greenville",
+        "cityName.Duluth": "Duluth",
+        "cityName.Turku": "Turku",
+        "cityName.Tacoma": "Tacoma",
+        "settings.performance.title": "⚡ Prestaties",
+        "settings.performance.mode": "Prestatiemodus",
+        "settings.performance.description": "Kies je gewenste visuele ervaring.",
+        "settings.performance.auto": "Automatisch",
+        "settings.performance.full": "Volledig",
+        "settings.performance.lite": "Licht",
+        "settings.performance.note": "Alle modi behouden de belangrijkste functies van ExploreWorld.",
     },
 
     uk: {
@@ -1575,6 +1667,52 @@ const translations = {
         "donation.thanksDescription": "Кожен відвідувач є частиною подорожі ExploreWorld.",
         "donation.payButton": "❤️ Підтримати ExploreWorld",
         "donation.testMode": "🔒 Тестовий режим Stripe — Без реальних платежів",
+        // HOLIDAY EDITION
+        "holiday.edition": "✦ Святкове видання ExploreWorld ✦",
+        "holiday.title": "🎄 Вітаємо, 2027! 🎄",
+        "holiday.description": "Новий рік наближається!",
+        "holiday.days": "Дні",
+        "holiday.hours": "Години",
+        "holiday.minutes": "Хвилини",
+        "holiday.seconds": "Секунди",
+        "holiday.message": "Новий рік. Нові пригоди. Нові напрямки.",
+        "holiday.happyNewYear": "🎉 З Новим 2027 роком! 🎉",
+        "holiday.newYearMessage": "Нехай цей рік буде сповнений незабутніх подорожей і дивовижних відкриттів!",
+        "holiday.merryChristmas": "🎄 Веселого Різдва!",
+        // SETTINGS CENTER
+        "nav.settings": "Налаштування",
+        "settings.title": "⚙️ Налаштування",
+        "settings.description": "Налаштуйте ExploreWorld відповідно до своїх уподобань.",
+        "settings.holiday.title": "🎄 Святкові ефекти",
+        "settings.snow.title": "❄️ Снігопад",
+        "settings.snow.description": "Увімкніть або вимкніть святковий снігопад.",
+        "settings.snow.note": "Снігопад доступний на підтримуваних комп’ютерах під час святкового сезону.",
+        "settings.saveError": "Не вдалося зберегти налаштування. Спробуйте ще раз.",
+        "settings.snow.note": "Снігопад адаптується до вашого пристрою та враховує налаштування зменшення руху.",
+        "countryName.Finland": "Фінляндія",
+        "countryName.Slovenia": "Словенія",
+        "countryName.Chile": "Чилі",
+        "countryName.Türkiye": "Туреччина",
+        "cityName.Philadelphia": "Філадельфія",
+        "cityName.Osaka": "Осака",
+        "cityName.Santiago": "Сантьяго",
+        "cityName.Savannah": "Саванна",
+        "cityName.Atlanta": "Атланта",
+        "cityName.Québec City": "Квебек",
+        "cityName.Ljubljana": "Любляна",
+        "cityName.Fort Lauderdale": "Форт-Лодердейл",
+        "cityName.Charleston": "Чарлстон",
+        "cityName.Greenville": "Грінвілл",
+        "cityName.Duluth": "Дулут",
+        "cityName.Turku": "Турку",
+        "cityName.Tacoma": "Такома",
+        "settings.performance.title": "⚡ Продуктивність",
+        "settings.performance.mode": "Режим продуктивності",
+        "settings.performance.description": "Оберіть бажаний режим відображення.",
+        "settings.performance.auto": "Автоматичний",
+        "settings.performance.full": "Повний",
+        "settings.performance.lite": "Полегшений",
+        "settings.performance.note": "Усі режими зберігають основні функції ExploreWorld.",
     },
 
     ru: {
@@ -2100,11 +2238,58 @@ const translations = {
         "donation.thanksDescription": "Каждый посетитель является частью путешествия ExploreWorld.",
         "donation.payButton": "❤️ Поддержать ExploreWorld",
         "donation.testMode": "🔒 Тестовый режим Stripe — Без реальных платежей",
+
+        // HOLIDAY EDITION
+        "holiday.edition": "✦ Праздничное издание ExploreWorld ✦",
+        "holiday.title": "🎄 Добро пожаловать, 2027! 🎄",
+        "holiday.description": "Новый год приближается!",
+        "holiday.days": "Дни",
+        "holiday.hours": "Часы",
+        "holiday.minutes": "Минуты",
+        "holiday.seconds": "Секунды",
+        "holiday.message": "Новый год. Новые приключения. Новые направления.",
+        "holiday.happyNewYear": "🎉 С Новым 2027 годом! 🎉",
+        "holiday.newYearMessage": "Пусть этот год будет наполнен незабываемыми путешествиями и удивительными открытиями!",
+        "holiday.merryChristmas": "🎄 С Рождеством!",
+        // SETTINGS CENTER
+        "nav.settings": "Настройки",
+        "settings.title": "⚙️ Настройки",
+        "settings.description": "Настройте ExploreWorld под свои предпочтения.",
+        "settings.holiday.title": "🎄 Праздничные эффекты",
+        "settings.snow.title": "❄️ Падающий снег",
+        "settings.snow.description": "Включите или выключите праздничный снегопад.",
+        "settings.snow.note": "Снегопад доступен на поддерживаемых компьютерах в праздничный период.",
+        "settings.saveError": "Не удалось сохранить настройки. Попробуйте ещё раз.",
+        "settings.snow.note": "Снегопад адаптируется к вашему устройству и учитывает настройки уменьшения движения.",
+        "countryName.Finland": "Финляндия",
+        "countryName.Slovenia": "Словения",
+        "countryName.Chile": "Чили",
+        "countryName.Türkiye": "Турция",
+        "cityName.Philadelphia": "Филадельфия",
+        "cityName.Osaka": "Осака",
+        "cityName.Santiago": "Сантьяго",
+        "cityName.Savannah": "Саванна",
+        "cityName.Atlanta": "Атланта",
+        "cityName.Québec City": "Квебек",
+        "cityName.Ljubljana": "Любляна",
+        "cityName.Fort Lauderdale": "Форт-Лодердейл",
+        "cityName.Charleston": "Чарлстон",
+        "cityName.Greenville": "Гринвилл",
+        "cityName.Duluth": "Дулут",
+        "cityName.Turku": "Турку",
+        "cityName.Tacoma": "Такома",
+        "settings.performance.title": "⚡ Производительность",
+        "settings.performance.mode": "Режим производительности",
+        "settings.performance.description": "Выберите предпочтительный режим отображения.",
+        "settings.performance.auto": "Автоматический",
+        "settings.performance.full": "Полный",
+        "settings.performance.lite": "Облегчённый",
+        "settings.performance.note": "Все режимы сохраняют основные функции ExploreWorld.",
     }
 };
 
 function t(key) {
-    const language = localStorage.getItem("exploreWorldLanguage") || "en";
+    const language = ExploreWorldStorage.readLanguage();
 
     const dictionary = translations[language] || translations.en;
 
@@ -2112,8 +2297,10 @@ function t(key) {
 }
 
 function applyLanguage(language) {
-    const selectedLanguage = translations[language] ? language : "en";
-    const dictionary = translations[selectedLanguage];
+    const selectedLanguage =
+        ExploreWorldStorage.validateLanguage(language);
+
+    const dictionary = translations[selectedLanguage]
 
     document.documentElement.lang = selectedLanguage;
 
@@ -2161,19 +2348,26 @@ function applyLanguage(language) {
     });
 
     // Save selected language
-    localStorage.setItem("exploreWorldLanguage", selectedLanguage);
+    const languageSaved = ExploreWorldStorage.writeStorage(
+        "exploreWorldLanguage",
+        selectedLanguage
+    );
 
-    if (typeof renderCountryLanguage === "function") {
-        renderCountryLanguage(selectedLanguage);
+    if (!languageSaved) {
+        console.warn(
+            "[ExploreWorld Language] Unable to save language preference."
+        );
     }
 
+    // Notify dynamic modules
     document.dispatchEvent(
         new CustomEvent("exploreworld:languagechange", {
-            detail: { language: selectedLanguage }
+            detail: {
+                language: selectedLanguage
+            }
         })
     );
 }
-
 // Language button click events
 document.addEventListener("click", (event) => {
     const button = event.target.closest(".lang-btn");
@@ -2184,5 +2378,6 @@ document.addEventListener("click", (event) => {
 });
 
 // Restore saved language
-const savedLanguage = localStorage.getItem("exploreWorldLanguage") || "en";
+const savedLanguage = ExploreWorldStorage.readLanguage();
+
 applyLanguage(savedLanguage);

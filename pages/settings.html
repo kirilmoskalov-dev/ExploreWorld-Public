@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- EXPLOREWORLD CONTENT SECURITY POLICY -->
+
+    <meta http-equiv="Content-Security-Policy" content="
+        default-src 'self';
+        script-src 'self' https://unpkg.com;
+        style-src 'self' https://unpkg.com https://fonts.googleapis.com;
+        img-src 'self' data: blob: https://tile.openstreetmap.org https://unpkg.com;
+        font-src 'self' https://fonts.gstatic.com;
+        connect-src 'self' https://api.open-meteo.com;
+        object-src 'none';
+        base-uri 'self';
+        form-action 'self';
+    ">
+
+    <title>Settings | ExploreWorld</title>
+
+    <!-- Font Loading Optimization -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+
+    <link rel="stylesheet" href="../css/style.min.css">
+    <link rel="stylesheet" href="../css/settings.css">
+    <link rel="stylesheet" href="../css/holiday.css">
+</head>
+
+<body>
+
+    <div id="headerContainer"></div>
+
+    <main class="settings-page">
+
+        <h1 data-i18n="settings.title">
+            ⚙️ Settings
+        </h1>
+
+        <p class="settings-description" data-i18n="settings.description">
+            Customize your ExploreWorld experience.
+        </p>
+
+        <!-- HOLIDAY SETTINGS -->
+
+        <section class="settings-card">
+
+            <h2 data-i18n="settings.holiday.title">
+                🎄 Holiday Effects
+            </h2>
+
+            <div class="settings-row">
+
+                <div class="settings-info">
+
+                    <label for="snowToggle" data-i18n="settings.snow.title">
+                        ❄️ Falling Snow
+                    </label>
+
+                    <p id="snowDescription" data-i18n="settings.snow.description">
+                        Enable or disable holiday snowfall.
+                    </p>
+
+                </div>
+
+                <input type="checkbox" id="snowToggle" class="settings-toggle" aria-describedby="snowDescription">
+
+            </div>
+
+            <p class="settings-note" data-i18n="settings.snow.note">
+                Snow is available on supported desktop
+                devices during the holiday season.
+            </p>
+
+            <p id="settingsStatus" role="status"></p>
+
+        </section>
+
+        <!-- PERFORMANCE SETTINGS -->
+
+        <section class="settings-card">
+
+            <h2 data-i18n="settings.performance.title">
+                ⚡ Performance
+            </h2>
+
+            <div class="settings-row">
+
+                <div class="settings-info">
+
+                    <label for="performanceMode" data-i18n="settings.performance.mode">
+                        Performance Mode
+                    </label>
+
+                    <p id="performanceDescription" data-i18n="settings.performance.description">
+                        Choose your preferred visual experience.
+                    </p>
+
+                </div>
+
+                <select id="performanceMode" class="settings-select" aria-describedby="performanceDescription">
+
+                    <option value="auto" data-i18n="settings.performance.auto">
+                        Auto
+                    </option>
+
+                    <option value="full" data-i18n="settings.performance.full">
+                        Full
+                    </option>
+
+                    <option value="lite" data-i18n="settings.performance.lite">
+                        Lite
+                    </option>
+
+                </select>
+
+            </div>
+
+            <p class="settings-note" data-i18n="settings.performance.note">
+                All modes preserve the core features of ExploreWorld.
+            </p>
+
+            <p id="performanceStatus" role="status"></p>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p class="developer-credit">
+            © Created with passion by Kiril Moskalov.
+        </p>
+    </footer>
+
+    <script src="../js/storage.min.js"></script>
+    <script src="../js/performance.min.js"></script>
+    <script src="../js/translations.min.js"></script>
+    <script src="../js/mobile-menu.min.js"></script>
+    <script src="../js/navigation.min.js"></script>
+    <script src="../js/holiday.min.js" defer></script>
+    <script src="../js/settings.min.js" defer></script>
+
+</body>
+
+</html>

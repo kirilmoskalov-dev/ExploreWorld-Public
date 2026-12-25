@@ -1,155 +1,69 @@
 "use strict";
+
 // ==================================
-// MY DIGITAL PASSPORT
+// EXPLOREWORLD DIGITAL PASSPORT
 // ==================================
-function openPassport() {
-    const passportBook = document.querySelector("#passportBook");
-    const passportContent = document.querySelector("#passportContent");
-    const pageControls = document.querySelector("#passportPageControls");
-    const flipPage = document.querySelector("#passportFlipPage");
-    const previousButton = document.querySelector("#passportPrevPage");
-    const nextButton = document.querySelector("#passportNextPage");
-    if (!passportBook || !passportContent || !pageControls) {
-        return;
-    }
-    const isOpen = passportBook.classList.toggle("is-open");
-    passportContent.hidden = !isOpen;
-    pageControls.hidden = !isOpen;
-    // Update passport button text
-    const passportButton = document.querySelector("#openPassportButton");
-    if (passportButton) {
-        const translationKey = isOpen
-            ? "passport.close"
-            : "passport.open";
-        passportButton.setAttribute("data-i18n", translationKey);
-        passportButton.textContent = t(translationKey);
-    }
-    if (!isOpen) {
-        currentPassportPage = 0;
-        resetDynamicPassportPages();
-        flipPage?.classList.remove("is-turned");
-        if (previousButton) {
-            previousButton.disabled = true;
-        }
-        if (nextButton) {
-            nextButton.disabled = false;
-        }
-    }
-}
-const openPassportButton = document.querySelector("#openPassportButton");
-if (openPassportButton) {
-    openPassportButton.addEventListener("click", openPassport);
-}
+
 // ==================================
-// PASSPORT 4.0 - PAGE NAVIGATION
+// PASSPORT DATA & STORAGE ENGINE
 // ==================================
-const passportFlipPage = document.querySelector("#passportFlipPage");
-const passportPrevPage = document.querySelector("#passportPrevPage");
-const passportNextPage = document.querySelector("#passportNextPage");
-function flipPassportPage(turnForward) {
-    if (!passportFlipPage || !passportPrevPage || !passportNextPage) {
-        return;
-    }
-    const previousPage = currentPassportPage;
-    if (turnForward) {
-        currentPassportPage = Math.min(currentPassportPage + 1, totalStampPages);
-    }
-    else {
-        currentPassportPage = Math.max(currentPassportPage - 1, 0);
-    }
-    if (currentPassportPage === previousPage) {
-        return;
-    }
-    if (previousPage === 0 && currentPassportPage === 1) {
-        passportFlipPage.classList.add("is-turned");
-    }
-    if (previousPage === 1 && currentPassportPage === 0) {
-        passportFlipPage.classList.remove("is-turned");
-    }
-    if (currentPassportPage > 1 && turnForward) {
-        const page = preparedPassportPages[currentPassportPage - 2];
-        if (page) {
-            page.classList.add("is-active");
-            requestAnimationFrame(() => {
-                page.classList.add("is-turned");
-            });
-        }
-    }
-    if (previousPage > 1 && !turnForward) {
-        turnDynamicPassportPage(previousPage - 2, false);
-    }
-    passportPrevPage.disabled = currentPassportPage === 0;
-    passportNextPage.disabled =
-        currentPassportPage >= totalStampPages;
-    renderPassportBookStamps();
-}
-if (passportNextPage) {
-    passportNextPage.addEventListener("click", () => {
-        flipPassportPage(true);
-    });
-}
-if (passportPrevPage) {
-    passportPrevPage.addEventListener("click", () => {
-        flipPassportPage(false);
-    });
-}
-/* ==================================
-   PASSPORT STATISTICS 67
-================================== */
-function updatePassportStatistics() {
-    const savedCities = JSON.parse(localStorage.getItem("visitedCities") || "[]");
-    const cityCount = document.querySelector("#passportCityCount");
-    if (!cityCount) {
-        return;
-    }
-    cityCount.textContent = String(savedCities.length);
-}
-updatePassportStatistics();
-// ==================================
-// PASSPORT 4.1 - BOOK STATISTICS
-// ==================================
-function updatePassportBookStatistics() {
-    const savedCities = JSON.parse(localStorage.getItem("visitedCities") || "[]");
-    const bookCityCount = document.querySelector("#passportBookCityCount");
-    const bookCountryCount = document.querySelector("#passportBookCountryCount");
-    if (bookCityCount) {
-        bookCityCount.textContent = String(savedCities.length);
-    }
-    if (bookCountryCount) {
-        bookCountryCount.textContent = String(visitedCountries.length);
-    }
-}
-/* ==================================
-   PASSPORT DATA
-================================== */
-function getPassportCities(allCities, visitedNames) {
-    return allCities.filter((city) => {
-        return visitedNames.includes(city.name);
-    });
-}
-const savedVisitedCities = JSON.parse(localStorage.getItem("visitedCities") || "[]");
-const passportVisitedCities = getPassportCities(cities, savedVisitedCities);
-const PASSPORT_STAMPS_PER_PAGE = 6;
-let currentPassportPage = 0;
-const totalStampPages = Math.ceil(passportVisitedCities.length / PASSPORT_STAMPS_PER_PAGE);
-console.log("Passport stamp pages:", totalStampPages);
-console.log("Passport visited cities:", passportVisitedCities);
-/* ==================================
-   VISITED COUNTRIES
-================================== */
+
+const savedVisitedCities =
+    ExploreWorldStorage.readStringArray("visitedCities");
+
+const visitedCityNames = new Set(savedVisitedCities);
+
+const passportVisitedCities = cities.filter((city) =>
+    visitedCityNames.has(city.name)
+);
+
 const visitedCountries = [
-    ...new Set(passportVisitedCities.map((city) => city.country))
+    ...new Set(
+        passportVisitedCities.map((city) => city.country)
+    )
 ];
-const countryCount = document.querySelector("#passportCountryCount");
-if (countryCount) {
-    countryCount.textContent = String(visitedCountries.length);
-}
-console.log("Visited countries:", visitedCountries);
-updatePassportBookStatistics();
-/* ==================================
-   PASSPORT FLAG FILES
-================================== */
-const flagFiles = {
+
+const PASSPORT_STAMPS_PER_PAGE = 6;
+
+const totalStampPages = Math.ceil(
+    passportVisitedCities.length / PASSPORT_STAMPS_PER_PAGE
+);
+
+let currentPassportPage = 0;
+
+// ==================================
+// DOM ELEMENTS
+// ==================================
+
+const passportBook =
+    document.querySelector("#passportBook");
+
+const passportContent =
+    document.querySelector("#passportContent");
+
+const passportPageControls =
+    document.querySelector("#passportPageControls");
+
+const passportFlipPage =
+    document.querySelector("#passportFlipPage");
+
+const passportPrevPage =
+    document.querySelector("#passportPrevPage");
+
+const passportNextPage =
+    document.querySelector("#passportNextPage");
+
+const openPassportButton =
+    document.querySelector("#openPassportButton");
+
+const passportDynamicPages =
+    document.querySelector("#passportDynamicPages");
+
+// ==================================
+// COUNTRY FLAGS
+// ==================================
+
+const flagFiles = Object.freeze({
     "Argentina": "ar.png",
     "Austria": "at.png",
     "Australia": "au.png",
@@ -184,301 +98,866 @@ const flagFiles = {
     "South Africa": "za.png",
     "Chile": "cl.png",
     "Slovenia": "si.png",
-};
+    "Finland": "fi.png"
+});
+
+// ==================================
+// TRANSLATION HELPERS
+// ==================================
+
+function getPassportTranslation(key, fallback) {
+
+    const translated = t(key);
+
+    if (
+        typeof translated !== "string" ||
+        translated.trim() === "" ||
+        translated === key
+    ) {
+        return fallback;
+    }
+
+    return translated;
+}
+
+function getPassportCityName(city) {
+
+    return getPassportTranslation(
+        `cityName.${city.name}`,
+        city.name
+    );
+}
+
+function getPassportCountryName(country) {
+
+    return getPassportTranslation(
+        `countryName.${country}`,
+        country
+    );
+}
+
+// ==================================
+// FLAG HELPER
+// ==================================
+
+function createPassportFlag(country, className) {
+
+    const flag = document.createElement("img");
+
+    flag.classList.add(className);
+
+    const flagFile = Object.hasOwn(flagFiles, country)
+        ? flagFiles[country]
+        : null;
+
+    if (!flagFile) {
+
+        flag.hidden = true;
+        flag.alt = "";
+
+        return flag;
+    }
+
+    flag.alt = `Flag of ${getPassportCountryName(country)}`;
+
+    flag.addEventListener("error", () => {
+
+        flag.hidden = true;
+
+    }, { once: true });
+
+    flag.src = `../images/flags/${flagFile}`;
+
+    return flag;
+}
+
+// ==================================
+// PASSPORT STATISTICS
+// ==================================
+
+function updatePassportStatistics() {
+
+    const statistics = {
+        passportCityCount: passportVisitedCities.length,
+        passportCountryCount: visitedCountries.length,
+        passportBookCityCount: passportVisitedCities.length,
+        passportBookCountryCount: visitedCountries.length
+    };
+
+    Object.entries(statistics).forEach(([id, value]) => {
+
+        const element = document.getElementById(id);
+
+        if (element) {
+
+            element.textContent = String(value);
+
+        }
+    });
+}
+
+// ==================================
+// MINI TRAVEL STAMPS
+// ==================================
+
+function fillPassportStampGrid(container, pageIndex) {
+
+    if (!container) {
+        return;
+    }
+
+    container.replaceChildren();
+
+    const start = pageIndex * PASSPORT_STAMPS_PER_PAGE;
+
+    const pageCities = passportVisitedCities.slice(
+        start,
+        start + PASSPORT_STAMPS_PER_PAGE
+    );
+
+    pageCities.forEach((city) => {
+
+        const stamp = document.createElement("div");
+
+        stamp.classList.add("passport-book-mini-stamp");
+
+        const cityName = document.createElement("span");
+
+        cityName.textContent = getPassportCityName(city);
+
+        stamp.appendChild(cityName);
+
+        container.appendChild(stamp);
+
+    });
+}
+
+// ==================================
+// FIRST PASSPORT PAGE
+// ==================================
+
+function renderPassportBookStamps() {
+
+    const bookStamps =
+        document.querySelector("#passportBookStamps");
+
+    fillPassportStampGrid(bookStamps, 0);
+}
+
+// ==================================
+// DYNAMIC PAGE FACTORY
+// ==================================
+
+function createPassportPage(pageIndex) {
+
+    const page = document.createElement("div");
+
+    page.classList.add("passport-flip-page");
+
+    // FRONT SIDE
+
+    const front = document.createElement("div");
+
+    front.classList.add("passport-flip-front");
+
+    const frontHeading = document.createElement("h3");
+
+    frontHeading.textContent =
+        `${t("passport.stampsTitle")} ${pageIndex + 1}`;
+
+    const frontStamps = document.createElement("div");
+
+    frontStamps.classList.add("passport-book-stamps");
+
+    fillPassportStampGrid(frontStamps, pageIndex);
+
+    front.append(frontHeading, frontStamps);
+
+    // BACK SIDE
+
+    const back = document.createElement("div");
+
+    back.classList.add("passport-flip-back");
+
+    const backHeading = document.createElement("h3");
+
+    backHeading.textContent =
+        `${t("passport.memories")} ${pageIndex + 1}`;
+
+    const backStamps = document.createElement("div");
+
+    backStamps.classList.add("passport-book-stamps");
+
+    fillPassportStampGrid(backStamps, pageIndex);
+
+    back.append(backHeading, backStamps);
+
+    // PAGE LAYERS
+
+    page.style.setProperty(
+        "--page-layer",
+        String(totalStampPages + 2 - pageIndex)
+    );
+
+    page.style.setProperty(
+        "--turned-layer",
+        String(totalStampPages + 3 + pageIndex)
+    );
+
+    page.append(front, back);
+
+    return page;
+}
+
+// ==================================
+// CREATE DYNAMIC PAGES
+// ==================================
+
+function createPassportStampPages() {
+
+    const pages = [];
+
+    if (passportFlipPage) {
+
+        passportFlipPage.style.setProperty(
+            "--page-layer",
+            String(totalStampPages + 2)
+        );
+
+        passportFlipPage.style.setProperty(
+            "--turned-layer",
+            String(totalStampPages + 3)
+        );
+    }
+
+    for (let i = 1; i < totalStampPages; i++) {
+
+        pages.push(createPassportPage(i));
+
+    }
+
+    return pages;
+}
+
+const preparedPassportPages = createPassportStampPages();
+
+if (passportDynamicPages) {
+
+    passportDynamicPages.replaceChildren(
+        ...preparedPassportPages
+    );
+
+    passportDynamicPages.hidden = false;
+}
+
+// ==================================
+// PAGE NAVIGATION
+// ==================================
+
+function updatePassportPageControls() {
+
+    if (passportPrevPage) {
+
+        passportPrevPage.disabled =
+            currentPassportPage === 0;
+    }
+
+    if (passportNextPage) {
+
+        passportNextPage.disabled =
+            currentPassportPage >= totalStampPages;
+    }
+}
+
+function updatePassportPageState() {
+
+    if (passportFlipPage) {
+
+        passportFlipPage.classList.toggle(
+            "is-turned",
+            currentPassportPage >= 1
+        );
+    }
+
+    preparedPassportPages.forEach((page, index) => {
+
+        const isTurned =
+            currentPassportPage >= index + 2;
+
+        page.classList.toggle("is-turned", isTurned);
+
+        page.classList.toggle("is-active", isTurned);
+
+    });
+
+    updatePassportPageControls();
+}
+
+function flipPassportPage(turnForward) {
+
+    if (!passportBook?.classList.contains("is-open")) {
+        return;
+    }
+
+    if (turnForward) {
+
+        currentPassportPage = Math.min(
+            currentPassportPage + 1,
+            totalStampPages
+        );
+
+    } else {
+
+        currentPassportPage = Math.max(
+            currentPassportPage - 1,
+            0
+        );
+    }
+
+    updatePassportPageState();
+}
+
+function resetDynamicPassportPages() {
+
+    currentPassportPage = 0;
+
+    updatePassportPageState();
+}
+
+// ==================================
+// OPEN / CLOSE PASSPORT
+// ==================================
+
+function openPassport() {
+
+    if (
+        !passportBook ||
+        !passportContent ||
+        !passportPageControls
+    ) {
+        return;
+    }
+
+    const isOpen =
+        passportBook.classList.toggle("is-open");
+
+    passportContent.hidden = !isOpen;
+
+    passportPageControls.hidden = !isOpen;
+
+    if (openPassportButton) {
+
+        const translationKey = isOpen
+            ? "passport.close"
+            : "passport.open";
+
+        openPassportButton.setAttribute(
+            "data-i18n",
+            translationKey
+        );
+
+        openPassportButton.textContent =
+            t(translationKey);
+
+        openPassportButton.setAttribute(
+            "aria-expanded",
+            String(isOpen)
+        );
+    }
+
+    if (!isOpen) {
+
+        resetDynamicPassportPages();
+
+    }
+
+    updatePassportPageControls();
+}
+
+// ==================================
+// ZUBASTIK IMAGE ENGINE — PASSPORT
+// ==================================
+
+const passportStampElements = [];
+
+async function loadPassportImage(image, source) {
+
+    if (
+        typeof source !== "string" ||
+        !/^images\/(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_.-]+\.(jpg|jpeg|png|webp|avif|gif|bmp|tiff|tif)$/i.test(source) ||
+        source.includes("..")
+    ) {
+        return;
+    }
+
+    if (typeof ExploreWorldImages !== "undefined") {
+
+        try {
+
+            const applied =
+                await ExploreWorldImages.applyImage(
+                    image,
+                    source,
+                    {
+                        sizes: "auto, 100vw",
+                        dimensions: true
+                    }
+                );
+
+            if (applied) return;
+
+        } catch (error) {
+
+            console.warn(
+                "[ZUBASTIK IMAGES] Passport image fallback.",
+                error
+            );
+        }
+    }
+
+    image.removeAttribute("srcset");
+    image.removeAttribute("sizes");
+
+    image.src = `../${source}`;
+}
+
+// ==================================
+// PASSPORT PHOTO STAMPS
+// ==================================
 
 function renderPassportStamps() {
-/* ==================================
-     COUNTRY FLAGS
-================================== */
-    function getCountryFlag(country) {
-        const flags = {
-            "United States": "🇺🇸",
-            "Spain": "🇪🇸",
-            "Netherlands": "🇳🇱",
-            "France": "🇫🇷",
-            "Germany": "🇩🇪",
-            "Italy": "🇮🇹",
-            "United Kingdom": "🇬🇧",
-            "Japan": "🇯🇵",
-            "Ukraine": "🇺🇦",
-            "Portugal": "🇵🇹",
-            "Mexico": "🇲🇽",
-            "Morocco": "🇲🇦",
-            "Curaçao": "🇨🇼",
-            "Chile": "🇨🇱",
-            "Slovenia": "🇸🇮",
-            "Canada": "🇨🇦",
-            "Georgia": "🇬🇪",
-            "Austria": "🇦🇹"
-        };
-        return flags[country] ?? "🌍";
-    }
-    const stampsContainer = document.querySelector("#passportStamps");
+
+    const stampsContainer =
+        document.querySelector("#passportStamps");
+
     if (!stampsContainer) {
         return;
     }
-    stampsContainer.replaceChildren();
+
+    passportStampElements.length = 0;
+
+    const fragment =
+        document.createDocumentFragment();
+
     passportVisitedCities.forEach((city) => {
+
         const stamp = document.createElement("div");
+
         stamp.classList.add("passport-stamp");
-        const cityImage = document.createElement("img");
-        cityImage.classList.add("passport-stamp-image");
-        cityImage.src = `../${city.image}`;
-        cityImage.alt = `View of ${city.name}`;
+
+
+        // CITY IMAGE
+
+        const cityImage =
+            document.createElement("img");
+
+        cityImage.classList.add(
+            "passport-stamp-image"
+        );
+
+        cityImage.alt =
+            `View of ${getPassportCityName(city)}`;
+
         cityImage.loading = "lazy";
-        const cityName = document.createElement("h3");
-        const translatedCity = t(`cityName.${city.name}`);
+
+        cityImage.decoding = "async";
+
+
+        // COUNTRY FLAG
+
+        const countryFlag = createPassportFlag(
+            city.country,
+            "passport-stamp-flag"
+        );
+
+
+        // CITY NAME
+
+        const cityName =
+            document.createElement("h3");
+
         cityName.textContent =
-            translatedCity === `cityName.${city.name}`
-                ? city.name
-                : translatedCity;
-        const countryFlag = document.createElement("img");
-        countryFlag.classList.add("passport-stamp-flag");
-        const flagFile = flagFiles[city.country];
-        if (flagFile) {
-            countryFlag.src = `../images/flags/${flagFile}`;
-            countryFlag.alt = `Flag of ${city.country}`;
-        }
-        else {
-            countryFlag.alt = "";
-            countryFlag.hidden = true;
-        }
-        const countryName = document.createElement("p");
-        countryName.textContent = t(`countryName.${city.country}`);
-        stamp.append(cityImage, countryFlag, cityName, countryName);
-        stampsContainer.appendChild(stamp);
-    });
-}
-renderPassportStamps();
-// ==================================
-// PASSPORT 4.2 - MINI TRAVEL STAMPS
-// ==================================
-function renderPassportBookStamps() {
-    const bookStamps = document.querySelector("#passportBookStamps");
-    if (!bookStamps) {
-        return;
-    }
-    bookStamps.replaceChildren();
-    const stampPageIndex = Math.max(0, currentPassportPage - 1);
-    const start = stampPageIndex * PASSPORT_STAMPS_PER_PAGE;
-    const pageCities = passportVisitedCities.slice(start, start + PASSPORT_STAMPS_PER_PAGE);
-    pageCities.forEach((city) => {
-        const miniStamp = document.createElement("div");
-        miniStamp.classList.add("passport-book-mini-stamp");
-        const cityName = document.createElement("span");
-        const translatedCity = t(`cityName.${city.name}`);
-        cityName.textContent =
-            translatedCity === `cityName.${city.name}`
-                ? city.name
-                : translatedCity;
-        miniStamp.appendChild(cityName);
-        bookStamps.appendChild(miniStamp);
-    });
-}
-renderPassportBookStamps();
-// ==================================
-// PASSPORT 4.4 - DYNAMIC PAGE FACTORY
-// ==================================
-function createPassportPage(frontTitle, backTitle) {
-    const page = document.createElement("div");
-    page.classList.add("passport-flip-page");
-    const front = document.createElement("div");
-    front.classList.add("passport-flip-front");
-    const frontHeading = document.createElement("h3");
-    frontHeading.textContent = frontTitle;
-    front.appendChild(frontHeading);
-    const back = document.createElement("div");
-    back.classList.add("passport-flip-back");
-    const backHeading = document.createElement("h3");
-    backHeading.textContent = backTitle;
-    back.appendChild(backHeading);
-    page.append(front, back);
-    return page;
-}
-function createPassportStampPages() {
-    const pages = [];
-    for (let i = 1; i < totalStampPages; i++) {
-        const page = createPassportPage(`${t("passport.stampsTitle")} ${i + 1}`, `${t("passport.memories")} ${i + 1}`);
-        fillPassportStampPage(page, i);
-        page.style.setProperty("--page-layer", String(totalStampPages - i));
-        pages.push(page);
-    }
-    return pages;
-}
-function fillPassportStampPage(page, pageIndex) {
-    const back = page.querySelector(".passport-flip-back");
-    if (!back) {
-        return;
-    }
-    const start = pageIndex * PASSPORT_STAMPS_PER_PAGE;
-    const pageCities = passportVisitedCities.slice(start, start + PASSPORT_STAMPS_PER_PAGE);
-    const stampsGrid = document.createElement("div");
-    stampsGrid.classList.add("passport-book-stamps");
-    pageCities.forEach((city) => {
-        const stamp = document.createElement("div");
-        stamp.classList.add("passport-book-mini-stamp");
-        const translatedCity = t(`cityName.${city.name}`);
-        stamp.textContent =
-            translatedCity === `cityName.${city.name}`
-                ? city.name
-                : translatedCity;
-        stampsGrid.appendChild(stamp);
-    });
-    back.appendChild(stampsGrid);
-}
-function updatePassportDynamicTranslations() {
-    preparedPassportPages.forEach((page, index) => {
-        const frontTitle = page.querySelector(".passport-flip-front h3");
-        const backTitle = page.querySelector(".passport-flip-back h3");
-        if (frontTitle) {
-            frontTitle.textContent =
-                `${t("passport.stampsTitle")} ${index + 2}`;
-        }
-        if (backTitle) {
-            backTitle.textContent =
-                `${t("passport.memories")} ${index + 2}`;
-        }
-        const start = (index + 1) * PASSPORT_STAMPS_PER_PAGE;
-        const pageCities = passportVisitedCities.slice(start, start + PASSPORT_STAMPS_PER_PAGE);
-        const stamps = page.querySelectorAll(".passport-book-mini-stamp");
-        stamps.forEach((stamp, stampIndex) => {
-            const city = pageCities[stampIndex];
-            if (!city)
-                return;
-            const key = `cityName.${city.name}`;
-            const translated = t(key);
-            stamp.textContent =
-                translated === key ? city.name : translated;
+            getPassportCityName(city);
+
+
+        // COUNTRY NAME
+
+        const countryName =
+            document.createElement("p");
+
+        countryName.textContent =
+            getPassportCountryName(city.country);
+
+
+        // BUILD STAMP
+
+        stamp.append(
+            cityImage,
+            countryFlag,
+            cityName,
+            countryName
+        );
+
+        fragment.appendChild(stamp);
+
+
+        // STORE DOM REFERENCES
+
+        passportStampElements.push({
+            city,
+            cityImage,
+            countryFlag,
+            cityName,
+            countryName
         });
     });
-}
-const preparedPassportPages = createPassportStampPages();
-console.log("Prepared passport pages:", preparedPassportPages.length);
-const passportDynamicPages = document.querySelector("#passportDynamicPages");
-if (passportDynamicPages) {
-    passportDynamicPages.replaceChildren(...preparedPassportPages);
-    passportDynamicPages.hidden = false;
-    console.log("Passport pages in DOM:", passportDynamicPages.children.length);
-}
-function resetDynamicPassportPages() {
-    preparedPassportPages.forEach((page) => {
-        page.classList.remove("is-turned");
+
+    stampsContainer.replaceChildren(fragment);
+
+
+    // LOAD OPTIMIZED IMAGES
+
+    passportStampElements.forEach((elements) => {
+
+        void loadPassportImage(
+            elements.cityImage,
+            elements.city.image
+        );
     });
 }
-function turnDynamicPassportPage(pageIndex, turnForward) {
-    const page = preparedPassportPages[pageIndex];
-    if (!page) {
-        return;
-    }
-    page.classList.toggle("is-turned", turnForward);
+
+
+// ==================================
+// UPDATE PHOTO STAMP TRANSLATIONS
+// ==================================
+
+function updatePassportStampTranslations() {
+
+    passportStampElements.forEach((elements) => {
+
+        const translatedCity =
+            getPassportCityName(elements.city);
+
+        const translatedCountry =
+            getPassportCountryName(
+                elements.city.country
+            );
+
+        elements.cityName.textContent =
+            translatedCity;
+
+        elements.countryName.textContent =
+            translatedCountry;
+
+        elements.cityImage.alt =
+            `View of ${translatedCity}`;
+
+        if (!elements.countryFlag.hidden) {
+
+            elements.countryFlag.alt =
+                `Flag of ${translatedCountry}`;
+        }
+    });
 }
-/* ==================================
-   EXPLOREWORLD VISA COLLECTION 2.0
-================================== */
+
+// ==================================
+// DIGITAL VISA COLLECTION
+// ==================================
+
 function renderPassportVisas() {
-    const visasContainer = document.querySelector("#passportVisas");
+
+    const visasContainer =
+        document.querySelector("#passportVisas");
+
     if (!visasContainer) {
         return;
     }
+
     visasContainer.replaceChildren();
+
+    const fragment = document.createDocumentFragment();
+
     visitedCountries.forEach((country, index) => {
+
+        const translatedCountry =
+            getPassportCountryName(country);
+
+        const countryCities = passportVisitedCities.filter(
+            (city) => city.country === country
+        );
+
+        // MAIN VISA
+
         const visa = document.createElement("article");
+
         visa.classList.add("passport-visa");
-        // 3D rotating container
+
+        // INNER CONTAINER
+
         const visaInner = document.createElement("div");
+
         visaInner.classList.add("passport-visa-inner");
-        // Front side
+
+        // FRONT SIDE
+
         const visaFront = document.createElement("div");
+
         visaFront.classList.add("passport-visa-front");
-        // Visa number
+
+        // VISA NUMBER
+
         const visaNumber = document.createElement("span");
+
         visaNumber.classList.add("passport-visa-number");
+
         visaNumber.textContent =
             `EW-${String(index + 1).padStart(3, "0")}`;
-        // Country flag
-        const visaImage = document.createElement("img");
-        visaImage.classList.add("passport-visa-image");
-        const flagFile = flagFiles[country];
-        if (flagFile) {
-            visaImage.src = `../images/flags/${flagFile}`;
-            visaImage.alt = `Flag of ${country}`;
-        }
-        else {
-            visaImage.hidden = true;
-            visaImage.alt = "";
-        }
-        // Country information
+
+        // COUNTRY FLAG
+
+        const visaImage = createPassportFlag(
+            country,
+            "passport-visa-image"
+        );
+
+        // VISA DETAILS
+
         const visaDetails = document.createElement("div");
+
         visaDetails.classList.add("passport-visa-details");
+
         const visaLabel = document.createElement("p");
+
         visaLabel.classList.add("passport-visa-label");
-        visaLabel.textContent = t("passport.collectorEdition");
+
+        visaLabel.textContent =
+            t("passport.collectorEdition");
+
         const visaTitle = document.createElement("h3");
-        const countryKey = `countryName.${country}`;
-        const translatedCountry = t(countryKey);
-        visaTitle.textContent =
-            translatedCountry === countryKey
-                ? country
-                : translatedCountry;
-        // Visited cities
-        const countryCities = passportVisitedCities.filter((city) => city.country === country);
-        const visaBack = document.createElement("div");
-        visaBack.classList.add("passport-visa-back");
-        const backTitle = document.createElement("h3");
-        backTitle.textContent = t("passport.citiesExplored");
-        const citiesList = document.createElement("ul");
-        countryCities.forEach((city) => {
-            const cityItem = document.createElement("li");
-            const translatedCity = t(`cityName.${city.name}`);
-            cityItem.textContent =
-                translatedCity === `cityName.${city.name}`
-                    ? city.name
-                    : translatedCity;
-            citiesList.appendChild(cityItem);
-        });
-        visaBack.append(backTitle, citiesList);
+
+        visaTitle.textContent = translatedCountry;
+
+        // VISITED CITY COUNT
+
         const visaCities = document.createElement("p");
+
         visaCities.classList.add("passport-visa-cities");
+
         const count = countryCities.length;
+
         const cityKey = count === 1
             ? "passport.cityVisited"
             : "passport.citiesVisited";
-        visaCities.textContent = `${count} ${t(cityKey)}`;
-        // Status
+
+        visaCities.textContent =
+            `${count} ${t(cityKey)}`;
+
+        // VISA STATUS
+
         const visaStatus = document.createElement("span");
+
         visaStatus.classList.add("passport-visa-status");
-        visaStatus.textContent = t("passport.visited");
-        visaDetails.append(visaLabel, visaTitle, visaCities, visaStatus);
-        visaFront.append(visaNumber, visaImage, visaDetails);
+
+        visaStatus.textContent =
+            t("passport.visited");
+
+        visaDetails.append(
+            visaLabel,
+            visaTitle,
+            visaCities,
+            visaStatus
+        );
+
+        visaFront.append(
+            visaNumber,
+            visaImage,
+            visaDetails
+        );
+
+        // BACK SIDE
+
+        const visaBack = document.createElement("div");
+
+        visaBack.classList.add("passport-visa-back");
+
+        const backTitle = document.createElement("h3");
+
+        backTitle.textContent =
+            t("passport.citiesExplored");
+
+        const citiesList = document.createElement("ul");
+
+        countryCities.forEach((city) => {
+
+            const cityItem = document.createElement("li");
+
+            cityItem.textContent =
+                getPassportCityName(city);
+
+            citiesList.appendChild(cityItem);
+
+        });
+
+        visaBack.append(backTitle, citiesList);
+
+        // BUILD VISA
+
         visaInner.append(visaFront, visaBack);
+
         visa.appendChild(visaInner);
-        // Make visa interactive
+
+        // ACCESSIBILITY
+
         visa.tabIndex = 0;
+
         visa.setAttribute("role", "button");
+
         visa.setAttribute("aria-pressed", "false");
-        visa.setAttribute("aria-label", `Show visited cities in ${country}`);
+
+        visa.setAttribute(
+            "aria-label",
+            `${t("passport.citiesExplored")}: ${translatedCountry}`
+        );
+
+        // FLIP VISA
+
         function flipVisa() {
-            const isFlipped = visa.classList.toggle("is-flipped");
-            visa.setAttribute("aria-pressed", String(isFlipped));
-            visa.setAttribute("aria-label", isFlipped
-                ? `Show front of ${country} visa`
-                : `Show visited cities in ${country}`);
+
+            const isFlipped =
+                visa.classList.toggle("is-flipped");
+
+            visa.setAttribute(
+                "aria-pressed",
+                String(isFlipped)
+            );
         }
+
         visa.addEventListener("click", flipVisa);
+
         visa.addEventListener("keydown", (event) => {
-            if (event.key === "Enter" || event.key === " ") {
+
+            if (
+                event.key === "Enter" ||
+                event.key === " "
+            ) {
+
                 event.preventDefault();
+
                 flipVisa();
             }
         });
-        visasContainer.appendChild(visa);
+
+        fragment.appendChild(visa);
+
+    });
+
+    visasContainer.appendChild(fragment);
+}
+
+// ==================================
+// DYNAMIC PAGE TRANSLATIONS
+// ==================================
+
+function updatePassportDynamicTranslations() {
+
+    preparedPassportPages.forEach((page, index) => {
+
+        const pageIndex = index + 1;
+
+        const frontTitle = page.querySelector(
+            ".passport-flip-front h3"
+        );
+
+        const backTitle = page.querySelector(
+            ".passport-flip-back h3"
+        );
+
+        const frontStamps = page.querySelector(
+            ".passport-flip-front .passport-book-stamps"
+        );
+
+        const backStamps = page.querySelector(
+            ".passport-flip-back .passport-book-stamps"
+        );
+
+        if (frontTitle) {
+
+            frontTitle.textContent =
+                `${t("passport.stampsTitle")} ${pageIndex + 1}`;
+        }
+
+        if (backTitle) {
+
+            backTitle.textContent =
+                `${t("passport.memories")} ${pageIndex + 1}`;
+        }
+
+        fillPassportStampGrid(frontStamps, pageIndex);
+
+        fillPassportStampGrid(backStamps, pageIndex);
+
     });
 }
-renderPassportVisas();
-document.addEventListener("exploreworld:languagechange", () => {
-    renderPassportStamps();
-    renderPassportVisas();
-    renderPassportBookStamps();
-    updatePassportDynamicTranslations();
+
+// ==================================
+// EVENT LISTENERS
+// ==================================
+
+openPassportButton?.addEventListener(
+    "click",
+    openPassport
+);
+
+passportNextPage?.addEventListener("click", () => {
+
+    flipPassportPage(true);
+
 });
-//60 + 7 = ???? true ////
+
+passportPrevPage?.addEventListener("click", () => {
+
+    flipPassportPage(false);
+
+});
+
+// ==================================
+// LANGUAGE CHANGE
+// ==================================
+
+document.addEventListener(
+    "exploreworld:languagechange",
+    () => {
+
+        updatePassportStampTranslations();
+
+        renderPassportVisas();
+
+        renderPassportBookStamps();
+
+        updatePassportDynamicTranslations();
+
+    }
+);
+
+// ==================================
+// INITIALIZATION
+// ==================================
+
+updatePassportStatistics();
+
+renderPassportStamps();
+
+renderPassportBookStamps();
+
+renderPassportVisas();
+
+updatePassportPageState();
+
+console.info("[Digital Passport] Initialized", {
+    cities: passportVisitedCities.length,
+    countries: visitedCountries.length,
+    pages: totalStampPages
+});
+
+// NEVER GIVE UP!
+// EXPLOREWORLD BETA 1.1

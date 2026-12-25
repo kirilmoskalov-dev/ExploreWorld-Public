@@ -53,33 +53,6 @@ const allStates = [
     "Wyoming"
 ];
 
-// ==================================
-// STATE TRANSLATIONS
-// ==================================
-
-const stateTranslations = {
-    California: {
-        en: "California",
-        nl: "Californië",
-        uk: "Каліфорнія",
-        ru: "Калифорния"
-    },
-
-    Florida: {
-        en: "Florida",
-        nl: "Florida",
-        uk: "Флорида",
-        ru: "Флорида"
-    },
-
-    Texas: {
-        en: "Texas",
-        nl: "Texas",
-        uk: "Техас",
-        ru: "Техас"
-    }
-};
-
 
 // ==================================
 // AVAILABLE STATES
@@ -103,10 +76,10 @@ const availableStates = [...new Set(
 // TRANSLATION HELPER
 // ==================================
 
-function getTranslatedStateName(state) {
-    const language =
-        localStorage.getItem("exploreWorldLanguage") || "en";
-
+function getTranslatedStateName(
+    state,
+    language = ExploreWorldStorage.readLanguage()
+) {
     return stateTranslations[state]?.[language] ?? state;
 }
 
@@ -121,6 +94,9 @@ function renderStates() {
         return;
     }
 
+    const language =
+        ExploreWorldStorage.readLanguage();
+
     statesGrid.replaceChildren();
 
     allStates.forEach((state) => {
@@ -130,7 +106,8 @@ function renderStates() {
 
         const title = document.createElement("h2");
 
-        title.textContent = getTranslatedStateName(state);
+        title.textContent =
+            getTranslatedStateName(state, language);
 
         const hasCities = availableStates.includes(state);
 
@@ -168,4 +145,3 @@ document.addEventListener(
 // ==================================
 
 renderStates();
-

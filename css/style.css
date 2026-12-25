@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
 
 :root {
 
@@ -60,9 +60,9 @@ body {
 
     min-height: 100vh;
 
-    font-family: 'Plus Jakarta Sans', system-ui, -apple-system,
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system,
 
-        BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        BlinkMacSystemFont, "Segoe UI", sans-serif;
 
     background: var(--bg);
 
@@ -2277,16 +2277,15 @@ main {
     border-radius: 18px;
     overflow: hidden;
     box-shadow: 0 12px 35px rgba(0, 0, 0, 0.18);
+    animation: popupAppear 0.25s ease-out;
 }
 
-.explore-leaflet-popup .leaflet-popup-content {
-    margin: 0;
-    width: 260px !important;
-}
+
 
 .explore-popup {
     background: white;
     overflow: hidden;
+    border-radius: 12px;
 }
 
 .explore-leaflet-popup .leaflet-popup-content-wrapper {
@@ -2305,9 +2304,7 @@ main {
     }
 }
 
-.explore-popup-image {
-    transition: transform 0.35s ease;
-}
+
 
 .explore-popup:hover .explore-popup-image {
     transform: scale(1.04);
@@ -2316,8 +2313,10 @@ main {
 .explore-popup-image {
     display: block;
     width: 100%;
-    height: 145px;
+    height: 165px;
     object-fit: cover;
+    border-radius: 12px 12px 0 0;
+    transition: transform 0.35s ease;
 }
 
 .explore-popup-content {
@@ -2432,6 +2431,9 @@ main {
 }
 
 .continent-card {
+    display: block;
+    color: inherit;
+    text-decoration: none;
     overflow: hidden;
     background: white;
     border-radius: 20px;
@@ -2475,11 +2477,7 @@ main {
     }
 }
 
-.continent-card {
-    display: block;
-    color: inherit;
-    text-decoration: none;
-}
+
 
 .continent-card:focus-visible {
     outline: 3px solid var(--primary);
@@ -3995,9 +3993,7 @@ main {
     white-space: nowrap;
 }
 
-#loadMoreButton[hidden] {
-    display: none;
-}
+
 
 /* USA EDITION - LOAD MORE BUTTON */
 
@@ -4964,13 +4960,18 @@ header nav {
     z-index: 5;
 }
 
-/* Hide additional pages when closed */
-.passport-book:not(.is-open) .passport-dynamic-pages .passport-flip-page {
-    visibility: hidden;
+/* ==================================
+   PASSPORT - PAGE LAYER MANAGEMENT
+================================== */
+
+.passport-book.is-open #passportFlipPage,
+.passport-book.is-open .passport-dynamic-pages .passport-flip-page {
+    z-index: var(--page-layer, 2);
 }
 
-.passport-book.is-open .passport-flip-page {
-    visibility: visible;
+.passport-book.is-open #passportFlipPage.is-turned,
+.passport-book.is-open .passport-dynamic-pages .passport-flip-page.is-turned {
+    z-index: var(--turned-layer, 3);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -5387,9 +5388,7 @@ header nav {
     letter-spacing: 1px;
 }
 
-.passport-visa-image[hidden] {
-    display: none;
-}
+
 
 @media (max-width: 700px) {
     .passport-visas-grid {
@@ -5974,10 +5973,7 @@ header nav {
    EXPLOREWORLD NAVIGATION 2.0
 ================================= */
 
-#headerContainer .nav-dropdown,
-#headerContainer .language-switcher {
-    position: relative;
-}
+
 
 #headerContainer .nav-dropdown-toggle,
 #headerContainer .language-toggle {
@@ -6969,4 +6965,100 @@ header nav {
 
 }
 
+/* ==================================
+   DIGITAL PASSPORT - PAGE REPAIR
+   ExploreWorld Beta 1.1
+================================== */
+
+.passport-book.is-open #passportFlipPage,
+.passport-book.is-open
+.passport-dynamic-pages .passport-flip-page {
+    z-index: var(--page-layer, 2);
+}
+
+.passport-book.is-open #passportFlipPage.is-turned,
+.passport-book.is-open
+.passport-dynamic-pages .passport-flip-page.is-turned {
+    z-index: var(--turned-layer, 3);
+}
+
+
+/* ========================================
+   ZUBASTIK IMAGE ENGINE — FINAL FALLBACK
+   ======================================== */
+
+.ew-image-unavailable {
+    background-color: #e8f3ed;
+    color: transparent;
+    object-fit: contain;
+    font-size: 0;
+}
+
+/* ========================================
+   LAYOUT STABILITY — HEADER RESERVATION
+======================================== */
+
+#headerContainer {
+    min-height: 118px;
+}
+
+@media (max-width: 800px) {
+    #headerContainer {
+        min-height: 114px;
+    }
+}
+
+@media (max-width: 650px) {
+    #headerContainer {
+        min-height: 110px;
+    }
+}
+
+/* ========================================
+   ZUBASTIK ADAPTIVE PERFORMANCE ENGINE
+   LITE MODE
+======================================== */
+
+html[data-performance="lite"]
+.explore-leaflet-popup .leaflet-popup-content-wrapper,
+
+html[data-performance="lite"] #dreamMessage,
+
+html[data-performance="lite"] .achievement-notification,
+
+html[data-performance="lite"] .passport-content {
+    animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .explore-leaflet-popup .leaflet-popup-content-wrapper,
+    .achievement-notification {
+        animation: none;
+    }
+
+}
+
+/* LITE MODE — BACKDROP OPTIMIZATION */
+
+html[data-performance="lite"] header,
+html[data-performance="lite"] #searchInput {
+    background: #ffffff;
+
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+/* LITE MODE — CARD OPTIMIZATION */
+
+html[data-performance="lite"] .place-card,
+html[data-performance="lite"] .destinations-card {
+    transition: none;
+}
+
+html[data-performance="lite"] .place-card:hover,
+html[data-performance="lite"] .destinations-card:hover {
+    transform: none;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
 

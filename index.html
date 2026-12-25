@@ -5,9 +5,32 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>ExploreWorld</title>
+    <!-- EXPLOREWORLD CONTENT SECURITY POLICY -->
 
-    <link rel="stylesheet" href="css/style.css">
+    <meta http-equiv="Content-Security-Policy" content="
+            default-src 'self';
+            script-src 'self' https://unpkg.com;
+            style-src 'self' https://unpkg.com https://fonts.googleapis.com;
+            img-src 'self' data: blob: https://tile.openstreetmap.org https://unpkg.com;
+            font-src 'self' https://fonts.gstatic.com;
+            connect-src 'self' https://api.open-meteo.com;
+            object-src 'none';
+            base-uri 'self';
+            form-action 'self';
+        ">
+
+    <title>ExploreWorld</title>
+    <link rel="stylesheet" href="css/style.min.css">
+    <link rel="stylesheet" href="css/holiday.css">
+
+    <!-- Font Loading Optimization -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+
 </head>
 
 <body>
@@ -34,6 +57,86 @@
             </button>
 
         </section>
+
+        <!-- NEW YEAR COUNTDOWN -->
+
+        <section class="holiday-countdown" id="holidayCountdown" hidden>
+
+            <p class="holiday-edition-label" data-i18n="holiday.edition">
+                ✦ ExploreWorld Holiday Edition ✦
+            </p>
+
+            <h2 data-i18n="holiday.title">
+                🎄 Welcome 2027! 🎄
+            </h2>
+
+            <p data-i18n="holiday.description">
+                The New Year is coming!
+            </p>
+
+            <div class="holiday-countdown-grid">
+
+                <div class="holiday-time-box">
+                    <strong id="holidayDays">00</strong>
+                    <span data-i18n="holiday.days">Days</span>
+                </div>
+
+                <div class="holiday-time-box">
+                    <strong id="holidayHours">00</strong>
+                    <span data-i18n="holiday.hours">Hours</span>
+                </div>
+
+                <div class="holiday-time-box">
+                    <strong id="holidayMinutes">00</strong>
+                    <span data-i18n="holiday.minutes">Minutes</span>
+                </div>
+
+                <div class="holiday-time-box">
+                    <strong id="holidaySeconds">00</strong>
+                    <span data-i18n="holiday.seconds">Seconds</span>
+                </div>
+
+            </div>
+
+            <p class="holiday-message" data-i18n="holiday.message">
+                A new year. New adventures. New destinations.
+            </p>
+
+        </section>
+
+        <!-- NEW YEAR GREETING -->
+
+        <section class="holiday-countdown holiday-greeting" id="holidayGreeting" hidden>
+
+            <p class="holiday-edition-label">
+                ✦ ExploreWorld Holiday Edition ✦
+            </p>
+
+            <h2 data-i18n="holiday.greeting.title">
+                🎆 Happy New Year 2027! 🎆
+            </h2>
+
+            <p class="holiday-greeting-text" data-i18n="holiday.greeting.description">
+                May this year bring you new adventures,
+                unforgettable journeys and wonderful discoveries.
+            </p>
+
+            <p class="holiday-message" data-i18n="holiday.greeting.thanks">
+                Thank you for being part of ExploreWorld.
+            </p>
+
+            <div class="holiday-signature">
+
+                <strong>— Kiril Moskalov</strong>
+
+                <span data-i18n="holiday.greeting.developer">
+                    Developer of ExploreWorld
+                </span>
+
+            </div>
+
+        </section>
+
 
         <!-- Popular Destinations -->
 
@@ -92,6 +195,7 @@
 
         </section>
 
+
     </main>
 
     <!-- Footer -->
@@ -102,16 +206,38 @@
         </p>
     </footer>
 
-    <!-- JavaScript -->
 
-    <script src="data/city-translations.js"></script>
-    <script src="data/cities.js"></script>
-    <script src="js/travel-world.js"></script>
-    <script src="js/translations.js"></script>
-    <script src="js/achievements.js"></script>
-    <script src="js/script.js"></script>
-    <script src="js/mobile-menu.js"></script>
-    <script src="js/navigation.js"></script>
+    <!-- ========================================
+         EXPLOREWORLD — OPTIMIZED SCRIPT LOADING
+    ========================================= -->
+
+    <!-- Storage Engine -->
+    <script src="js/storage.min.js" defer></script>
+    <script src="js/performance.min.js" defer></script>
+
+    <!-- Data Engine 2.0 -->
+    <script src="data/city-card-translations.js" defer></script>
+    <script src="data/cities.js" defer></script>
+
+    <!-- Core Systems -->
+    <script src="js/travel-world.min.js" defer></script>
+    <script src="js/translations.min.js" defer></script>
+    <script src="js/achievements.min.js" defer></script>
+
+    <!-- Main Application -->
+    <script src="js/image-loader.min.js" defer></script>
+    <script src="js/script.min.js" defer></script>
+
+    <!-- Navigation Engine -->
+    <script src="js/mobile-menu.min.js" defer></script>
+    <script src="js/navigation.min.js" defer></script>
+
+    <!-- Holiday Engine -->
+    <script src="js/holiday.min.js" defer></script>
+
+    <!-- ECHO 07 -->
+    <script src="js ExploreWorld/Explore World/echo-07.js" defer></script>
+
 
 </body>
 

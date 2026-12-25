@@ -1,6 +1,9 @@
+"use strict";
+
 // =========================================
 // PROTOCOL ZERO — ERROR 704
 // REALITY COLLAPSE & BEYOND REALITY
+// STORAGE SECURITY INTEGRATION
 // =========================================
 
 const pzCollapseAlert =
@@ -31,12 +34,50 @@ const pzGatewayBtn =
     document.getElementById("pz-gateway-btn");
 
 
+// =========================================
 // COLLAPSE STATE
+// =========================================
 
-let pzCollapseTimer;
+let pzCollapseTimer = null;
 
 let pzCollapseActive = false;
 let pzCollapseFinished = false;
+let pzCollapseSaveFailed = false;
+
+
+// =========================================
+// VALIDATE DOM
+// =========================================
+
+function isCollapseReady() {
+
+    return Boolean(
+        pzCollapseAlert &&
+        pzCollapseWorld &&
+        pzCollapseTitle &&
+        pzCollapseStatus &&
+        pzContinueButton &&
+        pzSkipButton &&
+        pzMain &&
+        pzBeyondReality &&
+        pzGatewayBtn
+    );
+}
+
+
+// =========================================
+// CLEAR COLLAPSE TIMER
+// =========================================
+
+function clearCollapseTimer() {
+
+    if (pzCollapseTimer !== null) {
+
+        clearTimeout(pzCollapseTimer);
+
+        pzCollapseTimer = null;
+    }
+}
 
 
 // =========================================
@@ -45,11 +86,16 @@ let pzCollapseFinished = false;
 
 function createRealityCubes() {
 
+    if (!pzCollapseWorld) {
+        return;
+    }
+
     pzCollapseWorld.replaceChildren();
 
     // REALITY BREACH
 
-    const breachCore = document.createElement("div");
+    const breachCore =
+        document.createElement("div");
 
     breachCore.id = "breach-core";
 
@@ -73,15 +119,15 @@ function createRealityCubes() {
         "bottom"
     ];
 
-
     for (let i = 0; i < cubeCount; i++) {
 
-        const cube = document.createElement("div");
+        const cube =
+            document.createElement("div");
 
         cube.classList.add("pz-cube");
 
 
-        // START POSITION — BREACH CENTER
+        // START POSITION
 
         const startX =
             50 + (Math.random() * 12 - 6);
@@ -90,6 +136,7 @@ function createRealityCubes() {
             50 + (Math.random() * 12 - 6);
 
         cube.style.left = `${startX}%`;
+
         cube.style.top = `${startY}%`;
 
 
@@ -104,9 +151,14 @@ function createRealityCubes() {
 
         // 3D MOVEMENT
 
-        const moveX = Math.cos(angle) * distance;
-        const moveY = Math.sin(angle) * distance;
-        const moveZ = 150 + Math.random() * 500;
+        const moveX =
+            Math.cos(angle) * distance;
+
+        const moveY =
+            Math.sin(angle) * distance;
+
+        const moveZ =
+            150 + Math.random() * 500;
 
         cube.style.setProperty(
             "--move-x",
@@ -144,7 +196,8 @@ function createRealityCubes() {
 
         // DYNAMIC CUBE SIZE
 
-        const size = 20 + Math.random() * 36;
+        const size =
+            20 + Math.random() * 36;
 
         cube.style.setProperty(
             "--cube-size",
@@ -156,7 +209,8 @@ function createRealityCubes() {
 
         faces.forEach((face) => {
 
-            const side = document.createElement("div");
+            const side =
+                document.createElement("div");
 
             side.classList.add(
                 "pz-cube-face",
@@ -164,16 +218,14 @@ function createRealityCubes() {
             );
 
             cube.appendChild(side);
-
         });
 
-
         pzCollapseWorld.appendChild(cube);
-
     }
 
-    console.log("[PZ-704] Reality cubes created.");
-
+    console.log(
+        "[PZ-704] Reality cubes created."
+    );
 }
 
 
@@ -183,12 +235,22 @@ function createRealityCubes() {
 
 function startRealityCollapse() {
 
-    // CHECK FRAGMENTS
+    if (
+        !isCollapseReady() ||
+        pzCollapseActive
+    ) {
+        return;
+    }
+
+
+    // VERIFY SAVED FRAGMENTS
+
+    const savedProgress =
+        loadProtocolProgress();
 
     if (
-        !protocolProgress.rotterdamCompleted ||
-        !protocolProgress.newYorkCompleted ||
-        pzCollapseActive
+        savedProgress.rotterdamCompleted !== true ||
+        savedProgress.newYorkCompleted !== true
     ) {
         return;
     }
@@ -196,13 +258,18 @@ function startRealityCollapse() {
 
     // RESET STATE
 
-    clearTimeout(pzCollapseTimer);
+    clearCollapseTimer();
 
     pzCollapseActive = true;
+
     pzCollapseFinished = false;
 
+    pzCollapseSaveFailed = false;
+
     pzBeyondReality.hidden = true;
+
     pzGatewayBtn.hidden = true;
+
     pzCollapseWorld.hidden = false;
 
     pzCollapseWorld.replaceChildren();
@@ -222,13 +289,13 @@ function startRealityCollapse() {
     pzMain.inert = true;
 
     pzCollapseTitle.textContent =
-        pzT("systemOverride")
+        pzT("systemOverride");
 
     pzCollapseStatus.textContent =
-        pzT("realityFailure")
+        pzT("realityFailure");
 
     pzSkipButton.textContent =
-        pzT("skipAnimation")
+        pzT("skipAnimation");
 
     pzSkipButton.focus();
 
@@ -248,7 +315,6 @@ function startRealityCollapse() {
         finishRealityCollapse(true);
 
         return;
-
     }
 
 
@@ -256,11 +322,15 @@ function startRealityCollapse() {
 
     pzCollapseTimer = setTimeout(() => {
 
+        if (!pzCollapseActive) {
+            return;
+        }
+
         pzCollapseTitle.textContent =
             "ERROR 704";
 
         pzCollapseStatus.textContent =
-            pzT("worldCollapsing")
+            pzT("worldCollapsing");
 
 
         // REALITY BREACH
@@ -272,7 +342,9 @@ function startRealityCollapse() {
 
         // REVEAL SPACE AND MOON
 
-        pzCollapseAlert.classList.add("space-mode");
+        pzCollapseAlert.classList.add(
+            "space-mode"
+        );
 
         pzBeyondReality.hidden = false;
 
@@ -283,13 +355,13 @@ function startRealityCollapse() {
 
         // COMPLETE THE SEQUENCE
 
-        pzCollapseTimer = setTimeout(
-            finishRealityCollapse,
-            2500
-        );
+        pzCollapseTimer = setTimeout(() => {
+
+            finishRealityCollapse();
+
+        }, 2500);
 
     }, 1500);
-
 }
 
 
@@ -297,17 +369,28 @@ function startRealityCollapse() {
 // FINISH REALITY COLLAPSE
 // =========================================
 
-function finishRealityCollapse(skipAnimation = false) {
+function finishRealityCollapse(
+    skipAnimation = false
+) {
 
-    clearTimeout(pzCollapseTimer);
+    if (
+        !isCollapseReady() ||
+        !pzCollapseActive ||
+        pzCollapseFinished
+    ) {
+        return;
+    }
+
+    clearCollapseTimer();
 
 
     // SKIP VISUAL EFFECTS
 
     if (skipAnimation) {
 
-        pzCollapseAlert.classList.add("skip-motion");
-
+        pzCollapseAlert.classList.add(
+            "skip-motion"
+        );
     }
 
 
@@ -322,18 +405,50 @@ function finishRealityCollapse(skipAnimation = false) {
 
     // REVEAL BEYOND REALITY
 
-    pzCollapseAlert.classList.add("space-mode");
+    pzCollapseAlert.classList.add(
+        "space-mode"
+    );
 
     pzBeyondReality.hidden = false;
 
 
+    // SAVE ERROR 704 PROGRESS
+
+    const saved =
+        updateProtocolProgress("error704");
+
+    if (!saved) {
+
+        pzCollapseSaveFailed = true;
+
+        pzGatewayBtn.hidden = true;
+
+        pzCollapseStatus.textContent =
+            "MEMORY ERROR — PLEASE TRY AGAIN";
+
+        pzSkipButton.textContent =
+            pzT("returnInvestigation");
+
+        pzSkipButton.focus();
+
+        console.warn(
+            "[PZ-704] Progress save failed."
+        );
+
+        return;
+    }
+
+
     // EXTERNAL WORLD DISCOVERED
 
+    pzCollapseSaveFailed = false;
+
     pzCollapseTitle.textContent =
-        pzT("unknownWorld")
+        pzT("unknownWorld");
 
     pzCollapseStatus.textContent =
-        pzT("earthBeginning")
+        pzT("earthBeginning");
+
 
     // UNLOCK THE GATEWAY
 
@@ -342,16 +457,12 @@ function finishRealityCollapse(skipAnimation = false) {
     pzCollapseFinished = true;
 
 
-    // SAVE PROGRESS
-
-    updateProtocolProgress("error704");
-
-
     // RETURN BUTTON
 
     pzSkipButton.textContent =
-        pzT("returnInvestigation")
+        pzT("returnInvestigation");
 
+    pzGatewayBtn.focus();
 
     console.log(
         "[PZ-704] External world discovered."
@@ -360,7 +471,6 @@ function finishRealityCollapse(skipAnimation = false) {
     console.log(
         "[PZ-704] Gateway unlocked."
     );
-
 }
 
 
@@ -370,7 +480,11 @@ function finishRealityCollapse(skipAnimation = false) {
 
 function closeRealityCollapse() {
 
-    clearTimeout(pzCollapseTimer);
+    if (!isCollapseReady()) {
+        return;
+    }
+
+    clearCollapseTimer();
 
     pzCollapseWorld.replaceChildren();
 
@@ -390,14 +504,16 @@ function closeRealityCollapse() {
     pzMain.inert = false;
 
     pzCollapseActive = false;
+
     pzCollapseFinished = false;
+
+    pzCollapseSaveFailed = false;
 
     pzContinueButton.focus();
 
     console.log(
         "[PZ-704] Returned to investigation."
     );
-
 }
 
 
@@ -405,21 +521,42 @@ function closeRealityCollapse() {
 // EVENT LISTENERS
 // =========================================
 
-pzContinueButton.addEventListener(
-    "click",
-    startRealityCollapse
-);
+if (isCollapseReady()) {
 
-pzSkipButton.addEventListener("click", () => {
+    pzContinueButton.addEventListener(
+        "click",
+        startRealityCollapse
+    );
 
-    if (!pzCollapseFinished) {
+    pzSkipButton.addEventListener("click", () => {
+
+        if (
+            pzCollapseFinished ||
+            pzCollapseSaveFailed
+        ) {
+
+            closeRealityCollapse();
+
+            return;
+        }
 
         finishRealityCollapse(true);
+    });
 
-        return;
 
-    }
+    // ESCAPE — RETURN TO INVESTIGATION
 
-    closeRealityCollapse();
+    document.addEventListener(
+        "keydown",
+        (event) => {
 
-});
+            if (
+                event.key === "Escape" &&
+                pzCollapseActive
+            ) {
+
+                closeRealityCollapse();
+            }
+        }
+    );
+}

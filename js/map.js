@@ -8,7 +8,11 @@ L.control.zoom({
     position: "bottomright"
 }).addTo(map);
 
+
+// ==================================
 // WORLD MAP
+// ==================================
+
 L.tileLayer(
     "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
     {
@@ -18,7 +22,10 @@ L.tileLayer(
 ).addTo(map);
 
 
+// ==================================
 // MARKER ICONS
+// ==================================
+
 const cityIcon = L.divIcon({
     className: "explore-marker-wrapper",
     html: '<div class="explore-marker"><span></span></div>',
@@ -44,21 +51,20 @@ const dreamCityIcon = L.divIcon({
 });
 
 
+// ==================================
+// DREAM DESTINATIONS STORAGE
+// ==================================
 
-
-// DREAM DESTINATIONS
-const dreamCities = JSON.parse(
-    localStorage.getItem("exploreWorldDreamCities") || "[]"
+const dreamCities = ExploreWorldStorage.readStringArray(
+    "exploreWorldDreamCities"
 );
 
 
-
-
-
+// ==================================
 // CHOOSE MARKER ICON
-function getCityMarkerIcon(cityName) {
+// ==================================
 
-    
+function getCityMarkerIcon(cityName) {
 
     if (visitedCities.includes(cityName)) {
         return visitedCityIcon;
@@ -72,7 +78,10 @@ function getCityMarkerIcon(cityName) {
 }
 
 
+// ==================================
 // MARKER CLUSTER
+// ==================================
+
 const markerCluster = L.markerClusterGroup({
     showCoverageOnHover: false,
     maxClusterRadius: 45,
@@ -81,8 +90,13 @@ const markerCluster = L.markerClusterGroup({
 
 const cityMarkers = [];
 
+let currentMapFilter = "all";
 
+
+// ==================================
 // CREATE CITY MARKERS
+// ==================================
+
 cities.forEach((city) => {
 
     if (
@@ -101,20 +115,68 @@ cities.forEach((city) => {
             }
         );
 
+
         // POPUP
+
         const popup = document.createElement("div");
         popup.className = "explore-popup";
 
         const image = document.createElement("img");
+
         image.className = "explore-popup-image";
-        image.src = "../" + city.image;
         image.alt = city.name;
         image.loading = "lazy";
+        image.decoding = "async";
 
-        image.onerror = () => {
-            image.style.display = "none";
-        };
+        let popupImageInitialized = false;
 
+        marker.on("popupopen", async () => {
+
+            if (popupImageInitialized) return;
+
+            popupImageInitialized = true;
+
+            const source = city.image;
+
+            if (
+                typeof source !== "string" ||
+                !/^images\/(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_.-]+\.(jpg|jpeg|png|webp|avif|gif|bmp|tiff|tif)$/i.test(source) ||
+                source.includes("..")
+            ) {
+                image.hidden = true;
+                return;
+            }
+
+            if (typeof ExploreWorldImages !== "undefined") {
+
+                try {
+
+                    const applied =
+                        await ExploreWorldImages.applyImage(
+                            image,
+                            source,
+                            {
+                                sizes: "280px",
+                                dimensions: false
+                            }
+                        );
+
+                    if (applied) return;
+
+                } catch (error) {
+
+                    console.warn(
+                        "[ZUBASTIK IMAGES] Map image fallback.",
+                        error
+                    );
+                }
+            }
+
+            image.removeAttribute("srcset");
+            image.removeAttribute("sizes");
+
+            image.src = `../${source}`;
+        });
         const content = document.createElement("div");
         content.className = "explore-popup-content";
 
@@ -126,19 +188,27 @@ cities.forEach((city) => {
         title.className = "explore-popup-title";
         title.textContent = city.name;
 
+
         // EXPLORE CITY LINK
+
         const exploreLink = document.createElement("a");
         exploreLink.className = "explore-popup-button";
 
         exploreLink.href =
             `city.html?city=${encodeURIComponent(city.name)}`;
 
+
         // VISITED BUTTON
+
         const visitedButton = document.createElement("button");
+
+        visitedButton.type = "button";
+
         visitedButton.className =
             "explore-popup-button visited-popup-btn";
 
         function updateVisitedPopupButton() {
+
             visitedButton.textContent =
                 visitedCities.includes(city.name)
                     ? t("map.popupVisited")
@@ -147,10 +217,23 @@ cities.forEach((city) => {
 
         visitedButton.addEventListener("click", () => {
 
-            if (visitedCities.includes(city.name)) {
+            const wasVisited =
+                visitedCities.includes(city.name);
+
+            if (wasVisited) {
+
                 removeVisitedCity(city.name);
+
             } else {
+
                 addVisitedCity(city.name);
+            }
+
+            const isVisited =
+                visitedCities.includes(city.name);
+
+            if (wasVisited === isVisited) {
+                return;
             }
 
             updateVisitedPopupButton();
@@ -158,10 +241,22 @@ cities.forEach((city) => {
             marker.setIcon(
                 getCityMarkerIcon(city.name)
             );
+
+            if (
+                currentMapFilter === "visited" ||
+                currentMapFilter === "not-visited"
+            ) {
+                applyMapFilter(currentMapFilter);
+            }
         });
 
+
         // DREAM BUTTON
+
         const dreamButton = document.createElement("button");
+
+        dreamButton.type = "button";
+
         dreamButton.className =
             "explore-popup-button dream-popup-btn";
 
@@ -176,18 +271,33 @@ cities.forEach((city) => {
 
         dreamButton.addEventListener("click", () => {
 
-            if (dreamCities.includes(city.name)) {
+            const updatedDreamCities =
+                dreamCities.includes(city.name)
 
-                const index = dreamCities.indexOf(city.name);
-                dreamCities.splice(index, 1);
+                    ? dreamCities.filter(
+                        name => name !== city.name
+                    )
 
-            } else {
-                dreamCities.push(city.name);
+                    : [...dreamCities, city.name];
+
+            const saved = ExploreWorldStorage.writeJSON(
+                "exploreWorldDreamCities",
+                updatedDreamCities
+            );
+
+            if (!saved) {
+
+                console.warn(
+                    "[ExploreWorld Map] Unable to save dream destinations."
+                );
+
+                return;
             }
 
-            localStorage.setItem(
-                "exploreWorldDreamCities",
-                JSON.stringify(dreamCities)
+            dreamCities.splice(
+                0,
+                dreamCities.length,
+                ...updatedDreamCities
             );
 
             updateDreamPopupButton();
@@ -195,11 +305,57 @@ cities.forEach((city) => {
             marker.setIcon(
                 getCityMarkerIcon(city.name)
             );
+
+            if (currentMapFilter === "dream") {
+
+                applyMapFilter(currentMapFilter);
+            }
         });
 
+
         // UPDATE POPUP LANGUAGE
+
         function updatePopupLanguage() {
-            exploreLink.textContent = t("map.popupExploreCity");
+
+            const language =
+                ExploreWorldStorage.readLanguage();
+
+            // CITY NAME
+
+            const translatedCityName =
+                typeof cityTranslations !== "undefined"
+                    ? cityTranslations[city.name]?.[language]?.name
+                    ?? city.name
+                    : city.name;
+
+            title.textContent = translatedCityName;
+
+            image.alt = translatedCityName;
+
+
+            // COUNTRY NAME
+
+            const countryName =
+                city.country === "USA"
+                    ? "United States"
+                    : city.country;
+
+            const countryKey =
+                `countryName.${countryName}`;
+
+            const translatedCountry = t(countryKey);
+
+            country.textContent =
+                translatedCountry === countryKey
+                    ? countryName
+                    : translatedCountry;
+
+
+            // POPUP BUTTONS
+
+            exploreLink.textContent =
+                t("map.popupExploreCity");
+
             updateVisitedPopupButton();
             updateDreamPopupButton();
         }
@@ -211,7 +367,9 @@ cities.forEach((city) => {
             updatePopupLanguage
         );
 
+
         // BUILD POPUP
+
         content.appendChild(country);
         content.appendChild(title);
         content.appendChild(exploreLink);
@@ -227,7 +385,9 @@ cities.forEach((city) => {
             className: "explore-leaflet-popup"
         });
 
+
         // SAVE MARKER
+
         cityMarkers.push({
             cityName: city.name,
             marker: marker
@@ -240,40 +400,86 @@ cities.forEach((city) => {
 map.addLayer(markerCluster);
 
 
+// ==================================
 // MAP FILTERS
+// ==================================
+
 const mapFilterButtons =
     document.querySelectorAll(".map-filter-btn");
+
+const allowedMapFilters = [
+    "all",
+    "visited",
+    "not-visited",
+    "dream"
+];
+
+
+// ==================================
+// APPLY MAP FILTER
+// ==================================
+
+function applyMapFilter(selectedFilter) {
+
+    if (!allowedMapFilters.includes(selectedFilter)) {
+
+        selectedFilter = "all";
+    }
+
+    currentMapFilter = selectedFilter;
+
+    mapFilterButtons.forEach((button) => {
+
+        button.classList.toggle(
+            "active",
+            button.dataset.filter === selectedFilter
+        );
+    });
+
+    markerCluster.clearLayers();
+
+    cityMarkers.forEach((item) => {
+
+        const isVisited =
+            visitedCities.includes(item.cityName);
+
+        const isDream =
+            dreamCities.includes(item.cityName);
+
+        if (
+            selectedFilter === "all" ||
+            (selectedFilter === "visited" && isVisited) ||
+            (selectedFilter === "not-visited" && !isVisited) ||
+            (selectedFilter === "dream" && isDream)
+        ) {
+
+            markerCluster.addLayer(item.marker);
+        }
+    });
+}
+
+
+// ==================================
+// FILTER BUTTON EVENTS
+// ==================================
 
 mapFilterButtons.forEach((button) => {
 
     button.addEventListener("click", () => {
 
-        const selectedFilter = button.dataset.filter;
-
-        mapFilterButtons.forEach((btn) => {
-            btn.classList.remove("active");
-        });
-
-        button.classList.add("active");
-
-        markerCluster.clearLayers();
-
-        cityMarkers.forEach((item) => {
-
-            const isVisited =
-                visitedCities.includes(item.cityName);
-
-            const isDream =
-                dreamCities.includes(item.cityName);
-
-            if (
-                selectedFilter === "all" ||
-                (selectedFilter === "visited" && isVisited) ||
-                (selectedFilter === "not-visited" && !isVisited) ||
-                (selectedFilter === "dream" && isDream)
-            ) {
-                markerCluster.addLayer(item.marker);
-            }
-        });
+        applyMapFilter(button.dataset.filter);
     });
 });
+
+
+// ==================================
+// INITIAL MAP FILTER
+// ==================================
+
+const mapUrlParams =
+    new URLSearchParams(window.location.search);
+
+const initialMapFilter =
+    mapUrlParams.get("filter") || "all";
+
+applyMapFilter(initialMapFilter);

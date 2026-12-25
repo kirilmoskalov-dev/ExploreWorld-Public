@@ -26,6 +26,8 @@ const countryContinents = {
     "Austria": "Europe",
     "Belgium": "Europe",
     "Czech Republic": "Europe",
+    "Finland": "Europe",
+    "Slovenia": "Europe",
 
     "United States": "North America",
     "USA": "North America",
@@ -34,12 +36,14 @@ const countryContinents = {
 
     "Brazil": "South America",
     "Argentina": "South America",
+    "Chile": "South America",
 
     "Japan": "Asia",
     "South Korea": "Asia",
     "Singapore": "Asia",
     "China": "Asia",
     "Hong Kong": "Asia",
+    "Türkiye": "Asia",
 
     "South Africa": "Africa",
     "Egypt": "Africa",

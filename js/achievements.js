@@ -1,3 +1,10 @@
+"use strict";
+
+// ==================================
+// EXPLOREWORLD ACHIEVEMENTS
+// STORAGE SECURITY INTEGRATION
+// ==================================
+
 const achievements = [
     {
         id: "first-step",
@@ -121,69 +128,138 @@ const achievements = [
     }
 ];
 
-const achievementsStorageKey = "exploreWorldAchievements";
+// ==================================
+// STORAGE CONFIGURATION
+// ==================================
 
+const achievementsStorageKey =
+    "exploreWorldAchievements";
 
-// ================================
+const validAchievementIds = new Set(
+    achievements.map((achievement) => achievement.id)
+);
+
+// ==================================
 // TRANSLATION HELPERS
-// ================================
+// ==================================
+
+function getAchievementTranslation(key, fallback) {
+
+    const translated = t(key);
+
+    if (
+        typeof translated !== "string" ||
+        translated.trim() === "" ||
+        translated === key
+    ) {
+        return fallback;
+    }
+
+    return translated;
+}
 
 function getAchievementName(achievement) {
-    return t(`achievement.${achievement.id}.name`);
+
+    return getAchievementTranslation(
+        `achievement.${achievement.id}.name`,
+        achievement.name
+    );
 }
 
 function getAchievementDescription(achievement) {
-    return t(`achievement.${achievement.id}.description`);
+
+    return getAchievementTranslation(
+        `achievement.${achievement.id}.description`,
+        achievement.description
+    );
 }
 
+// ==================================
+// VISITED CITIES COUNT
+// ==================================
 
-// ================================
+function getAchievementVisitedCount() {
+
+    const savedCities = ExploreWorldStorage
+        .readStringArray("visitedCities");
+
+    const uniqueCities = new Set(savedCities);
+
+    if (typeof cities !== "undefined" && Array.isArray(cities)) {
+
+        const validCityNames = new Set(
+            cities.map((city) => city.name)
+        );
+
+        return [...uniqueCities].filter(
+            (name) => validCityNames.has(name)
+        ).length;
+    }
+
+    return [...uniqueCities].filter(
+        (name) => name.trim().length > 0
+    ).length;
+}
+
+// ==================================
 // COMPLETED GOALS COUNT
-// ================================
+// ==================================
 
 function getCompletedGoalsCount() {
 
-    try {
-        const goals = JSON.parse(
-            localStorage.getItem("exploreWorldTravelGoals") || "[]"
+    const goals = ExploreWorldStorage.readArray(
+        "exploreWorldTravelGoals"
+    );
+
+    return goals.filter((goal) => {
+
+        return (
+            goal !== null &&
+            typeof goal === "object" &&
+            !Array.isArray(goal) &&
+            typeof goal.goal === "string" &&
+            goal.goal.trim().length > 0 &&
+            goal.completed === true &&
+            (
+                goal.type === undefined ||
+                goal.type === "city" ||
+                goal.type === "custom"
+            )
         );
 
-        if (!Array.isArray(goals)) {
-            return 0;
-        }
-
-        return goals.filter((goal) => {
-            return goal.completed === true;
-        }).length;
-
-    } catch (error) {
-        console.error("Goals loading error:", error);
-        return 0;
-    }
+    }).length;
 }
 
-
-// ================================
+// ==================================
 // ACHIEVEMENT NOTIFICATION
-// ================================
+// ==================================
 
 function showAchievementNotification(achievement) {
 
     const notification = document.createElement("div");
-    notification.classList.add("achievement-notification");
+
+    notification.classList.add(
+        "achievement-notification"
+    );
+
+    notification.setAttribute("role", "status");
 
     const title = document.createElement("strong");
+
     const name = document.createElement("p");
 
     function updateNotificationLanguage() {
-        title.textContent = t("achievement.unlockedTitle");
-        name.textContent = getAchievementName(achievement);
+
+        title.textContent =
+            t("achievement.unlockedTitle");
+
+        name.textContent =
+            getAchievementName(achievement);
     }
 
     updateNotificationLanguage();
 
-    notification.appendChild(title);
-    notification.appendChild(name);
+    notification.append(title, name);
 
     document.body.appendChild(notification);
 
@@ -193,73 +269,106 @@ function showAchievementNotification(achievement) {
     );
 
     setTimeout(() => {
+
         document.removeEventListener(
             "exploreworld:languagechange",
             updateNotificationLanguage
         );
 
         notification.remove();
+
     }, 4500);
 }
 
+// ==================================
+// READ SAVED ACHIEVEMENTS
+// ==================================
 
-// ================================
-// UNLOCKED ACHIEVEMENTS
-// ================================
+function readUnlockedAchievementIds() {
 
-function getUnlockedAchievements() {
+    const savedIds = ExploreWorldStorage
+        .readStringArray(achievementsStorageKey);
 
-    let unlockedIds = [];
-
-    try {
-        const saved = JSON.parse(
-            localStorage.getItem(achievementsStorageKey) || "[]"
-        );
-
-        if (Array.isArray(saved)) {
-            unlockedIds = saved.filter(
-                (id) => typeof id === "string"
-            );
-        }
-
-    } catch (error) {
-        console.error("Achievements loading error:", error);
-    }
-
-    const visitedCount = getVisitedCount();
-    const completedGoals = getCompletedGoalsCount();
-
-    achievements.forEach((achievement) => {
-
-        const requirementMet =
-            achievement.requiredGoals !== undefined
-                ? completedGoals >= achievement.requiredGoals
-                : visitedCount >= achievement.requiredCities;
-
-        if (
-            requirementMet &&
-            !unlockedIds.includes(achievement.id)
-        ) {
-            unlockedIds.push(achievement.id);
-
-            showAchievementNotification(achievement);
-        }
-    });
-
-    localStorage.setItem(
-        achievementsStorageKey,
-        JSON.stringify(unlockedIds)
-    );
-
-    return achievements.filter((achievement) =>
-        unlockedIds.includes(achievement.id)
+    return new Set(
+        savedIds.filter(
+            (id) => validAchievementIds.has(id)
+        )
     );
 }
 
+// ==================================
+// UNLOCK ACHIEVEMENTS
+// ==================================
 
-// ================================
+function getUnlockedAchievements() {
+
+    const unlockedIds =
+        readUnlockedAchievementIds();
+
+    const visitedCount =
+        getAchievementVisitedCount();
+
+    const completedGoals =
+        getCompletedGoalsCount();
+
+    const newlyUnlocked = achievements.filter(
+        (achievement) => {
+
+            if (unlockedIds.has(achievement.id)) {
+                return false;
+            }
+
+            const requirementMet =
+                achievement.requiredGoals !== undefined
+                    ? completedGoals >= achievement.requiredGoals
+                    : visitedCount >= achievement.requiredCities;
+
+            return requirementMet;
+        }
+    );
+
+    // SAVE ONLY WHEN NEW ACHIEVEMENTS EXIST
+
+    if (newlyUnlocked.length > 0) {
+
+        const updatedIds = [
+            ...unlockedIds,
+            ...newlyUnlocked.map(
+                (achievement) => achievement.id
+            )
+        ];
+
+        const saved = ExploreWorldStorage.writeJSON(
+            achievementsStorageKey,
+            updatedIds
+        );
+
+        if (saved) {
+
+            newlyUnlocked.forEach((achievement) => {
+
+                unlockedIds.add(achievement.id);
+
+                showAchievementNotification(achievement);
+
+            });
+
+        } else {
+
+            console.warn(
+                "[ExploreWorld Achievements] Unable to save achievements."
+            );
+        }
+    }
+
+    return achievements.filter(
+        (achievement) => unlockedIds.has(achievement.id)
+    );
+}
+
+// ==================================
 // DISPLAY ACHIEVEMENTS
-// ================================
+// ==================================
 
 function displayAchievements() {
 
@@ -269,15 +378,29 @@ function displayAchievements() {
     const goalGrid =
         document.querySelector("#goalAchievementsGrid");
 
-    if (!cityGrid || !goalGrid) return;
+    if (!cityGrid || !goalGrid) {
+        return;
+    }
 
     cityGrid.replaceChildren();
+
     goalGrid.replaceChildren();
 
     const unlocked = getUnlockedAchievements();
 
-    const visitedCount = getVisitedCount();
-    const completedGoals = getCompletedGoalsCount();
+    const unlockedIds = new Set(
+        unlocked.map((achievement) => achievement.id)
+    );
+
+    const visitedCount =
+        getAchievementVisitedCount();
+
+    const completedGoals =
+        getCompletedGoalsCount();
+
+    // ==================================
+    // ACHIEVEMENT STATISTICS
+    // ==================================
 
     const counter =
         document.querySelector("#achievementsCounter");
@@ -286,44 +409,71 @@ function displayAchievements() {
         document.querySelector("#achievementsProgressFill");
 
     const unlockedCount = unlocked.length;
+
     const totalCount = achievements.length;
 
     if (counter) {
-        counter.textContent = `${unlockedCount} / ${totalCount}`;
+
+        counter.textContent =
+            `${unlockedCount} / ${totalCount}`;
     }
 
     if (progressFill) {
+
         const percentage = totalCount === 0
             ? 0
             : (unlockedCount / totalCount) * 100;
 
-        progressFill.style.width = `${percentage}%`;
+        progressFill.style.width =
+            `${percentage}%`;
     }
+
+    // ==================================
+    // CREATE ACHIEVEMENT CARDS
+    // ==================================
+
+    const cityFragment =
+        document.createDocumentFragment();
+
+    const goalFragment =
+        document.createDocumentFragment();
 
     achievements.forEach((achievement) => {
 
-        const isUnlocked = unlocked.some((item) => {
-            return item.id === achievement.id;
-        });
+        const isUnlocked =
+            unlockedIds.has(achievement.id);
 
         const card = document.createElement("article");
+
         card.classList.add("achievement-card");
 
         card.classList.add(
             isUnlocked ? "unlocked" : "locked"
         );
 
+        // TITLE
+
         const title = document.createElement("h3");
-        title.textContent = getAchievementName(achievement);
+
+        title.textContent =
+            getAchievementName(achievement);
+
+        // DESCRIPTION
 
         const description = document.createElement("p");
+
         description.textContent =
             getAchievementDescription(achievement);
 
+        // STATUS
+
         const status = document.createElement("span");
+
         status.textContent = isUnlocked
             ? t("achievement.statusUnlocked")
             : t("achievement.statusLocked");
+
+        // PROGRESS
 
         const progress = document.createElement("p");
 
@@ -338,7 +488,10 @@ function displayAchievements() {
             ? completedGoals
             : visitedCount;
 
-        const currentProgress = Math.min(current, required);
+        const currentProgress = Math.min(
+            current,
+            required
+        );
 
         const progressUnit = isGoalAchievement
             ? t("achievement.goalsUnit")
@@ -347,39 +500,56 @@ function displayAchievements() {
         progress.textContent =
             `${currentProgress} / ${required} ${progressUnit}`;
 
-        card.appendChild(title);
-        card.appendChild(description);
-        card.appendChild(progress);
-        card.appendChild(status);
+        // BUILD CARD
+
+        card.append(
+            title,
+            description,
+            progress,
+            status
+        );
 
         if (isGoalAchievement) {
-            goalGrid.appendChild(card);
+
+            goalFragment.appendChild(card);
+
         } else {
-            cityGrid.appendChild(card);
+
+            cityFragment.appendChild(card);
+
         }
     });
+
+    cityGrid.appendChild(cityFragment);
+
+    goalGrid.appendChild(goalFragment);
 }
 
-
-// ================================
+// ==================================
 // LANGUAGE CHANGE
-// ================================
+// ==================================
 
 document.addEventListener(
     "exploreworld:languagechange",
     displayAchievements
 );
 
-
-// ================================
-// INITIAL DISPLAY
-// ================================
+// ==================================
+// INITIALIZATION
+// ==================================
 
 if (typeof t === "function") {
+
     displayAchievements();
+
 } else {
+
     document.addEventListener(
         "DOMContentLoaded",
-        displayAchievements
+        displayAchievements,
+        { once: true }
     );
 }
+
+// EXPLOREWORLD PUBLIC BETA 1.1
+// NEVER GIVE UP!

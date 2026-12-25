@@ -61,7 +61,11 @@ if (featureSuggestionForm) {
         const gmailLink =
             `https://mail.google.com/mail/?${gmailParams.toString()}`;
 
-        window.open(gmailLink, "_blank", "noopener");
+        window.open(
+            gmailLink,
+            "_blank",
+            "noopener,noreferrer"
+        );
 
     });
 
@@ -125,8 +129,11 @@ if (bugReportForm) {
         const gmailLink =
             `https://mail.google.com/mail/?${gmailParams.toString()}`;
 
-        window.open(gmailLink, "_blank", "noopener");
-
+        window.open(
+            gmailLink,
+            "_blank",
+            "noopener,noreferrer"
+        );
     });
 
 }

@@ -1,4 +1,9 @@
+"use strict";
+
+// ========================================
 // PROTOCOL ZERO — CITY INVESTIGATION
+// STORAGE SECURITY INTEGRATION
+// ========================================
 
 (() => {
 
@@ -17,17 +22,24 @@
         return;
     }
 
+
+    // ========================================
     // VERIFY TEMPORARY ACCESS
+    // ========================================
 
-    const activeCity = sessionStorage.getItem(
-        "pzActiveCity"
-    );
+    const activeCity =
+        ExploreWorldStorage.readSession(
+            "pzActiveCity"
+        );
 
-    const protocolMode = params.get("protocol");
+    const protocolMode =
+        params.get("protocol");
 
     if (protocolMode !== "zero") {
 
-        sessionStorage.removeItem("pzActiveCity");
+        ExploreWorldStorage.removeSession(
+            "pzActiveCity"
+        );
 
         return;
     }
@@ -36,41 +48,50 @@
         return;
     }
 
+
+    // ========================================
     // CHECK PROTOCOL ZERO PROGRESS
+    // ========================================
 
-    let savedProgress;
+    const savedProgress =
+        loadProtocolProgress();
 
-    try {
-        savedProgress = JSON.parse(
-            localStorage.getItem("protocolZeroProgress")
-        );
-    } catch (error) {
+    if (savedProgress.error703 !== true) {
         return;
     }
 
-    if (!savedProgress || savedProgress.error703 !== true) {
-        return;
-    }
 
+    // ========================================
     // CLASSIFIED CITY FILES
+    // ========================================
 
     const anomalyData = {
 
         "Rotterdam": {
+
             code: "NL-001",
+
             title: "THE ORIGIN",
+
             message: "Every signal has a beginning.",
+
             progressKey: "rotterdamCompleted",
 
             encryptedMessage: "RULJLQ",
+
             hint: "Shift each letter 3 positions backwards.",
+
             answer: "ORIGIN"
         },
 
         "New York City": {
+
             code: "US-002",
+
             title: "THE FUTURE",
+
             message: "The future is closer than you think.",
+
             progressKey: "newYorkCompleted",
 
             encryptedMessage: `const origin = "Rotterdam";
@@ -81,19 +102,23 @@ const future = ["D", "R", "E", "A", "M"];
 console.log(future.join(""));`,
 
             hint: "Enter the output to restore the transmission.",
+
             answer: "DREAM"
         }
-
     };
 
-    const currentAnomaly = anomalyData[selectedCity];
+    const currentAnomaly =
+        anomalyData[selectedCity];
 
     console.log(
         "[PZ-CITY] Anomaly detected:",
         selectedCity
     );
 
+
+    // ========================================
     // CLASSIFIED PERSONNEL — FILE 007
+    // ========================================
 
     function revealZubastik(container) {
 
@@ -105,55 +130,134 @@ console.log(future.join(""));`,
             return;
         }
 
-        const personnel = document.createElement("section");
+        const personnel =
+            document.createElement("section");
 
         personnel.classList.add("pz-personnel");
 
-        personnel.innerHTML = `
-            <p>CLASSIFIED PERSONNEL RECORD</p>
+        function createTextElement(
+            tag,
+            text,
+            className
+        ) {
 
-            <img
-                src="../protocol-zero/assets/zubastik.jpg"
-                alt="Zubastik — Senior Software Developer"
-                loading="lazy"
-            >
+            const element =
+                document.createElement(tag);
 
-            <h2>ZUBASTIK</h2>
+            element.textContent = text;
 
-            <p>Position: Senior Software Developer</p>
-            <p>Location: Manhattan, New York</p>
-            <p>Experience: 87 years</p>
-            <p>Favorite language: TypeScript</p>
-            <p>Weakness: while loops</p>
-            <p>Salary: Unlimited fish</p>
-            <p>Access level: PROTOCOL ZERO</p>
+            if (className) {
+                element.className = className;
+            }
 
+            return element;
+        }
 
-            <div class="pz-personnel-motto">
+        const image =
+            document.createElement("img");
 
-            <p>PERSONAL MOTTO</p>
+        image.src =
+            "../protocol-zero/assets/zubastik.jpg";
 
-            <h2>NEVER GIVE UP!</h2>
+        image.alt =
+            "Zubastik — Senior Software Developer";
 
-            <p class="pz-personnel-quote">
-               Every Senior Developer was once a beginner.
-               Keep learning, keep coding, and never give up.
-            </p>
+        image.loading = "lazy";
 
-            <p class="pz-personnel-author">
-               — Zubastik, Senior Software Developer
-            </p>
+        personnel.append(
 
-           </div>
+            createTextElement(
+                "p",
+                "CLASSIFIED PERSONNEL RECORD"
+            ),
 
-     <h3>CONFIDENTIAL — FILE 007</h3>          
-`;
+            image,
+
+            createTextElement("h2", "ZUBASTIK"),
+
+            createTextElement(
+                "p",
+                "Position: Senior Software Developer"
+            ),
+
+            createTextElement(
+                "p",
+                "Location: Manhattan, New York"
+            ),
+
+            createTextElement(
+                "p",
+                "Experience: 87 years"
+            ),
+
+            createTextElement(
+                "p",
+                "Favorite language: TypeScript"
+            ),
+
+            createTextElement(
+                "p",
+                "Weakness: while loops"
+            ),
+
+            createTextElement(
+                "p",
+                "Salary: Unlimited fish"
+            ),
+
+            createTextElement(
+                "p",
+                "Access level: PROTOCOL ZERO"
+            )
+        );
+
+        const motto =
+            document.createElement("div");
+
+        motto.className = "pz-personnel-motto";
+
+        motto.append(
+
+            createTextElement(
+                "p",
+                "PERSONAL MOTTO"
+            ),
+
+            createTextElement(
+                "h2",
+                "NEVER GIVE UP!"
+            ),
+
+            createTextElement(
+                "p",
+                "Every Senior Developer was once a beginner. Keep learning, keep coding, and never give up.",
+                "pz-personnel-quote"
+            ),
+
+            createTextElement(
+                "p",
+                "— Zubastik, Senior Software Developer",
+                "pz-personnel-author"
+            )
+        );
+
+        personnel.append(
+
+            motto,
+
+            createTextElement(
+                "h3",
+                "CONFIDENTIAL — FILE 007"
+            )
+        );
 
         container.appendChild(personnel);
-
     }
 
+
+    // ========================================
     // CLASSIFIED PERSONNEL — ACCESS BUTTON
+    // ========================================
 
     function unlockPersonnelFile(container) {
 
@@ -165,11 +269,14 @@ console.log(future.join(""));`,
             return;
         }
 
-        const personnelBtn = document.createElement("button");
+        const personnelBtn =
+            document.createElement("button");
 
         personnelBtn.type = "button";
 
-        personnelBtn.classList.add("pz-personnel-btn");
+        personnelBtn.classList.add(
+            "pz-personnel-btn"
+        );
 
         personnelBtn.textContent =
             "UNLOCK PERSONNEL FILE 007";
@@ -188,71 +295,122 @@ console.log(future.join(""));`,
             console.log(
                 "[PZ-007] Personnel file unlocked."
             );
-
         });
-
     }
 
+
+    // ========================================
     // CREATE CITY ANOMALY
+    // ========================================
 
-    const cityContent = document.querySelector(".city-content");
+    const cityContent =
+        document.querySelector(".city-content");
 
-    if (!cityContent) {
+    if (
+        !cityContent ||
+        cityContent.querySelector(".pz-city-anomaly")
+    ) {
         return;
     }
 
-    const anomalySection = document.createElement("section");
+    const anomalySection =
+        document.createElement("section");
 
-    anomalySection.classList.add("pz-city-anomaly");
+    anomalySection.classList.add(
+        "pz-city-anomaly"
+    );
 
-    anomalySection.innerHTML = `
-        <p class="pz-anomaly-code">
-            CLASSIFIED — ${currentAnomaly.code}
-        </p>
+    const anomalyCode =
+        document.createElement("p");
 
-        <h2>${currentAnomaly.title}</h2>
+    anomalyCode.className =
+        "pz-anomaly-code";
 
-        <p>${currentAnomaly.message}</p>
+    anomalyCode.textContent =
+        `CLASSIFIED — ${currentAnomaly.code}`;
 
-        <button id="pz-investigate-btn" type="button">
-            INVESTIGATE SIGNAL
-        </button>
-    `;
+    const anomalyTitle =
+        document.createElement("h2");
 
-    cityContent.appendChild(anomalySection);
+    anomalyTitle.textContent =
+        currentAnomaly.title;
 
+    const anomalyMessage =
+        document.createElement("p");
+
+    anomalyMessage.textContent =
+        currentAnomaly.message;
+
+    const investigateBtn =
+        document.createElement("button");
+
+    investigateBtn.id =
+        "pz-investigate-btn";
+
+    investigateBtn.type = "button";
+
+    investigateBtn.textContent =
+        "INVESTIGATE SIGNAL";
+
+    anomalySection.append(
+
+        anomalyCode,
+
+        anomalyTitle,
+
+        anomalyMessage,
+
+        investigateBtn
+    );
+
+    cityContent.appendChild(
+        anomalySection
+    );
+
+
+    // ========================================
     // RETURN TO PROTOCOL ZERO
+    // ========================================
 
-    const returnLink = document.createElement("a");
+    const returnLink =
+        document.createElement("a");
 
-    returnLink.classList.add("pz-return-link");
+    returnLink.classList.add(
+        "pz-return-link"
+    );
 
-    returnLink.href = "../protocol-zero/index.html";
+    returnLink.href =
+        "../protocol-zero/index.html";
 
-    returnLink.textContent = "RETURN TO PROTOCOL ZERO";
+    returnLink.textContent =
+        "RETURN TO PROTOCOL ZERO";
 
     anomalySection.appendChild(returnLink);
 
     returnLink.addEventListener("click", () => {
 
-        sessionStorage.removeItem("pzActiveCity");
+        ExploreWorldStorage.removeSession(
+            "pzActiveCity"
+        );
 
     });
 
-    const investigateBtn = anomalySection.querySelector(
-        "#pz-investigate-btn"
-    );
 
+    // ========================================
     // RESTORE FRAGMENT PROGRESS
+    // ========================================
 
-    if (savedProgress[currentAnomaly.progressKey] === true) {
+    if (
+        savedProgress[currentAnomaly.progressKey] === true
+    ) {
 
         investigateBtn.disabled = true;
 
         investigateBtn.textContent =
             "FRAGMENT RECOVERED";
 
-        const completedMessage = document.createElement("p");
+        const completedMessage =
+            document.createElement("p");
 
         completedMessage.classList.add(
             "pz-completed-message"
@@ -261,7 +419,9 @@ console.log(future.join(""));`,
         completedMessage.textContent =
             `FRAGMENT ${currentAnomaly.code} ALREADY RECOVERED`;
 
-        anomalySection.appendChild(completedMessage);
+        anomalySection.appendChild(
+            completedMessage
+        );
 
         unlockPersonnelFile(anomalySection);
 
@@ -269,10 +429,12 @@ console.log(future.join(""));`,
             "[PZ-MEMORY] Fragment restored:",
             currentAnomaly.code
         );
-
     }
 
+
+    // ========================================
     // START INVESTIGATION
+    // ========================================
 
     investigateBtn.addEventListener("click", () => {
 
@@ -282,91 +444,152 @@ console.log(future.join(""));`,
 
         investigateBtn.disabled = true;
 
-        const puzzleSection = document.createElement("div");
+        const puzzleSection =
+            document.createElement("div");
 
         puzzleSection.classList.add("pz-puzzle");
 
         if (selectedCity === "New York City") {
 
-            puzzleSection.classList.add("pz-code-puzzle");
-
+            puzzleSection.classList.add(
+                "pz-code-puzzle"
+            );
         }
 
-        puzzleSection.innerHTML = `
-            <h3>
-                ${selectedCity === "New York City"
+        const puzzleTitle =
+            document.createElement("h3");
+
+        puzzleTitle.textContent =
+            selectedCity === "New York City"
+
                 ? "SOURCE CODE TRANSMISSION"
-                : "ENCRYPTED TRANSMISSION"}
-            </h3>
 
-            <p class="pz-encrypted-message">${currentAnomaly.encryptedMessage}</p>
+                : "ENCRYPTED TRANSMISSION";
 
-            <p class="pz-puzzle-hint">
-                ${currentAnomaly.hint}
-            </p>
+        const encryptedMessage =
+            document.createElement("p");
 
-            <input
-                id="pz-answer"
-                type="text"
-                placeholder="Enter decrypted message..."
-            >
+        encryptedMessage.className =
+            "pz-encrypted-message";
 
-            <button id="pz-decrypt-btn" type="button">
-                ${selectedCity === "New York City"
+        encryptedMessage.textContent =
+            currentAnomaly.encryptedMessage;
+
+        const puzzleHint =
+            document.createElement("p");
+
+        puzzleHint.className =
+            "pz-puzzle-hint";
+
+        puzzleHint.textContent =
+            currentAnomaly.hint;
+
+        const answerInput =
+            document.createElement("input");
+
+        answerInput.id = "pz-answer";
+
+        answerInput.type = "text";
+
+        answerInput.placeholder =
+            "Enter decrypted message...";
+
+        const decryptBtn =
+            document.createElement("button");
+
+        decryptBtn.id = "pz-decrypt-btn";
+
+        decryptBtn.type = "button";
+
+        decryptBtn.textContent =
+            selectedCity === "New York City"
+
                 ? "RESTORE TRANSMISSION"
-                : "DECRYPT SIGNAL"}
-            </button>
 
-            <p id="pz-puzzle-status" aria-live="polite"></p>
-        `;
+                : "DECRYPT SIGNAL";
 
-        anomalySection.appendChild(puzzleSection);
+        const puzzleStatus =
+            document.createElement("p");
 
-        const answerInput = puzzleSection.querySelector(
-            "#pz-answer"
+        puzzleStatus.id =
+            "pz-puzzle-status";
+
+        puzzleStatus.setAttribute(
+            "aria-live",
+            "polite"
         );
 
-        const decryptBtn = puzzleSection.querySelector(
-            "#pz-decrypt-btn"
+        puzzleSection.append(
+
+            puzzleTitle,
+
+            encryptedMessage,
+
+            puzzleHint,
+
+            answerInput,
+
+            decryptBtn,
+
+            puzzleStatus
         );
 
-        const puzzleStatus = puzzleSection.querySelector(
-            "#pz-puzzle-status"
+        anomalySection.appendChild(
+            puzzleSection
         );
 
+
+        // ========================================
         // VERIFY ANSWER
+        // ========================================
 
         decryptBtn.addEventListener("click", () => {
 
-            const userAnswer = answerInput.value
-                .trim()
-                .toUpperCase();
+            const userAnswer =
+                answerInput.value
+                    .trim()
+                    .toUpperCase();
 
             puzzleStatus.classList.remove(
+
                 "pz-success",
+
                 "pz-error"
             );
 
             if (userAnswer === currentAnomaly.answer) {
 
-                savedProgress[currentAnomaly.progressKey] = true;
+                const saved =
+                    updateProtocolProgress(
+                        currentAnomaly.progressKey
+                    );
 
-                localStorage.setItem(
-                    "protocolZeroProgress",
-                    JSON.stringify(savedProgress)
-                );
+                if (!saved) {
+
+                    puzzleStatus.textContent =
+                        "MEMORY ERROR — PLEASE TRY AGAIN";
+
+                    puzzleStatus.classList.add(
+                        "pz-error"
+                    );
+
+                    return;
+                }
 
                 puzzleStatus.textContent =
                     `FRAGMENT ${currentAnomaly.code} RECOVERED`;
 
-                puzzleStatus.classList.add("pz-success");
+                puzzleStatus.classList.add(
+                    "pz-success"
+                );
 
                 answerInput.disabled = true;
+
                 decryptBtn.disabled = true;
 
-                // UNLOCK OPTIONAL PERSONNEL FILE
-
-                unlockPersonnelFile(anomalySection);
+                unlockPersonnelFile(
+                    anomalySection
+                );
 
                 console.log(
                     "[PZ-CITY] Fragment recovered:",
@@ -378,28 +601,29 @@ console.log(future.join(""));`,
                 puzzleStatus.textContent =
                     "ACCESS DENIED — TRY AGAIN";
 
-                puzzleStatus.classList.add("pz-error");
-
+                puzzleStatus.classList.add(
+                    "pz-error"
+                );
             }
-
         });
-
     });
 
+
+    // ========================================
     // AUTOMATIC ANOMALY CLEANUP
+    // ========================================
 
     window.addEventListener("pageshow", () => {
 
-        const activeCity = sessionStorage.getItem(
-            "pzActiveCity"
-        );
+        const activeCity =
+            ExploreWorldStorage.readSession(
+                "pzActiveCity"
+            );
 
         if (activeCity !== selectedCity) {
 
             anomalySection.remove();
-
         }
-
     });
 
 })();

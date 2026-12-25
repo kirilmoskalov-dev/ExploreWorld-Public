@@ -1,124 +1,198 @@
-const destinations = document.querySelector(".destinations");
-const exploreButton = document.querySelector("#exploreButton");
-const searchInput = document.querySelector("#searchInput");
-const countryFilter = document.querySelector("#countryFilter");
-const homeLink = document.querySelector("#homeLink");
-const favoritesLink = document.querySelector("#favoritesLink");
-const loadMoreButton = document.querySelector("#loadMoreButton");
-
-let showFavoritesOnly = false;
-let visibleCount = 24;
-
-const CITIES_PER_PAGE = 24;
-
-
-// ================================
-// COUNTRY FILTER
-// ================================
-
-const countries = cities.map((city) => {
-    if (city.country === "United States") {
-        return "USA";
-    }
-
-    return city.country;
-});
-
-const uniqueCountries = [...new Set(countries)];
-uniqueCountries.sort();
-
-const countryOptions = [];
-
-uniqueCountries.forEach((country) => {
-    const option = document.createElement("option");
-
-    option.value = country;
-    option.textContent = country;
-
-    countryFilter.appendChild(option);
-
-    countryOptions.push({
-        option: option,
-        country: country
-    });
-});
-
-countryFilter.addEventListener("change", () => {
-    visibleCount = CITIES_PER_PAGE;
-    filterCities();
-});
-
-
-// ================================
-// EXPLORE BUTTONS
-// ================================
-
-const exploreButtons = document.querySelectorAll(".Explore");
-
-exploreButtons.forEach((button) => {
-    button.addEventListener("click", () => {
-        window.location.href = "pages/city.html";
-    });
-});
-
-
-// ================================
-// CITY DATA
-// ================================
-
-const firstcity = cities[0];
-
-if (firstcity) {
-    const cityName = firstcity.name;
-}
-
-const secondcity = cities[1];
+// ============================================
+// EXPLOREWORLD — CITY RENDERING ENGINE
+// Version 2.1 — Responsive Images
+// ============================================
 
 const destinationsGrid =
     document.querySelector(".destinations-grid");
 
-const usaCities = cities.filter((city) => {
-    return city.country === "USA" ||
-        city.country === "United States";
-});
+const searchInput =
+    document.querySelector("#searchInput");
+
+const countryFilter =
+    document.querySelector("#countryFilter");
+
+const loadMoreButton =
+    document.querySelector("#loadMoreButton");
+
+const noResults =
+    document.querySelector("#noResults");
+
+const surpriseButton =
+    document.querySelector("#surpriseButton");
+
+const CITIES_PER_PAGE = 24;
+
+let visibleCount = CITIES_PER_PAGE;
+
+let showFavoritesOnly =
+    window.location.hash === "#favorites";
 
 
-// ================================
-// FAVORITES STORAGE
-// ================================
+// ============================================
+// 01 — STORAGE
+// ============================================
 
-let favorites = [];
+let favorites =
+    ExploreWorldStorage.readStringArray("favorites");
 
-try {
-    const savedFavorites = JSON.parse(
-        localStorage.getItem("favorites") || "[]"
-    );
 
-    if (Array.isArray(savedFavorites)) {
-        favorites = savedFavorites.filter((name) => {
-            return typeof name === "string";
-        });
+// ============================================
+// 02 — RENDERING STATE
+// ============================================
+
+let matchingCities = [];
+
+const renderedCards = new Map();
+
+const countryOptions = [];
+
+const cityIndex = new Map(
+    cities.map(city => [city.name, city])
+);
+
+
+// ============================================
+// RESPONSIVE CITY CARD IMAGES
+// ============================================
+
+const HOME_CARD_IMAGE_SIZES = [
+    "auto",
+    "(max-width: 650px) calc(100vw - 60px)",
+    "(max-width: 800px) 50vw",
+    "(max-width: 1100px) 33vw",
+    "(max-width: 1440px) 25vw",
+    "360px"
+].join(", ");
+
+const homeImageCatalogReady =
+    typeof ExploreWorldImages !== "undefined"
+        ? Promise.resolve()
+            .then(() => ExploreWorldImages.loadCatalog())
+            .catch(error => {
+                console.warn(
+                    "[ExploreWorld Images] Catalog unavailable.",
+                    error
+                );
+                return false;
+            })
+        : Promise.resolve(false);
+
+
+function setHomeOriginalImage(image, source) {
+
+    try {
+
+        if (
+            typeof source !== "string" ||
+            !source.startsWith("images/")
+        ) {
+            return;
+        }
+
+        const imageRoot = new URL(
+            "images/",
+            document.baseURI
+        );
+
+        const original = new URL(
+            source,
+            document.baseURI
+        );
+
+        if (
+            original.origin !== imageRoot.origin ||
+            !original.pathname.startsWith(imageRoot.pathname)
+        ) {
+            return;
+        }
+
+        image.removeAttribute("srcset");
+        image.removeAttribute("sizes");
+
+        image.src = original.href;
+
+    } catch (error) {
+
+        console.warn(
+            "[ExploreWorld Images] Invalid original path.",
+            error
+        );
     }
-
-} catch (error) {
-    console.error("Failed to load favorites:", error);
 }
 
 
-// ================================
-// CITY CARD LANGUAGE UPDATERS
-// ================================
+async function loadHomeCardImage(image, city, card) {
 
-const cityCardLanguageUpdaters = [];
+    const ready = await homeImageCatalogReady;
 
-function getTranslatedCityField(city, field) {
-    const language = localStorage.getItem("exploreWorldLanguage") || "en";
-
-    if (language === "en") {
-        return city[field];
+    if (renderedCards.get(city.name)?.card !== card) {
+        return;
     }
 
-    if (typeof cityTranslations === "undefined") {
+    if (ready) {
+
+        try {
+
+            const applied =
+                await ExploreWorldImages.applyImage(
+                    image,
+                    city.image,
+                    {
+                        sizes: HOME_CARD_IMAGE_SIZES,
+                        dimensions: true
+                    }
+                );
+
+            if (applied) {
+                return;
+            }
+
+        } catch (error) {
+
+            console.warn(
+                "[ExploreWorld Images] Card image fallback.",
+                error
+            );
+        }
+    }
+
+    if (renderedCards.get(city.name)?.card === card) {
+
+        setHomeOriginalImage(
+            image,
+            city.image
+        );
+    }
+}
+
+
+// ============================================
+// 03 — COUNTRY NORMALIZATION
+// ============================================
+
+function normalizeCountry(country) {
+
+    return country === "United States"
+        ? "USA"
+        : country;
+}
+
+
+// ============================================
+// 04 — TRANSLATION ENGINE
+// ============================================
+
+function getTranslatedCityField(
+    city,
+    field,
+    language = ExploreWorldStorage.readLanguage()
+) {
+
+    if (
+        language === "en" ||
+        typeof cityTranslations === "undefined"
+    ) {
         return city[field];
     }
 
@@ -127,320 +201,803 @@ function getTranslatedCityField(city, field) {
 }
 
 
-// ================================
-// CREATE CITY CARDS
-// ================================
+// ============================================
+// 05 — SEARCH INDEX
+// ============================================
 
-cities.forEach((city) => {
+function normalizeSearchText(value) {
 
-    const card = document.createElement("article");
-    card.classList.add("destinations-card");
+    return String(value ?? "")
+        .toLowerCase()
+        .trim();
+}
 
-    // CITY TITLE
-    const cityTitle = document.createElement("h3");
-    cityTitle.textContent = city.name;
 
-    // COUNTRY
-    const cityCountry = document.createElement("p");
-    cityCountry.textContent = city.country;
+const citySearchIndex = cities.map(city => {
 
-    // EXPLORE BUTTON
-    const cityExploreButton = document.createElement("button");
+    const translations =
+        typeof cityTranslations !== "undefined"
+            ? cityTranslations[city.name]
+            : null;
 
-    cityExploreButton.dataset.city = city.name;
+    const searchTexts = [
+        city.name,
+        city.country,
 
-    cityExploreButton.addEventListener("click", () => {
-        const selectedCity = city.name;
+        ...["nl", "uk", "ru"].flatMap(language => [
+            translations?.[language]?.name,
+            translations?.[language]?.country
+        ])
+    ];
 
-        window.location.href =
-            `pages/city.html?city=${encodeURIComponent(selectedCity)}`;
-    });
+    if (normalizeCountry(city.country) === "USA") {
 
-    // CITY IMAGE
-    const cityImage = document.createElement("img");
-    cityImage.src = city.image;
-    cityImage.alt = city.name;
-    cityImage.loading = "lazy";
-
-    // FAVORITE HEART
-    const favoriteButton = document.createElement("button");
-    favoriteButton.classList.add("favorite-btn");
-
-    // SAVE BUTTON
-    const saveButton = document.createElement("button");
-    saveButton.classList.add("save-btn");
-
-    // VISITED BUTTON
-    const visitedButton = document.createElement("button");
-    visitedButton.classList.add("visited-btn");
-
-    function updateVisitedButton() {
-        visitedButton.textContent =
-            visitedCities.includes(city.name)
-                ? t("home.visited")
-                : t("home.markVisited");
-    }
-
-    visitedButton.addEventListener("click", () => {
-
-        if (visitedCities.includes(city.name)) {
-            removeVisitedCity(city.name);
-        } else {
-            addVisitedCity(city.name);
-        }
-
-        updateVisitedButton();
-        updateVisitedCount();
-
-        if (typeof getUnlockedAchievements === "function") {
-            getUnlockedAchievements();
-        }
-    });
-
-    // UPDATE FAVORITE BUTTONS
-    function updateFavoriteButtons() {
-
-        if (favorites.includes(city.name)) {
-            favoriteButton.textContent = "♥";
-            saveButton.textContent = t("home.saved");
-            saveButton.classList.add("saved");
-        } else {
-            favoriteButton.textContent = "♡";
-            saveButton.textContent = t("home.save");
-            saveButton.classList.remove("saved");
-        }
-
-        favoriteButton.setAttribute(
-            "aria-label",
-            favorites.includes(city.name)
-                ? t("home.removeFavorite")
-                : t("home.addFavorite")
+        searchTexts.push(
+            "USA",
+            "United States"
         );
     }
 
-    // ADD OR REMOVE FAVORITE
-    function toggleFavorite() {
+    return {
+        city: city,
 
-        if (favorites.includes(city.name)) {
-            const index = favorites.indexOf(city.name);
-            favorites.splice(index, 1);
-        } else {
-            favorites.push(city.name);
-        }
+        country: normalizeCountry(city.country),
 
-        localStorage.setItem(
-            "favorites",
-            JSON.stringify(favorites)
-        );
-
-        updateFavoriteButtons();
-        filterCities();
-    }
-
-    favoriteButton.addEventListener("click", toggleFavorite);
-    saveButton.addEventListener("click", toggleFavorite);
-
-    // LANGUAGE UPDATE
-    function updateCardLanguage() {
-        cityTitle.textContent = getTranslatedCityField(city, "name");
-        cityCountry.textContent = getTranslatedCityField(city, "country");
-
-        cityExploreButton.textContent = t("home.explore");
-        updateFavoriteButtons();
-        updateVisitedButton();
-    }
-
-    cityCardLanguageUpdaters.push(updateCardLanguage);
-
-    updateCardLanguage();
-
-    // BUILD CARD
-    card.appendChild(cityImage);
-    card.appendChild(favoriteButton);
-    card.appendChild(cityTitle);
-    card.appendChild(cityCountry);
-    card.appendChild(cityExploreButton);
-    card.appendChild(saveButton);
-    card.appendChild(visitedButton);
-
-    destinationsGrid.appendChild(card);
+        searchText: searchTexts
+            .filter(Boolean)
+            .map(normalizeSearchText)
+            .join(" ")
+    };
 });
 
 
-// ================================
-// SEARCH + COUNTRY + FAVORITES
-// ================================
+// ============================================
+// 06 — COUNTRY FILTER
+// ============================================
 
-const noResults = document.querySelector("#noResults");
+function initializeCountryFilter() {
+
+    if (!countryFilter) {
+        return;
+    }
+
+    const uniqueCountries = [
+        ...new Set(
+            cities.map(city =>
+                normalizeCountry(city.country)
+            )
+        )
+    ].sort();
+
+    const fragment =
+        document.createDocumentFragment();
+
+    uniqueCountries.forEach(country => {
+
+        const option =
+            document.createElement("option");
+
+        option.value = country;
+        option.textContent = country;
+
+        fragment.appendChild(option);
+
+        countryOptions.push({
+            option: option,
+            country: country
+        });
+    });
+
+    countryFilter.appendChild(fragment);
+}
+
+
+// ============================================
+// 07 — UPDATE FAVORITE BUTTONS
+// ============================================
+
+function updateFavoriteButtons(cityName) {
+
+    const elements = renderedCards.get(cityName);
+
+    if (!elements) {
+        return;
+    }
+
+    const isFavorite = favorites.includes(cityName);
+
+    elements.favoriteButton.textContent =
+        isFavorite ? "♥" : "♡";
+
+    elements.saveButton.textContent =
+        isFavorite
+            ? t("home.saved")
+            : t("home.save");
+
+    elements.saveButton.classList.toggle(
+        "saved",
+        isFavorite
+    );
+
+    elements.favoriteButton.setAttribute(
+        "aria-label",
+        isFavorite
+            ? t("home.removeFavorite")
+            : t("home.addFavorite")
+    );
+
+    elements.favoriteButton.setAttribute(
+        "aria-pressed",
+        String(isFavorite)
+    );
+
+    elements.saveButton.setAttribute(
+        "aria-pressed",
+        String(isFavorite)
+    );
+}
+
+
+// ============================================
+// 08 — UPDATE VISITED BUTTON
+// ============================================
+
+function updateVisitedButton(cityName) {
+
+    const elements = renderedCards.get(cityName);
+
+    if (!elements) {
+        return;
+    }
+
+    const isVisited =
+        visitedCities.includes(cityName);
+
+    elements.visitedButton.textContent =
+        isVisited
+            ? t("home.visited")
+            : t("home.markVisited");
+
+    elements.visitedButton.setAttribute(
+        "aria-pressed",
+        String(isVisited)
+    );
+}
+
+
+// ============================================
+// 09 — UPDATE CARD LANGUAGE
+// ============================================
+
+function updateCardLanguage(cityName, language) {
+
+    const elements = renderedCards.get(cityName);
+
+    const city = cityIndex.get(cityName);
+
+    if (!elements || !city) {
+        return;
+    }
+
+    elements.cityTitle.textContent =
+        getTranslatedCityField(
+            city,
+            "name",
+            language
+        );
+
+    elements.cityCountry.textContent =
+        getTranslatedCityField(
+            city,
+            "country",
+            language
+        );
+
+    elements.cityImage.alt =
+        elements.cityTitle.textContent;
+
+    elements.cityExploreButton.textContent =
+        t("home.explore");
+
+    updateFavoriteButtons(cityName);
+
+    updateVisitedButton(cityName);
+}
+
+
+// ============================================
+// 10 — CREATE CITY CARD
+// ============================================
+
+function createCityCard(city, language) {
+
+    const card =
+        document.createElement("article");
+
+    card.className = "destinations-card";
+
+    card.dataset.city = city.name;
+
+
+    // CITY IMAGE
+
+    const cityImage =
+        document.createElement("img");
+
+    cityImage.loading = "lazy";
+    cityImage.decoding = "async";
+    cityImage.alt = city.name;
+
+
+    // FAVORITE BUTTON
+
+    const favoriteButton =
+        document.createElement("button");
+
+    favoriteButton.type = "button";
+    favoriteButton.className = "favorite-btn";
+    favoriteButton.dataset.action = "favorite";
+
+
+    // CITY TITLE
+
+    const cityTitle =
+        document.createElement("h3");
+
+
+    // COUNTRY
+
+    const cityCountry =
+        document.createElement("p");
+
+
+    // EXPLORE BUTTON
+
+    const cityExploreButton =
+        document.createElement("button");
+
+    cityExploreButton.type = "button";
+    cityExploreButton.dataset.action = "explore";
+    cityExploreButton.dataset.city = city.name;
+
+
+    // SAVE BUTTON
+
+    const saveButton =
+        document.createElement("button");
+
+    saveButton.type = "button";
+    saveButton.className = "save-btn";
+    saveButton.dataset.action = "favorite";
+
+
+    // VISITED BUTTON
+
+    const visitedButton =
+        document.createElement("button");
+
+    visitedButton.type = "button";
+    visitedButton.className = "visited-btn";
+    visitedButton.dataset.action = "visited";
+
+
+    // BUILD CARD
+
+    card.append(
+        cityImage,
+        favoriteButton,
+        cityTitle,
+        cityCountry,
+        cityExploreButton,
+        saveButton,
+        visitedButton
+    );
+
+
+    // REGISTER CARD
+
+    renderedCards.set(city.name, {
+        card: card,
+        cityImage: cityImage,
+        cityTitle: cityTitle,
+        cityCountry: cityCountry,
+        cityExploreButton: cityExploreButton,
+        favoriteButton: favoriteButton,
+        saveButton: saveButton,
+        visitedButton: visitedButton
+    });
+
+    updateCardLanguage(city.name, language);
+
+    void loadHomeCardImage(
+        cityImage,
+        city,
+        card
+    );
+
+    return card;
+}
+
+
+// ============================================
+// 11 — RENDERING ENGINE
+// ============================================
+
+function renderCities() {
+
+    if (!destinationsGrid) {
+        return;
+    }
+
+    const language =
+        ExploreWorldStorage.readLanguage();
+
+    const visibleCities =
+        matchingCities.slice(0, visibleCount);
+
+    const visibleNames = new Set(
+        visibleCities.map(city => city.name)
+    );
+
+
+    // REMOVE UNNECESSARY CARDS
+
+    for (const [cityName, elements] of renderedCards) {
+
+        if (!visibleNames.has(cityName)) {
+
+            elements.card.remove();
+
+            renderedCards.delete(cityName);
+        }
+    }
+
+
+    // CREATE ONLY MISSING CARDS
+
+    const fragment =
+        document.createDocumentFragment();
+
+    visibleCities.forEach(city => {
+
+        if (!renderedCards.has(city.name)) {
+
+            const card =
+                createCityCard(city, language);
+
+            fragment.appendChild(card);
+        }
+    });
+
+    destinationsGrid.appendChild(fragment);
+
+
+    // PRESERVE ORIGINAL CITY ORDER
+
+    let currentNode =
+        destinationsGrid.firstElementChild;
+
+    visibleCities.forEach(city => {
+
+        const card =
+            renderedCards.get(city.name).card;
+
+        if (card === currentNode) {
+
+            currentNode =
+                currentNode.nextElementSibling;
+
+        } else {
+
+            destinationsGrid.insertBefore(
+                card,
+                currentNode
+            );
+        }
+    });
+
+
+    // EMPTY RESULTS
+
+    if (noResults) {
+
+        noResults.style.display =
+            visibleCities.length === 0
+                ? "block"
+                : "none";
+    }
+
+
+    // LOAD MORE VISIBILITY
+
+    if (loadMoreButton) {
+
+        loadMoreButton.hidden =
+            matchingCities.length <= visibleCount;
+    }
+}
+
+
+// ============================================
+// 12 — SEARCH AND FILTER ENGINE
+// ============================================
 
 function filterCities() {
 
-    const searchValue = searchInput.value.toLowerCase().trim();
-    const selectedCountry = countryFilter.value;
+    const searchValue = normalizeSearchText(
+        searchInput?.value
+    );
 
-    const destinationsCards =
-        document.querySelectorAll(".destinations-card");
+    const selectedCountry =
+        countryFilter?.value || "all";
 
-    let foundCities = 0;
-    let matchingCities = 0;
+    const favoriteSet = new Set(favorites);
 
-    destinationsCards.forEach((card, index) => {
+    matchingCities = citySearchIndex
+        .filter(item => {
 
-        const city = cities[index];
+            const matchesSearch =
+                item.searchText.includes(searchValue);
 
-        const searchTexts = [
-            city.name,
-            city.country,
-            ...["nl", "uk", "ru"].flatMap((language) => [
-                cityTranslations?.[city.name]?.[language]?.name,
-                cityTranslations?.[city.name]?.[language]?.country
-            ])
-        ]
-            .filter(Boolean)
-            .join(" ")
-            .toLowerCase();
+            const matchesCountry =
+                selectedCountry === "all" ||
+                item.country === selectedCountry;
 
-        const matchesSearch =
-            searchTexts.includes(searchValue) ||
-            (
-                searchValue === "usa" &&
-                city.country === "United States"
-            ) ||
-            (
-                searchValue === "united states" &&
-                city.country === "USA"
+            const matchesFavorites =
+                !showFavoritesOnly ||
+                favoriteSet.has(item.city.name);
+
+            return (
+                matchesSearch &&
+                matchesCountry &&
+                matchesFavorites
             );
+        })
+        .map(item => item.city);
 
-        const matchesCountry =
-            selectedCountry === "all" ||
-            city.country === selectedCountry ||
-            (
-                selectedCountry === "USA" &&
-                city.country === "United States"
-            );
-
-        const matchesFavorites =
-            !showFavoritesOnly ||
-            favorites.includes(city.name);
-
-        if (matchesSearch && matchesCountry && matchesFavorites) {
-            matchingCities++;
-
-            if (matchingCities <= visibleCount) {
-                card.style.display = "";
-                foundCities++;
-            } else {
-                card.style.display = "none";
-            }
-        } else {
-            card.style.display = "none";
-        }
-    });
-
-    noResults.style.display =
-        foundCities === 0 ? "block" : "none";
-
-    loadMoreButton.hidden = matchingCities <= visibleCount;
+    renderCities();
 }
 
 
+// ============================================
+// 13 — FAVORITES ENGINE
+// ============================================
 
-// ================================
-// SEARCH EVENT
-// ================================
+function toggleFavorite(cityName) {
 
-searchInput.addEventListener("input", () => {
-    visibleCount = CITIES_PER_PAGE;
-    filterCities();
-});
+    if (!cityIndex.has(cityName)) {
+        return;
+    }
 
-loadMoreButton.addEventListener("click", () => {
-    visibleCount += CITIES_PER_PAGE;
-    filterCities();
-});
+    const updatedFavorites =
+        favorites.includes(cityName)
+
+            ? favorites.filter(
+                name => name !== cityName
+            )
+
+            : [...favorites, cityName];
+
+    const saved = ExploreWorldStorage.writeJSON(
+        "favorites",
+        updatedFavorites
+    );
+
+    if (!saved) {
+
+        console.warn(
+            "[ExploreWorld Favorites] Unable to save favorites."
+        );
+
+        return;
+    }
+
+    favorites = updatedFavorites;
+
+    updateFavoriteButtons(cityName);
+
+    if (showFavoritesOnly) {
+        filterCities();
+    }
+}
 
 
-// ================================
-// HOME + FAVORITES NAVIGATION
-// ================================
+// ============================================
+// 14 — VISITED ENGINE
+// ============================================
 
-document.addEventListener("click", (event) => {
-    const homeButton = event.target.closest("#homeLink");
-    const favoritesButton = event.target.closest("#favoritesLink");
+function toggleVisited(cityName) {
 
-    if (homeButton) {
-        event.preventDefault();
+    if (!cityIndex.has(cityName)) {
+        return;
+    }
 
-        showFavoritesOnly = false;
+    const wasVisited =
+        visitedCities.includes(cityName);
+
+    if (wasVisited) {
+
+        removeVisitedCity(cityName);
+
+    } else {
+
+        addVisitedCity(cityName);
+    }
+
+    const isVisited =
+        visitedCities.includes(cityName);
+
+    if (wasVisited === isVisited) {
+        return;
+    }
+
+    updateVisitedButton(cityName);
+
+    updateVisitedCount();
+
+    if (
+        typeof getUnlockedAchievements === "function"
+    ) {
+        getUnlockedAchievements();
+    }
+}
+
+
+// ============================================
+// 15 — CITY NAVIGATION
+// ============================================
+
+function openCity(cityName) {
+
+    if (!cityIndex.has(cityName)) {
+        return;
+    }
+
+    window.location.href =
+        `pages/city.html?city=${encodeURIComponent(cityName)}`;
+}
+
+
+// ============================================
+// 16 — EVENT DELEGATION
+// ============================================
+
+if (destinationsGrid) {
+
+    destinationsGrid.addEventListener(
+        "click",
+        event => {
+
+            if (!(event.target instanceof Element)) {
+                return;
+            }
+
+            const button =
+                event.target.closest(
+                    "button[data-action]"
+                );
+
+            if (
+                !button ||
+                !destinationsGrid.contains(button)
+            ) {
+                return;
+            }
+
+            const card =
+                button.closest(".destinations-card");
+
+            if (!card) {
+                return;
+            }
+
+            const cityName = card.dataset.city;
+
+            if (!cityIndex.has(cityName)) {
+                return;
+            }
+
+            if (
+                renderedCards.get(cityName)?.card !== card
+            ) {
+                return;
+            }
+
+            switch (button.dataset.action) {
+
+                case "explore":
+
+                    openCity(cityName);
+                    break;
+
+                case "favorite":
+
+                    toggleFavorite(cityName);
+                    break;
+
+                case "visited":
+
+                    toggleVisited(cityName);
+                    break;
+            }
+        }
+    );
+}
+
+
+// ============================================
+// 17 — SEARCH EVENTS
+// ============================================
+
+searchInput?.addEventListener(
+    "input",
+    () => {
+
         visibleCount = CITIES_PER_PAGE;
 
         filterCities();
     }
+);
 
-    if (favoritesButton) {
-        event.preventDefault();
+countryFilter?.addEventListener(
+    "change",
+    () => {
 
-        showFavoritesOnly = true;
         visibleCount = CITIES_PER_PAGE;
 
         filterCities();
     }
-});
+);
 
 
-// ================================
-// VISITED CITIES COUNTER
-// ================================
+// ============================================
+// 18 — INCREMENTAL LOAD MORE
+// ============================================
+
+loadMoreButton?.addEventListener(
+    "click",
+    () => {
+
+        visibleCount += CITIES_PER_PAGE;
+
+        renderCities();
+    }
+);
+
+
+// ============================================
+// 19 — HOME AND FAVORITES NAVIGATION
+// ============================================
+
+document.addEventListener(
+    "click",
+    event => {
+
+        if (!(event.target instanceof Element)) {
+            return;
+        }
+
+        const homeButton =
+            event.target.closest("#homeLink");
+
+        const favoritesButton =
+            event.target.closest("#favoritesLink");
+
+        if (!homeButton && !favoritesButton) {
+            return;
+        }
+
+        event.preventDefault();
+
+        showFavoritesOnly =
+            Boolean(favoritesButton);
+
+        visibleCount = CITIES_PER_PAGE;
+
+        window.location.hash =
+            showFavoritesOnly
+                ? "favorites"
+                : "";
+
+        filterCities();
+    }
+);
+
+window.addEventListener(
+    "hashchange",
+    () => {
+
+        showFavoritesOnly =
+            window.location.hash === "#favorites";
+
+        visibleCount = CITIES_PER_PAGE;
+
+        filterCities();
+    }
+);
+
+
+// ============================================
+// 20 — VISITED COUNTER
+// ============================================
 
 function updateVisitedCount() {
 
-    const counter = document.querySelector("#visitedCount");
+    const counter =
+        document.querySelector("#visitedCount");
 
     if (counter) {
-        counter.textContent = visitedCities.length;
+
+        counter.textContent =
+            visitedCities.length;
     }
 }
 
-updateVisitedCount();
 
-
-// ================================
-// SURPRISE ME
-// ================================
+// ============================================
+// 21 — SURPRISE ME
+// ============================================
 
 function surpriseMe() {
 
-    if (cities.length === 0) return;
+    if (cities.length === 0) {
+        return;
+    }
 
-    const randomIndex = Math.floor(Math.random() * cities.length);
-    const randomCity = cities[randomIndex];
+    const randomIndex = Math.floor(
+        Math.random() * cities.length
+    );
 
-    window.location.href =
-        `pages/city.html?city=${encodeURIComponent(randomCity.name)}`;
+    openCity(cities[randomIndex].name);
 }
 
-const surpriseButton =
-    document.querySelector("#surpriseButton");
-
-if (surpriseButton) {
-    surpriseButton.addEventListener("click", surpriseMe);
-}
+surpriseButton?.addEventListener(
+    "click",
+    surpriseMe
+);
 
 
-// ================================
-// LANGUAGE CHANGE
-// ================================
+// ============================================
+// 22 — LEGACY EXPLORE BUTTONS
+// ============================================
+
+document.querySelectorAll(".Explore")
+    .forEach(button => {
+
+        button.addEventListener(
+            "click",
+            () => {
+
+                window.location.href =
+                    "pages/city.html";
+            }
+        );
+    });
+
+
+// ============================================
+// 23 — LANGUAGE CHANGE
+// ============================================
 
 function updateHomeLanguage() {
 
-    countryOptions.forEach(({ option, country }) => {
-        // Country names will be translated in the Data phase.
-        option.textContent = country;
-    });
+    const language =
+        ExploreWorldStorage.readLanguage();
 
-    cityCardLanguageUpdaters.forEach((updateCard) => {
-        updateCard();
-    });
+    countryOptions.forEach(
+        ({ option, country }) => {
+
+            option.textContent = country;
+        }
+    );
+
+    for (const cityName of renderedCards.keys()) {
+
+        updateCardLanguage(
+            cityName,
+            language
+        );
+    }
 }
 
 document.addEventListener(
@@ -449,8 +1006,12 @@ document.addEventListener(
 );
 
 
-// ================================
-// INITIAL FILTER
-// ================================
+// ============================================
+// 24 — INITIALIZATION
+// ============================================
+
+initializeCountryFilter();
+
+updateVisitedCount();
 
 filterCities();

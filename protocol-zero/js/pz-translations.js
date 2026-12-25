@@ -1,16 +1,16 @@
+"use strict";
+
 // PROTOCOL ZERO — LOCALIZATION
 
 const pzLanguages = ["en", "nl", "uk", "ru"];
 
-const pzSavedLanguage =
-    localStorage.getItem("exploreWorldLanguage") || "en";
+const pzLanguage =
+    ExploreWorldStorage.readLanguage();
 
-const pzLanguage = pzLanguages.includes(pzSavedLanguage)
-    ? pzSavedLanguage
-    : "en";
+const pzLanguageIndex =
+    pzLanguages.indexOf(pzLanguage);
 
-const pzLanguageIndex = pzLanguages.indexOf(pzLanguage);
-
+document.documentElement.lang = pzLanguage;
 document.documentElement.lang = pzLanguage;
 
 
@@ -179,9 +179,9 @@ function pzT(key) {
 
 }
 
-// ================================
+// ========================================
 // LANGUAGE SWITCHER
-// ================================
+// ========================================
 
 const pzLanguageButtons =
     document.querySelectorAll(".pz-lang-btn");
@@ -209,15 +209,24 @@ pzLanguageButtons.forEach((button) => {
             return;
         }
 
-        localStorage.setItem(
-            "exploreWorldLanguage",
-            language
-        );
+        const saved =
+            ExploreWorldStorage.writeStorage(
+                "exploreWorldLanguage",
+                language
+            );
+
+        if (!saved) {
+
+            console.warn(
+                "[PZ-LANGUAGE] Unable to save language."
+            );
+
+            return;
+        }
 
         window.location.reload();
 
     });
-
 });
 
 // =========================================

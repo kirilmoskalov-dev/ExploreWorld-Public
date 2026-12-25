@@ -1,72 +1,177 @@
-const realityAlert = document.getElementById("reality-alert");
+"use strict";
 
-const protocolTitle = document.querySelector(
-    ".protocol-container h1"
-);
+// ========================================
+// PROTOCOL ZERO — REALITY ENGINE
+// STORAGE SECURITY INTEGRATION
+// ========================================
+
+const realityAlert =
+    document.getElementById("reality-alert");
+
+const protocolTitle =
+    document.querySelector(".protocol-container h1");
+
+const analyzeBtn =
+    document.getElementById("analyze-btn");
+
+const corruptionAlert =
+    document.getElementById("corruption-alert");
+
+const corruptionVisual =
+    document.getElementById("corruption-visual");
+
+
+// ========================================
+// REDUCED MOTION
+// ========================================
+
+function canAnimateReality() {
+
+    return !window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+}
+
+
+// ========================================
+// ERROR 701 — REALITY INSTABILITY
+// ========================================
 
 function activateError701() {
 
+    if (!realityAlert || !protocolTitle) {
+        return;
+    }
+
+    // VERIFY PREVIOUS STORY PROGRESS
+
+    if (loadProtocolProgress().signalDetected !== true) {
+        return;
+    }
+
+    // SAVE ERROR 701
+
+    const saved =
+        updateProtocolProgress("error701");
+
+    if (!saved) {
+
+        console.warn(
+            "[PZ-701] Progress save failed."
+        );
+
+        return;
+    }
+
     realityAlert.hidden = false;
 
-    protocolTitle.classList.add("reality-shake");
+    console.log(
+        "[PZ-701] Reality instability detected."
+    );
 
-    console.log("[PZ-701] Reality instability detected.");
+    // REALITY SHAKE ANIMATION
 
-    updateProtocolProgress("error701");
+    if (canAnimateReality()) {
 
+        protocolTitle.classList.add(
+            "reality-shake"
+        );
 
-    setTimeout(() => {
+        setTimeout(() => {
 
-        protocolTitle.classList.remove("reality-shake");
+            protocolTitle.classList.remove(
+                "reality-shake"
+            );
 
-    }, 1200);
-
+        }, 1200);
+    }
 }
+
+
+// ========================================
+// SIGNAL DETECTED EVENT
+// ========================================
 
 document.addEventListener(
     "pz:signal-detected",
     activateError701
 );
 
+
+// ========================================
 // ERROR 702 — REALITY CORRUPTION
-
-const analyzeBtn = document.getElementById("analyze-btn");
-
-const corruptionAlert = document.getElementById(
-    "corruption-alert"
-);
-
-const corruptionVisual = document.getElementById(
-    "corruption-visual"
-);
+// ========================================
 
 function activateError702() {
 
+    if (
+        !analyzeBtn ||
+        !corruptionAlert ||
+        !corruptionVisual
+    ) {
+        return;
+    }
+
+    // VERIFY PREVIOUS STORY PROGRESS
+
+    if (loadProtocolProgress().error701 !== true) {
+        return;
+    }
+
+    // SAVE ERROR 702
+
+    const saved =
+        updateProtocolProgress("error702");
+
+    if (!saved) {
+
+        console.warn(
+            "[PZ-702] Progress save failed."
+        );
+
+        return;
+    }
+
+    // UPDATE INTERFACE
+
     analyzeBtn.disabled = true;
-    analyzeBtn.textContent = "ANALYSIS COMPLETE";
+
+    analyzeBtn.textContent =
+        "ANALYSIS COMPLETE";
 
     corruptionAlert.hidden = false;
 
-    corruptionVisual.classList.add(
-        "corruption-active"
+    console.log(
+        "[PZ-702] Reality corruption detected."
     );
 
-    console.log("[PZ-702] Reality corruption detected.");
+    // CORRUPTION ANIMATION
 
-    updateProtocolProgress("error702");
+    if (canAnimateReality()) {
 
-    setTimeout(() => {
-
-        corruptionVisual.classList.remove(
+        corruptionVisual.classList.add(
             "corruption-active"
         );
 
-    }, 1800);
+        setTimeout(() => {
 
+            corruptionVisual.classList.remove(
+                "corruption-active"
+            );
+
+        }, 1800);
+    }
 }
 
-analyzeBtn.addEventListener(
-    "click",
-    activateError702
-);
 
+// ========================================
+// ANALYZE ANOMALY EVENT
+// ========================================
+
+if (analyzeBtn) {
+
+    analyzeBtn.addEventListener(
+        "click",
+        activateError702
+    );
+}

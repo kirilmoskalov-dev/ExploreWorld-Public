@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+
+    <!-- Zubastik head -->
+    <path d="M3 13 Q3 7 10 8
+             L19 12 L20 19
+             L10 23 L4 19 Z" fill="#36a269" stroke="#174735" stroke-width="1.2"></path>
+
+    <!-- Eye -->
+    <circle cx="10" cy="12" r="2.7" fill="#ffffff"></circle>
+    <circle cx="11" cy="12" r="1.2" fill="#174735"></circle>
+
+    <!-- Mouth -->
+    <path d="M10 17 H19" stroke="#174735" stroke-width="1.2"></path>
+
+    <path d="M11 17 L13 20 L15 17
+             L17 20 L19 17 Z" fill="#ffffff"></path>
+
+    <!-- Santa hat -->
+    <path d="M3 9 L7 2 Q14 1 17 9 Z" fill="#d62828"></path>
+
+    <rect x="2" y="7" width="16" height="3" rx="1.5" fill="#ffffff"></rect>
+
+    <circle cx="7" cy="2" r="2" fill="#ffffff"></circle>
+
+    <!-- Open grab hand -->
+    <path d="M19 29 L15 23
+             Q13 20 15 19
+             Q17 18 19 22
+             L17 13 Q17 11 19 11
+             Q21 11 21 13 L22 18
+             L22 10 Q24 8 25 11
+             L25 18 L26 12
+             Q28 10 29 13
+             L28 19 L30 16
+             Q32 16 31 19
+             L29 25 L26 29 Z" fill="#ffffff" stroke="#174735" stroke-width="1.2" stroke-linejoin="round"></path>
+
+</svg>

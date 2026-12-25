@@ -1,0 +1,527 @@
+/* ========================================
+   EXPLOREWORLD — HOLIDAY EDITION 1.0
+   Christmas & New Year 2026–2027
+======================================== */
+
+/* Hidden by default */
+
+.holiday-garland {
+    display: none;
+}
+
+/* Holiday Garland */
+
+.holiday-active .holiday-garland {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-start;
+    height: 18px;
+    padding: 0 12px;
+    pointer-events: none;
+    border-top: 2px solid #285943;
+}
+
+/* Holiday Lights */
+
+.holiday-garland span {
+    display: block;
+    width: 7px;
+    height: 11px;
+    border-radius: 50%;
+    background: #ff5252;
+    box-shadow: 0 0 8px currentColor;
+    color: #ff5252;
+}
+
+.holiday-garland span:nth-child(4n + 2) {
+    background: #ffd54f;
+    color: #ffd54f;
+}
+
+.holiday-garland span:nth-child(4n + 3) {
+    background: #69f0ae;
+    color: #69f0ae;
+}
+
+.holiday-garland span:nth-child(4n + 4) {
+    background: #64b5f6;
+    color: #64b5f6;
+}
+
+/* Mobile & Tablet Optimization */
+
+@media (max-width: 1024px), (hover: none),
+       (prefers-reduced-motion: reduce) {
+
+    .holiday-garland span {
+        box-shadow: none;
+    }
+}
+
+/* ========================================
+   HOLIDAY LOGO & GARLAND 2.0
+======================================== */
+
+.holiday-active .site-header .logo {
+    position: relative;
+}
+
+/* Santa Hat */
+
+.holiday-active .site-header .logo::before {
+    content: "🎅";
+    position: absolute;
+    top: -19px;
+    left: -9px;
+    font-size: 23px;
+    line-height: 1;
+    transform: rotate(-20deg);
+    pointer-events: none;
+}
+
+/* Improved Garland */
+
+.holiday-active .holiday-garland {
+    height: 24px;
+    border-top: 2px solid #285943;
+}
+
+.holiday-active .holiday-garland span {
+    width: 9px;
+    height: 14px;
+    border-radius: 45% 45% 50% 50%;
+}
+
+/* Desktop Glow */
+
+@media (min-width: 1025px)
+       and (hover: hover)
+       and (prefers-reduced-motion: no-preference) {
+
+    .holiday-active .holiday-garland span {
+        box-shadow:
+            0 0 6px currentColor,
+            0 0 12px currentColor;
+    }
+}
+
+/* Mobile & Tablet */
+
+@media (max-width: 1024px), (hover: none) {
+
+    .holiday-active .holiday-garland {
+        height: 18px;
+    }
+
+    .holiday-active .holiday-garland span {
+        width: 6px;
+        height: 9px;
+        box-shadow: none;
+    }
+
+    .holiday-active .site-header .logo::before {
+        font-size: 18px;
+        top: -14px;
+        left: -6px;
+    }
+}
+
+/* Real Santa Hat */
+
+.holiday-active .site-header .logo::before {
+    content: "";
+    position: absolute;
+    top: -15px;
+    left: -7px;
+    width: 30px;
+    height: 23px;
+
+    background: #e53935;
+    clip-path: polygon(
+        0 100%,
+        15% 45%,
+        45% 0,
+        75% 15%,
+        100% 65%,
+        65% 45%,
+        85% 100%
+    );
+
+    transform: rotate(-20deg);
+    pointer-events: none;
+}
+
+/* White Fur & Pom-pom */
+
+.holiday-active .site-header .logo::after {
+    content: "";
+    position: absolute;
+    top: 1px;
+    left: -7px;
+    width: 29px;
+    height: 7px;
+
+    background: #ffffff;
+    border-radius: 6px;
+    box-shadow:
+        0 1px 3px #00000030,
+        25px -12px 0 -1px #ffffff;
+
+    transform: rotate(-20deg);
+    pointer-events: none;
+}
+
+/* ========================================
+   SNOW ENGINE 1.0
+======================================== */
+
+.holiday-snow {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 999;
+}
+
+.holiday-snowflake {
+    position: absolute;
+    top: -25px;
+    color: #ffffff;
+    text-shadow: 0 0 3px #78909c;
+    user-select: none;
+    animation-name: holidaySnowfall;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+
+@keyframes holidaySnowfall {
+    from {
+        transform: translate3d(0, -25px, 0);
+    }
+
+    to {
+        transform: translate3d(25px, 105vh, 0);
+    }
+}
+
+/* ADAPTIVE SNOW ENGINE 2.0 */
+
+@media (max-width: 1024px), (hover: none) {
+
+    .holiday-snowflake {
+        text-shadow: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .holiday-snow {
+        display: none;
+    }
+
+    .holiday-snowflake {
+        animation: none;
+    }
+}
+
+/* ========================================
+   WINTER HERO BANNER 1.0
+======================================== */
+
+.holiday-active .hero {
+    background-image:
+        linear-gradient(
+            100deg,
+            rgba(12, 29, 22, 0.85) 0%,
+            rgba(12, 29, 22, 0.55) 48%,
+            rgba(12, 29, 22, 0.15) 100%
+        ),
+        url("../images/holiday/winter-new-york.jpg");
+
+    background-size: cover;
+    background-position: center;
+}
+
+/* Mobile & Tablet */
+
+@media (max-width: 1024px), (hover: none) {
+
+    .holiday-active .hero {
+        background-attachment: scroll;
+    }
+}
+
+/* ========================================
+   HOLIDAY GARLAND 3.0
+======================================== */
+
+.holiday-active .holiday-garland {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    justify-items: center;
+    align-items: start;
+
+    height: 34px;
+    padding: 16px 0 0;
+    border: none;
+
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 18' preserveAspectRatio='none'%3E%3Cpath d='M0 2 Q60 30 120 2' fill='none' stroke='%23285943' stroke-width='1.5' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+
+    background-size: calc(100% / 12) 18px;
+    background-repeat: repeat-x;
+    background-position: left top;
+}
+
+/* Christmas Bulbs */
+
+.holiday-active .holiday-garland span {
+    position: relative;
+    width: 8px;
+    height: 12px;
+    border-radius: 45% 45% 50% 50%;
+
+    background-image: linear-gradient(
+        110deg,
+        rgba(255, 255, 255, 0.5),
+        transparent 65%
+    );
+
+    box-shadow: 0 0 7px currentColor;
+}
+
+/* Bulb Socket */
+
+.holiday-active .holiday-garland span::before {
+    content: "";
+    position: absolute;
+    top: -4px;
+    left: 50%;
+
+    width: 5px;
+    height: 5px;
+
+    background: #285943;
+    border-radius: 1px;
+    transform: translateX(-50%);
+}
+
+/* Mobile & Tablet */
+
+@media (max-width: 1024px), (hover: none),
+       (prefers-reduced-motion: reduce) {
+
+    .holiday-active .holiday-garland span {
+        width: 6px;
+        height: 9px;
+        box-shadow: none;
+    }
+}
+
+/* ========================================
+   NEW YEAR COUNTDOWN 1.0
+======================================== */
+
+.holiday-countdown[hidden] {
+    display: none;
+}
+
+.holiday-countdown {
+    box-sizing: border-box;
+    width: calc(100% - 32px);
+    max-width: 1200px;
+    margin: 32px auto;
+    padding: 32px 20px;
+
+    background: linear-gradient(
+        135deg,
+        #123d2b,
+        #205c40
+    );
+
+    color: #ffffff;
+    border-radius: 24px;
+    text-align: center;
+}
+
+.holiday-edition-label {
+    color: #f0d58b;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.holiday-countdown h2 {
+    color: #ffffff;
+    font-size: clamp(26px, 4vw, 42px);
+    margin: 16px 0;
+}
+
+.holiday-countdown-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+
+    max-width: 600px;
+    margin: 24px auto;
+}
+
+.holiday-time-box {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    padding: 20px 8px;
+    background: rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 14px;
+}
+
+.holiday-time-box strong {
+    font-size: clamp(26px, 5vw, 46px);
+    font-variant-numeric: tabular-nums;
+    color: #ffffff;
+}
+
+.holiday-time-box span {
+    font-size: 14px;
+    color: #dcece3;
+    overflow-wrap: anywhere;
+}
+
+.holiday-message {
+    color: #f0d58b;
+    font-size: 15px;
+}
+
+/* Mobile & Tablet */
+
+@media (max-width: 600px) {
+
+    .holiday-countdown {
+        padding: 24px 12px;
+        border-radius: 18px;
+    }
+
+    .holiday-countdown-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .holiday-time-box {
+        padding: 16px 8px;
+    }
+}
+
+/* ========================================
+   COUNTDOWN DESIGN 2.0
+======================================== */
+
+.holiday-countdown {
+    border: 1px solid #c6a65b;
+    box-shadow: 0 8px 24px rgba(18, 61, 43, 0.12);
+}
+
+.holiday-countdown p {
+    width: 100%;
+    max-width: none;
+    margin: 16px auto;
+    text-align: center;
+    color: #ffffff;
+}
+
+.holiday-countdown .holiday-edition-label,
+.holiday-countdown .holiday-message {
+    color: #f0d58b;
+}
+
+.holiday-countdown .holiday-time-box {
+    border: 1px solid rgba(240, 213, 139, 0.55);
+}
+
+.holiday-countdown .holiday-time-box strong {
+    color: #ffe19a;
+}
+
+.holiday-countdown .holiday-time-box span {
+    color: #ffffff;
+}
+
+/* ========================================
+   NEW YEAR GREETING 2027
+======================================== */
+
+.holiday-greeting h2 {
+    color: #ffe19a;
+}
+
+.holiday-greeting .holiday-greeting-text {
+    max-width: 700px;
+    margin: 24px auto;
+    font-size: clamp(16px, 2vw, 20px);
+    line-height: 1.8;
+}
+
+.holiday-signature {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    max-width: 600px;
+    margin: 28px auto 0;
+    padding-top: 24px;
+
+    border-top: 1px solid rgba(240, 213, 139, 0.3);
+}
+
+.holiday-signature strong {
+    color: #ffe19a;
+    font-size: 18px;
+}
+
+.holiday-signature span {
+    color: #dcece3;
+    font-size: 14px;
+}
+
+/* ========================================
+   ZUBASTIK CHRISTMAS CURSOR ENGINE 1.1
+======================================== */
+
+html.holiday-active[data-performance="full"],
+html.holiday-active[data-performance="full"] body {
+    cursor: url("../images/holiday/cursors/zubastik-cursor.svg") 2 2, auto;
+}
+
+/* INTERACTIVE ELEMENTS */
+
+html.holiday-active[data-performance="full"]
+:is(a[href], button, select, summary,
+    input[type="checkbox"],
+    input[type="radio"],
+    [role="button"]):not(:disabled):not([aria-disabled="true"]) {
+    cursor: url("../images/holiday/cursors/zubastik-pointer.svg") 10 3, pointer !important;
+}
+
+/* TEXT INPUT PROTECTION */
+
+html.holiday-active[data-performance="full"]
+:is(input[type="text"], input[type="search"],
+    input[type="email"], input[type="password"],
+    textarea, [contenteditable="true"]) {
+    cursor: text;
+}
+
+html.holiday-active[data-performance="full"]
+.leaflet-container.leaflet-grab {
+    cursor: url("../images/holiday/cursors/zubastik-grab.svg") 23 19, grab;
+}
+
+/* CURSOR INHERITANCE */
+
+html.holiday-active[data-performance="full"]
+:is(a[href], button):not(:disabled):not([aria-disabled="true"])
+:is(span, img, svg, path, strong, i) {
+    cursor: inherit;
+}
