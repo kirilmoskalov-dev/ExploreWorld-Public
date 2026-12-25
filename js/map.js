@@ -85,7 +85,8 @@ function getCityMarkerIcon(cityName) {
 const markerCluster = L.markerClusterGroup({
     showCoverageOnHover: false,
     maxClusterRadius: 45,
-    spiderfyOnMaxZoom: true
+    spiderfyOnMaxZoom: true,
+    removeOutsideVisibleBounds: false
 });
 
 const cityMarkers = [];
@@ -383,8 +384,17 @@ cities.forEach((city) => {
             maxWidth: 280,
             minWidth: 240,
             className: "explore-leaflet-popup",
-            autoPan: false,
+            autoPan: true,
             closeOnClick: false
+        });
+
+        // Keep popup open on repeated marker clicks
+        marker.off("click", marker._openPopup);
+
+        marker.on("click", () => {
+            if (!marker.isPopupOpen()) {
+                marker.openPopup();
+            }
         });
 
 

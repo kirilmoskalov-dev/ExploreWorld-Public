@@ -7062,27 +7062,4 @@ html[data-performance="lite"] .destinations-card:hover {
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
 }
 
-/* Mobile Map — Touch Interaction Fix */
-@media (hover: none) and (pointer: coarse) {
-    .explore-marker {
-        transition: none;
-    }
-
-    .explore-marker-wrapper:hover .explore-marker {
-        transform: rotate(-45deg);
-    }
-}
-
-/* Mobile Map — Popup Stability */
-@media (hover: none) and (pointer: coarse) {
-    .explore-leaflet-popup .leaflet-popup-content-wrapper {
-        animation: none;
-        transform: none;
-        opacity: 1;
-    }
-
-    .explore-popup:hover .explore-popup-image {
-        transform: none;
-    }
-}
 
