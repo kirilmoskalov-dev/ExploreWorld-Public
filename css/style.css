@@ -7073,3 +7073,16 @@ html[data-performance="lite"] .destinations-card:hover {
     }
 }
 
+/* Mobile Map — Popup Stability */
+@media (hover: none) and (pointer: coarse) {
+    .explore-leaflet-popup .leaflet-popup-content-wrapper {
+        animation: none;
+        transform: none;
+        opacity: 1;
+    }
+
+    .explore-popup:hover .explore-popup-image {
+        transform: none;
+    }
+}
+

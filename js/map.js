@@ -382,7 +382,9 @@ cities.forEach((city) => {
         marker.bindPopup(popup, {
             maxWidth: 280,
             minWidth: 240,
-            className: "explore-leaflet-popup"
+            className: "explore-leaflet-popup",
+            autoPan: false,
+            closeOnClick: false
         });
 
 
