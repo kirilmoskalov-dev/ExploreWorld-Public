@@ -585,6 +585,14 @@ const translations = {
         "mystery.clue4": "Five pieces. One extraordinary destination.",
         "mystery.clue5": "The lights never truly go out.",
         "mystery.clue6": "Tomorrow, the mystery ends.",
+        "audio.title": "✦ Holiday Atmosphere ✦",
+        "audio.volume": "🔊 Volume",
+        "audio.menu": "🎵 Holiday Music",
+        "audio.play": "Play music",
+        "audio.pause": "Pause music",
+        "audio.previous": "Previous track",
+        "audio.next": "Next track",
+        "audio.label": "Holiday music player",
     },
 
     nl: {
@@ -1173,6 +1181,14 @@ const translations = {
         "mystery.clue4": "Vijf delen. Eén buitengewone bestemming.",
         "mystery.clue5": "De lichten gaan nooit echt uit.",
         "mystery.clue6": "Morgen wordt het mysterie onthuld.",
+        "audio.title": "✦ Feestelijke sfeer ✦",
+        "audio.volume": "🔊 Volume",
+        "audio.menu": "🎵 Feestmuziek",
+        "audio.play": "Muziek afspelen",
+        "audio.pause": "Muziek pauzeren",
+        "audio.previous": "Vorig nummer",
+        "audio.next": "Volgend nummer",
+        "audio.label": "Feestmuziekspeler",
     },
 
     uk: {
@@ -1761,6 +1777,14 @@ const translations = {
         "mystery.clue4": "П'ять частин. Одне надзвичайне місце.",
         "mystery.clue5": "Вогні тут ніколи не згасають повністю.",
         "mystery.clue6": "Завтра таємницю буде розкрито.",
+        "audio.title": "✦ Святкова атмосфера ✦",
+        "audio.volume": "🔊 Гучність",
+        "audio.menu": "🎵 Святкова музика",
+        "audio.play": "Відтворити музику",
+        "audio.pause": "Призупинити музику",
+        "audio.previous": "Попередня композиція",
+        "audio.next": "Наступна композиція",
+        "audio.label": "Плеєр святкової музики",
     },
 
     ru: {
@@ -2349,6 +2373,14 @@ const translations = {
         "mystery.clue4": "Пять частей. Одно необыкновенное место.",
         "mystery.clue5": "Огни здесь никогда не гаснут полностью.",
         "mystery.clue6": "Завтра тайна будет раскрыта.",
+        "audio.title": "✦ Праздничная атмосфера ✦",
+        "audio.volume": "🔊 Громкость",
+        "audio.menu": "🎵 Праздничная музыка",
+        "audio.play": "Включить музыку",
+        "audio.pause": "Приостановить музыку",
+        "audio.previous": "Предыдущая композиция",
+        "audio.next": "Следующая композиция",
+        "audio.label": "Плеер праздничной музыки",
     }
 };
 

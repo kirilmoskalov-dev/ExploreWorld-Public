@@ -1,0 +1,40 @@
+EXPLOREWORLD — HOLIDAY AUDIO ENGINE
+Music Attribution
+
+Artist: Kevin MacLeod
+Album: Christmas
+Source: https://incompetech.com/
+
+TRACK 01
+Title: Silent Night
+Artist: Kevin MacLeod
+ISRC: USUAN1100075
+File: silent-night.mp3
+
+TRACK 02
+Title: Jingle Bells (Jingle Bells 3)
+Artist: Kevin MacLeod
+ISRC: USUAN1100187
+File: jingle-bells.mp3
+
+TRACK 03
+Title: We Wish You a Merry Christmas
+Artist: Kevin MacLeod
+ISRC: USUAN1100369
+File: merry-christmas.mp3
+
+LICENSE
+Creative Commons Attribution 4.0 International
+(CC BY 4.0)
+
+https://creativecommons.org/licenses/by/4.0/
+
+MODIFICATIONS
+Original MP3 filenames were renamed for website
+integration. Audio content was not modified.
+
+Music credit belongs to Kevin MacLeod.
+
+ExploreWorld
+Holiday Audio Engine
+Beta 1.1.1

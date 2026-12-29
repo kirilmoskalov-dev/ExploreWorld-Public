@@ -1,0 +1,179 @@
+/* ========================================
+   EXPLOREWORLD — HOLIDAY AUDIO PLAYER
+   Beta 1.1.1
+======================================== */
+
+.holiday-audio-player[hidden] {
+    display: none;
+}
+
+.holiday-audio-player {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 900;
+
+    width: 280px;
+    max-width: calc(100vw - 32px);
+    box-sizing: border-box;
+    padding: 20px;
+
+    background: #10251e;
+    color: #ffffff;
+
+    border: 1px solid #b89a56;
+    border-radius: 20px;
+
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+
+    text-align: center;
+}
+
+/* PLAYER TITLE */
+
+.holiday-audio-player .holiday-audio-label {
+    margin: 0 0 14px;
+    color: #e5c27b;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-align: center;
+}
+
+.holiday-audio-track {
+    margin-bottom: 16px;
+    font-size: 16px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+/* PLAYBACK CONTROLS */
+
+.holiday-audio-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.holiday-audio-controls button {
+    display: grid;
+    place-items: center;
+
+    width: 44px;
+    height: 44px;
+    padding: 0;
+
+    background: #19392e;
+    color: #e5c27b;
+
+    border: 1px solid #496356;
+    border-radius: 50%;
+
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.holiday-audio-controls #holidayPlay {
+    width: 50px;
+    height: 50px;
+
+    background: #e5c27b;
+    color: #10251e;
+
+    border-color: #e5c27b;
+}
+
+.holiday-audio-controls button:hover {
+    background: #315647;
+}
+
+.holiday-audio-controls #holidayPlay:hover {
+    background: #f3d89e;
+}
+
+.holiday-audio-player button:focus-visible,
+.holiday-audio-player input:focus-visible,
+.holiday-audio-player a:focus-visible {
+    outline: 2px solid #e5c27b;
+    outline-offset: 4px;
+}
+
+/* VOLUME CONTROL */
+
+.holiday-audio-volume {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 18px 0 12px;
+}
+
+.holiday-audio-volume label {
+    color: #d3e2da;
+    font-size: 12px;
+}
+
+.holiday-audio-volume input {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    accent-color: #e5c27b;
+    cursor: pointer;
+}
+
+/* MUSIC ATTRIBUTION */
+
+.holiday-audio-credit {
+    display: block;
+    margin-top: 12px;
+    color: #a9c3b4;
+    font-size: 10px;
+    line-height: 1.5;
+    text-decoration: underline;
+}
+
+/* MOBILE MUSIC BUTTON */
+
+.holiday-music-toggle {
+    display: none;
+}
+
+/* MOBILE OPTIMIZATION */
+
+@media (max-width: 600px) {
+
+    .holiday-music-toggle:not([hidden]) {
+        display: block;
+
+        width: 100%;
+        min-height: 44px;
+        padding: 12px;
+
+        background: #10251e;
+        color: #e5c27b;
+
+        border: 1px solid #b89a56;
+        border-radius: 12px;
+
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .holiday-audio-player {
+        display: none;
+
+        position: static;
+        width: 100%;
+        max-width: 320px;
+
+        margin: 12px auto;
+        padding: 16px;
+
+        border-radius: 16px;
+    }
+
+    .holiday-audio-player.mobile-visible:not([hidden]) {
+        display: block;
+    }
+}

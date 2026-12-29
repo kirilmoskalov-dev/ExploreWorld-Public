@@ -14,6 +14,7 @@
             img-src 'self' data: blob: https://tile.openstreetmap.org https://unpkg.com;
             font-src 'self' https://fonts.gstatic.com;
             connect-src 'self' https://api.open-meteo.com;
+            media-src 'self';
             object-src 'none';
             base-uri 'self';
             form-action 'self';
@@ -23,6 +24,7 @@
     <link rel="stylesheet" href="css/style.min.css">
     <link rel="stylesheet" href="css/holiday.css">
     <link rel="stylesheet" href="css/event-countdown.css">
+    <link rel="stylesheet" href="css/holiday-audio.css">
 
     <!-- Font Loading Optimization -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -104,6 +106,53 @@
             </p>
 
         </section>
+
+        <!-- HOLIDAY AUDIO PLAYER -->
+
+        <aside class="holiday-audio-player" id="holidayAudioPlayer" aria-label="Holiday music" hidden>
+
+            <p class="holiday-audio-label" data-i18n="audio.title">
+                ✦ Holiday Atmosphere ✦
+            </p>
+
+            <div class="holiday-audio-track" id="holidayTrackName" aria-live="polite">
+                Silent Night
+            </div>
+
+            <div class="holiday-audio-controls">
+
+                <button type="button" id="holidayPrevious" aria-label="Previous track">
+                    ⏮
+                </button>
+
+                <button type="button" id="holidayPlay" aria-label="Play music">
+                    ▶
+                </button>
+
+                <button type="button" id="holidayNext" aria-label="Next track">
+                    ⏭
+                </button>
+
+            </div>
+
+            <div class="holiday-audio-volume">
+
+                <label for="holidayVolume" data-i18n="audio.volume">
+                    🔊 Volume
+                </label>
+
+                <input type="range" id="holidayVolume" min="0" max="100" value="25">
+
+            </div>
+
+            <audio id="holidayAudio" preload="none"></audio>
+
+            <a class="holiday-audio-credit" href="audio/LICENSE.txt" target="_blank" rel="noopener noreferrer">
+                Music: Kevin MacLeod · CC BY 4.0
+            </a>
+
+        </aside>
+
 
         <!-- NEW YEAR GREETING -->
 
@@ -310,6 +359,9 @@
     <!-- Mystery Event Engine -->
     <script src="js/event-countdown.min.js" defer></script>
 
+    <!-- Holiday Audio Engine -->
+    <script src="js/holiday-audio.min.js" defer></script>
+    
     <!-- ECHO 07 -->
     <script src="js ExploreWorld/Explore World/echo-07.js" defer></script>
 
