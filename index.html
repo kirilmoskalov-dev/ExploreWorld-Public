@@ -22,6 +22,7 @@
     <title>ExploreWorld</title>
     <link rel="stylesheet" href="css/style.min.css">
     <link rel="stylesheet" href="css/holiday.css">
+    <link rel="stylesheet" href="css/event-countdown.css">
 
     <!-- Font Loading Optimization -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -137,6 +138,77 @@
 
         </section>
 
+        <!-- MYSTERY EVENT COUNTDOWN -->
+
+        <section class="mystery-countdown" id="mysteryCountdown" hidden>
+
+            <p class="mystery-edition-label" data-i18n="mystery.edition">
+                ✦ ExploreWorld Upcoming Event ✦
+            </p>
+
+            <div class="mystery-symbol" aria-hidden="true">
+                ?
+            </div>
+
+            <h2 data-i18n="mystery.title">
+                A New Journey Awaits
+            </h2>
+
+            <p class="mystery-description" data-i18n="mystery.description">
+                A mysterious destination is waiting
+                to be discovered.
+            </p>
+
+            <div class="mystery-countdown-grid">
+
+                <div class="mystery-time-box">
+                    <strong id="mysteryDays">00</strong>
+                    <span data-i18n="mystery.days">
+                        Days
+                    </span>
+                </div>
+
+                <div class="mystery-time-box">
+                    <strong id="mysteryHours">00</strong>
+                    <span data-i18n="mystery.hours">
+                        Hours
+                    </span>
+                </div>
+
+                <div class="mystery-time-box">
+                    <strong id="mysteryMinutes">00</strong>
+                    <span data-i18n="mystery.minutes">
+                        Minutes
+                    </span>
+                </div>
+
+                <div class="mystery-time-box">
+                    <strong id="mysterySeconds">00</strong>
+                    <span data-i18n="mystery.seconds">
+                        Seconds
+                    </span>
+                </div>
+
+            </div>
+
+            <div class="mystery-clue">
+
+                <p class="mystery-clue-label" id="mysteryClueLabel">
+                    CLUE #001
+                </p>
+
+                <p id="mysteryClueText" data-i18n="mystery.clue1">
+                    Millions of stories begin here.
+                </p>
+
+            </div>
+
+            <p class="mystery-message" data-i18n="mystery.message">
+                The next chapter is coming.
+            </p>
+
+        </section>
+
 
         <!-- Popular Destinations -->
 
@@ -234,6 +306,9 @@
 
     <!-- Holiday Engine -->
     <script src="js/holiday.min.js" defer></script>
+
+    <!-- Mystery Event Engine -->
+    <script src="js/event-countdown.min.js" defer></script>
 
     <!-- ECHO 07 -->
     <script src="js ExploreWorld/Explore World/echo-07.js" defer></script>

@@ -1,0 +1,173 @@
+/* ========================================
+   EXPLOREWORLD — MYSTERY EVENT COUNTDOWN
+======================================== */
+
+.mystery-countdown[hidden] {
+    display: none;
+}
+
+.mystery-countdown {
+    position: relative;
+    overflow: hidden;
+    max-width: 1000px;
+    margin: 32px auto;
+    padding: 40px 24px;
+    border: 1px solid #b89a56;
+    border-radius: 24px;
+    background: radial-gradient(
+        ellipse at top,
+        #24483e,
+        #10251e 75%
+    );
+    color: #ffffff;
+    text-align: center;
+}
+
+.mystery-edition-label {
+    color: #e5c27b;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.mystery-symbol {
+    display: grid;
+    place-items: center;
+    width: 90px;
+    height: 90px;
+    margin: 24px auto;
+    border: 1px solid #b89a56;
+    border-radius: 50%;
+    background: #19392e;
+    color: #e5c27b;
+    font-size: 56px;
+    font-weight: 800;
+}
+
+.mystery-countdown h2 {
+    margin: 16px 0;
+    color: #e5c27b;
+    font-size: clamp(24px, 4vw, 36px);
+    font-weight: 800;
+}
+
+.mystery-description {
+    max-width: 540px;
+    margin: 12px auto;
+    color: #d3e2da;
+    line-height: 1.6;
+}
+
+/* COUNTDOWN GRID */
+
+.mystery-countdown-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    max-width: 560px;
+    margin: 32px auto;
+}
+
+.mystery-time-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 20px 8px;
+    border: 1px solid #496356;
+    border-radius: 14px;
+    background: #19392e;
+}
+
+.mystery-time-box strong {
+    color: #e5c27b;
+    font-size: clamp(24px, 5vw, 42px);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+
+.mystery-time-box span {
+    color: #d3e2da;
+    font-size: 12px;
+}
+
+/* SECRET CLUE */
+
+.mystery-clue {
+    max-width: 560px;
+    margin: 24px auto;
+    padding: 20px 16px;
+    border-top: 1px solid #496356;
+    border-bottom: 1px solid #496356;
+}
+
+.mystery-clue-label {
+    color: #e5c27b;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+#mysteryClueText {
+    margin: 12px 0 0;
+    color: #ffffff;
+    font-size: 16px;
+    font-style: italic;
+    line-height: 1.6;
+}
+
+.mystery-message {
+    margin: 24px 0 0;
+    color: #a9c3b4;
+    font-size: 13px;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+    .mystery-countdown {
+        margin: 20px 12px;
+        padding: 28px 14px;
+        border-radius: 18px;
+    }
+
+    .mystery-countdown-grid {
+        gap: 6px;
+        margin: 24px auto;
+    }
+
+    .mystery-time-box {
+        padding: 14px 4px;
+        border-radius: 10px;
+    }
+
+    .mystery-time-box span {
+        font-size: 10px;
+        overflow-wrap: anywhere;
+    }
+
+    .mystery-symbol {
+        width: 70px;
+        height: 70px;
+        font-size: 44px;
+    }
+
+    .mystery-edition-label {
+        letter-spacing: 1px;
+    }
+}
+
+/* TEXT ALIGNMENT FIX */
+
+.mystery-countdown p {
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.mystery-edition-label,
+.mystery-message {
+    width: 100%;
+    max-width: none;
+}
