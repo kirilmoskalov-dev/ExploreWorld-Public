@@ -500,6 +500,7 @@ html.holiday-active[data-performance="full"]
 :is(a[href], button, select, summary,
     input[type="checkbox"],
     input[type="radio"],
+    input[type="range"],
     [role="button"]):not(:disabled):not([aria-disabled="true"]) {
     cursor: url("../images/holiday/cursors/zubastik-pointer.svg") 10 3, pointer !important;
 }

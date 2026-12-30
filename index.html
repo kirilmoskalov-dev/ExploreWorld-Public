@@ -122,19 +122,29 @@
             <div class="holiday-audio-controls">
 
                 <button type="button" id="holidayPrevious" aria-label="Previous track">
-                    ⏮
+                    <svg class="holiday-control-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="M5 5h3v14H5z M19 5L9 12l10 7z" />
+                    </svg>
                 </button>
 
                 <button type="button" id="holidayPlay" aria-label="Play music">
-                    ▶
+                    <svg class="holiday-control-icon holiday-icon-play" viewBox="0 0 24 24" aria-hidden="true"
+                        focusable="false">
+                        <path d="M7 4l14 8-14 8z" />
+                    </svg>
+
+                    <svg class="holiday-control-icon holiday-icon-pause" viewBox="0 0 24 24" aria-hidden="true"
+                        focusable="false">
+                        <path d="M6 4h4v16H6z M14 4h4v16h-4z" />
+                    </svg>
                 </button>
 
                 <button type="button" id="holidayNext" aria-label="Next track">
-                    ⏭
+                    <svg class="holiday-control-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="M16 5h3v14h-3z M5 5l10 7-10 7z" />
+                    </svg>
                 </button>
-
             </div>
-
             <div class="holiday-audio-volume">
 
                 <label for="holidayVolume" data-i18n="audio.volume">
@@ -361,7 +371,7 @@
 
     <!-- Holiday Audio Engine -->
     <script src="js/holiday-audio.min.js" defer></script>
-    
+
     <!-- ECHO 07 -->
     <script src="js ExploreWorld/Explore World/echo-07.js" defer></script>
 

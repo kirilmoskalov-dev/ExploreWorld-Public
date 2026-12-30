@@ -68,14 +68,15 @@
         trackName.textContent =
             playlist[currentTrack].title;
 
-        playButton.textContent =
-            audio.paused ? "▶" : "⏸";
+        playButton.classList.toggle(
+            "is-playing",
+            !audio.paused
+        );
 
         playButton.setAttribute(
             "aria-label",
             t(audio.paused ? "audio.play" : "audio.pause")
         );
-
         previousButton.setAttribute(
             "aria-label",
             t("audio.previous")

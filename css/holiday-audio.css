@@ -92,6 +92,37 @@
     background: #f3d89e;
 }
 
+
+/* SVG PLAYBACK ICONS */
+
+.holiday-audio-controls .holiday-control-icon {
+    display: block;
+    width: 22px;
+    height: 22px;
+    fill: currentColor;
+    pointer-events: none;
+}
+
+.holiday-audio-controls #holidayPlay .holiday-control-icon {
+    width: 24px;
+    height: 24px;
+}
+
+/* PLAY / PAUSE STATE */
+
+.holiday-audio-controls #holidayPlay .holiday-icon-pause {
+    display: none;
+}
+
+.holiday-audio-controls #holidayPlay.is-playing .holiday-icon-play {
+    display: none;
+}
+
+.holiday-audio-controls #holidayPlay.is-playing .holiday-icon-pause {
+    display: block;
+}
+
+
 .holiday-audio-player button:focus-visible,
 .holiday-audio-player input:focus-visible,
 .holiday-audio-player a:focus-visible {
