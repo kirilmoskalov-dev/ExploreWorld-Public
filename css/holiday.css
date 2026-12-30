@@ -505,6 +505,13 @@ html.holiday-active[data-performance="full"]
     cursor: url("../images/holiday/cursors/zubastik-pointer.svg") 10 3, pointer !important;
 }
 
+/* HOLIDAY AUDIO LABEL */
+
+html.holiday-active[data-performance="full"]
+.holiday-audio-volume label {
+    cursor: url("../images/holiday/cursors/zubastik-cursor.svg") 2 2, auto !important;
+}
+
 /* TEXT INPUT PROTECTION */
 
 html.holiday-active[data-performance="full"]
