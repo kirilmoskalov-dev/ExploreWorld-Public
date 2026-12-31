@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+Disallow: /tests/
+Disallow: /tools/
+Disallow: /protocol-zero/
+
+Sitemap: https://exploreworldglobal.com/sitemap.xml
